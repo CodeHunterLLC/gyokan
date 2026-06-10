@@ -108,3 +108,28 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
 - [ ] Full UniDic install + real-book tokenization spot checks
 - [ ] Full JMdict download + coverage check
 
+
+## Recommended host-machine order (Copilot + Opus 4.8)
+
+1. `git clone repo.git.bundle parallel-reader && cd parallel-reader`
+2. Python 3.11+ venv; `pip install pytest ebooklib? (not needed) fastapi
+   'uvicorn[standard]' requests python-dotenv` → `pytest` (62 tests must pass as-is)
+3. `cd pwa && npm install && npm test && npm run build` (first real build ever)
+4. Fill `.env`; `python3 scripts/run_live_analysis.py` → report liberty recall
+5. `pip install fugashi unidic && python -m unidic download` → real-book compile
+6. `pip install sentence-transformers` → recompile `--embedder labse`, re-run
+   `evals/alignment_eval.py`
+7. Phone test over Tailscale (pwa/README.md)
+8. Phase 4 (audio) against `audio/base.py` + `tests/audio/test_audio_contracts.py`
+
+## Exact first prompt for the next agent
+
+> You are continuing the Parallel Reader project (read CLAUDE.md, then
+> docs/SPEC.md, then HANDOFF.md in full). Phases 1–3 are implemented and tested
+> in an offline sandbox; your machine has GPU, network, and the real toolchain.
+> Work through "Recommended host-machine order" in HANDOFF.md steps 1–7,
+> fixing anything that only surfaces with real dependencies (npm build, FastAPI
+> boot, live Gemini payload shapes, fugashi POS mapping, LaBSE alignment eval).
+> Do not change architecture decisions (SPEC §3). When steps 1–7 are green,
+> start Phase 4 (audio) by implementing WhisperXAligner against
+> tests/audio/test_audio_contracts.py.
