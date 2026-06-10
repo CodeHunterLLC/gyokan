@@ -1,0 +1,51 @@
+:root {
+  --bg: #1a1a2e; --panel: #23233b; --text: #eaeaf2; --muted: #9a9ab0;
+  --accent: #6c9fff; --warn: #ffb86c; --tap: #2e2e4d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+#root { max-width: 760px; margin: 0 auto; padding: 0 14px env(safe-area-inset-bottom); }
+header.appbar {
+  display: flex; align-items: center; gap: 10px; padding: 12px 0;
+  position: sticky; top: 0; background: var(--bg); z-index: 5;
+}
+header.appbar h1 { font-size: 1.05rem; margin: 0; flex: 1; font-weight: 600; }
+button, select {
+  background: var(--panel); color: var(--text); border: 1px solid #34345a; border-radius: 8px; padding: 6px 10px; font-size: 0.9rem;
+}
+button:active { background: var(--tap); }
+.card {
+  background: var(--panel); border-radius: 12px; padding: 14px; margin: 10px 0;
+  cursor: pointer;
+}
+.card .t-jp { font-size: 1.05rem; }
+.card .t-en { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+.card .meta { color: var(--muted); font-size: 0.75rem; margin-top: 6px; }
+.reader p.para {
+  line-height: 2.1; font-size: 1.12rem; margin: 0 0 1.1em; cursor: default;
+}
+.reader ruby rt { font-size: 0.55em; color: var(--muted); }
+.tok { border-radius: 4px; }
+.tok-tappable { cursor: pointer; }
+.tok-tappable:active, .tok-active { background: var(--tap); }
+.chapter-nav { display: flex; justify-content: space-between; margin: 16px 0 40px; }
+.sheet-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10;
+}
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 11;
+  background: var(--panel); border-radius: 16px 16px 0 0; padding: 18px 18px 28px;
+  max-height: 60vh; overflow-y: auto; max-width: 760px; margin: 0 auto;
+}
+.sheet .word { font-size: 1.5rem; }
+.sheet .reading { color: var(--accent); margin-left: 10px; }
+.sheet .pos { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+.sheet .conj { color: var(--warn); font-size: 0.9rem; margin: 6px 0; }
+.sheet ol { margin: 8px 0 0; padding-left: 22px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 18px; }
+.status { color: var(--muted); font-size: 0.85rem; margin: 14px 0; }
+.error { color: #ff7c7c; }

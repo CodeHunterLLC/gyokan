@@ -59,7 +59,13 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
 
 ## Manual verification needed
 
-- [ ] Phone testing of PWA (rendering, tap targets, OPFS persistence)
+- [ ] `cd pwa && npm install && npm test && npm run build` — FIRST host task;
+      vitest component tests + clean build have never run (no npm egress here).
+      Pure JS logic (romaji/script) is already verified via node parity tests.
+- [ ] FastAPI app boot: `uvicorn parallel_reader.api.app:app` (fastapi was not
+      installable here; services layer is fully tested, the HTTP shell is not)
+- [ ] Phone testing of PWA over Tailscale (rendering, tap targets, OPFS
+      persistence, airplane-mode offline reading) — see pwa/README.md
 - [ ] Tailscale access to FastAPI server
 - [ ] Live Gemini analysis run on synthetic + real book
 - [ ] Live /ask against local Ollama Qwen3 32B

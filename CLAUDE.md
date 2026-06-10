@@ -8,6 +8,6 @@ Heavy AI runs once at compile time; reading is pure DB lookups.
 
 **Read docs/SPEC.md before any work.** Architecture decisions in SPEC §3 are final.
 
-**Current phase:** Phase 1 complete → starting Phase 2 (minimal PWA reader)
+**Current phase:** Phase 2 complete → starting Phase 3 (LLM analysis)
 
 See HANDOFF.md for environment limitations, stubs, and host-machine work items.

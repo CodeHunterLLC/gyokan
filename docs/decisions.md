@@ -10,3 +10,6 @@
 - Modified Hepburn (ん always 'n', apostrophe before vowels/y); Kunrei stays an open item (SPEC §11).
 - Chapters paired by index in Stage 1; count mismatches recorded in stage detail, not fatal.
 - bundle.analysis keyed by alignment group_id (spec's alignment_id is ambiguous for N↔M groups; group covers all rows of one unit).
+- PWA in JavaScript+JSDoc, not TS: no compiler available to validate TS; JSDoc keeps editor hints without build risk.
+- sql.js (WASM) reads bundles fully client-side; bundles in OPFS — keeps reading 100% offline per SPEC §2/§6.
+- Furigana 'rare' density = kanji outside a bundled common-kanji string (script.js); tune on host with real books.
