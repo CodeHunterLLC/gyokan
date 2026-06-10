@@ -50,6 +50,7 @@ export default function App() {
     return (
       <ReaderView
         bundle={open.bundle}
+        bundleId={open.id}
         onClose={() => { open.bundle.close(); setOpen(null); }}
       />
     );

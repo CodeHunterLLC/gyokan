@@ -1,15 +1,17 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Paragraph from "./Paragraph.jsx";
 import LookupSheet from "./LookupSheet.jsx";
+import FocusSheet from "./FocusSheet.jsx";
 import { SCRIPT_MODES, FURIGANA_DENSITY } from "../script.js";
 
-export default function ReaderView({ bundle, onClose }) {
+export default function ReaderView({ bundle, bundleId, onClose }) {
   const meta = useMemo(() => bundle.meta(), [bundle]);
   const chapters = useMemo(() => bundle.chapters(), [bundle]);
   const [chapterIdx, setChapterIdx] = useState(0);
   const [mode, setMode] = useState("furigana");
   const [density, setDensity] = useState("all");
-  const [lookup, setLookup] = useState(null);   // token
+  const [lookup, setLookup] = useState(null);   // { token, paragraphId }
+  const [focus, setFocus] = useState(null);     // paragraphId
 
   const chapter = chapters[chapterIdx];
   const paragraphs = useMemo(
@@ -52,7 +54,8 @@ export default function ReaderView({ bundle, onClose }) {
           tokens={bundle.tokens(p.id)}
           mode={mode}
           density={density}
-          onTapToken={setLookup}
+          onTapToken={(token) => setLookup({ token, paragraphId: p.id })}
+          onLongPress={() => setFocus(p.id)}
         />
       ))}
       <div className="chapter-nav">
@@ -62,7 +65,20 @@ export default function ReaderView({ bundle, onClose }) {
                 onClick={() => setChapterIdx(chapterIdx + 1)}>next →</button>
       </div>
       {lookup && (
-        <LookupSheet token={lookup} bundle={bundle} onClose={() => setLookup(null)} />
+        <LookupSheet
+          token={lookup.token}
+          paragraphId={lookup.paragraphId}
+          bundle={bundle}
+          onClose={() => setLookup(null)}
+        />
+      )}
+      {focus && (
+        <FocusSheet
+          bundleId={bundleId}
+          bundle={bundle}
+          paragraphId={focus}
+          onClose={() => setFocus(null)}
+        />
       )}
     </div>
   );

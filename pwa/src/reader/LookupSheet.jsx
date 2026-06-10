@@ -1,12 +1,18 @@
 import React, { useMemo } from "react";
 import { conjugationSummary } from "../script.js";
+import { highlightForToken } from "../focus.js";
 
-// Layer-1 lookup (SPEC §6): everything below comes straight from the bundle —
-// no network. Layers 2 (cached insight) and 3 (/ask) arrive with Phase 3.
-export default function LookupSheet({ token, bundle, onClose }) {
+// Layered lookup (SPEC §6): layer 1 = JMdict from the bundle (offline);
+// layer 2 = the compile-time grammar highlight covering this token (offline).
+// Layer 3 (free-form ask) lives in the paragraph FocusSheet.
+export default function LookupSheet({ token, paragraphId, bundle, onClose }) {
   const entry = useMemo(
     () => (token.jmdict_id ? bundle.gloss(token.jmdict_id) : null),
     [token, bundle]
+  );
+  const highlight = useMemo(
+    () => (paragraphId ? highlightForToken(bundle, paragraphId, token) : null),
+    [bundle, paragraphId, token]
   );
   const conj = conjugationSummary(token);
 
@@ -26,6 +32,12 @@ export default function LookupSheet({ token, bundle, onClose }) {
           </ol>
         ) : (
           <div className="status">No dictionary entry in this bundle.</div>
+        )}
+        {highlight && (
+          <div className="layer2" data-testid="layer2">
+            <h3>{highlight.pattern}</h3>
+            <p>{highlight.explanation}</p>
+          </div>
         )}
       </div>
     </>

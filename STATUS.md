@@ -1,12 +1,12 @@
 # STATUS
 
-- Done: Step 0–2 (skeleton, env audit, synthetic harness), **Phase 1 — compiler core**:
-  EPUB parse → tokenize → JMdict link → DP alignment → SQLite bundle; CLI
-  (compile/inspect/dump-alignments); 30 tests green via scripts/runtests.py
-- Alignment eval on synthetic book: 98.3% group accuracy, 4/4 drops+additions
-  found, confidence correlates with planted liberties (0.62 clean vs 0.46 liberty)
-- Done: **Phase 2 — minimal reader**: React PWA (library/OPFS/sql.js, reading view,
-  script toggles incl. furigana density, layer-1 tap lookup) + FastAPI bundle
-  delivery (tested service layer); JS logic verified via node parity tests
-- In progress: Phase 3 (LLM analysis)
-- Blocked/host-deferred: fugashi+UniDic, LaBSE, live LLM calls, npm builds (no egress)
+- Done: Steps 0–2; **Phases 1–3 complete** (full sandbox scope)
+  - Compiler: EPUB→tokens→JMdict→DP alignment→SQLite bundle; idempotent/resumable
+  - Reader PWA: offline bundles (OPFS+sql.js), script toggles, layered tap lookup,
+    paragraph focus mode with commentary + liberties badge, ask box
+  - Analysis: chapter-at-a-time prompt, strict-JSON schema validation w/ repair,
+    Gemini→OpenRouter→Ollama fallback chain, quota-resumable; /ask with ask_cache
+- Verification: 62 sandbox tests green; synthetic e2e: alignment 98.3%, 4/4
+  drops/additions, confidence↔liberty correlation YES, analysis 60/60 schema-valid
+- Host-deferred (HANDOFF.md): npm install/test/build + phone test, live LLM runs,
+  fugashi/UniDic, LaBSE, FastAPI boot, Phase 4 audio (interfaces+contract tests ready)

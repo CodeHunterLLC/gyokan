@@ -13,3 +13,7 @@
 - PWA in JavaScript+JSDoc, not TS: no compiler available to validate TS; JSDoc keeps editor hints without build risk.
 - sql.js (WASM) reads bundles fully client-side; bundles in OPFS — keeps reading 100% offline per SPEC §2/§6.
 - Furigana 'rare' density = kanji outside a bundled common-kanji string (script.js); tune on host with real books.
+- Stage 4 resumability = skip chapters whose groups all have analysis rows; QuotaError pauses the pipeline gracefully (stage 'failed: quota_exhausted', partial kept).
+- Mock LLM (EchoAnalysisMock) parses the prompt's alignment map and emits schema-valid commentary — tests exercise prompt assembly, validation, repair and persistence without network.
+- /ask context for paragraph scope resolves to the alignment GROUP (both languages + compile-time notes) — richer than the bare paragraph.
+- Liberties badge in PWA: relation != 1to1 OR confidence < 0.45 (focus.js).

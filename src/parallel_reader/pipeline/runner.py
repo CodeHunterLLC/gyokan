@@ -14,7 +14,9 @@ from pathlib import Path
 from typing import Callable, List, Optional
 
 from ..bundle import Bundle
-from . import stage1_structure, stage2_tokenize, stage3_align, finalize
+from ..llm.base import QuotaError
+from . import (finalize, stage1_structure, stage2_tokenize, stage3_align,
+               stage4_analysis)
 
 PIPELINE_VERSION = "0.1.0"
 
@@ -28,6 +30,8 @@ class PipelineConfig:
     lexicon_path: Optional[Path] = None   # required for fixture tokenizer
     jmdict_path: Optional[Path] = None
     embedder: str = "lexicon"             # lexicon | labse
+    llm_chain: Optional[object] = None    # test seam; None -> build_analysis_chain()
+    analysis: bool = True                 # False skips stage4 (Phase 1/2 compiles)
     title_jp: Optional[str] = None
     title_en: Optional[str] = None
     force_stages: List[str] = field(default_factory=list)
@@ -74,15 +78,16 @@ def _resolve(name: str) -> Callable:
         "stage1_structure": stage1_structure.run,
         "stage2_tokenize": stage2_tokenize.run,
         "stage3_align": stage3_align.run,
-        "stage4_analysis": _stage4_placeholder,
+        "stage4_analysis": _stage4,
         "stage5_audio": _stage5_placeholder,
         "finalize": finalize.run,
     }[name]
 
 
-def _stage4_placeholder(bundle: Bundle, cfg: PipelineConfig):
-    """Replaced by pipeline/stage4_analysis.py in Phase 3 (see compile())."""
-    return "skipped (Phase 3)"
+def _stage4(bundle: Bundle, cfg: PipelineConfig):
+    if not cfg.analysis:
+        return "skipped (analysis disabled)"
+    return stage4_analysis.run(bundle, cfg)
 
 
 def _stage5_placeholder(bundle: Bundle, cfg: PipelineConfig):
@@ -105,6 +110,11 @@ def compile(cfg: PipelineConfig, log: Callable[[str], None] = print) -> Bundle:
             detail = fn(bundle, cfg) or ""
             bundle.set_stage(name, "done", str(detail))
             log(f"[{name}] done {('— ' + str(detail)) if detail else ''}")
+        except QuotaError as e:
+            # SPEC §4: rate-limit aware — keep partial work, resume later.
+            bundle.set_stage(name, "failed", f"quota_exhausted: {e}")
+            log(f"[{name}] PAUSED on quota exhaustion — rerun compile to resume")
+            return bundle
         except Exception as e:
             bundle.set_stage(name, "failed", repr(e))
             log(f"[{name}] FAILED: {e!r}")

@@ -18,6 +18,7 @@ def cmd_compile(args) -> int:
         lexicon_path=Path(args.lexicon) if args.lexicon else None,
         jmdict_path=Path(args.jmdict) if args.jmdict else None,
         embedder=args.embedder,
+        analysis=not args.no_analysis,
         force_stages=args.force or [],
     )
     bundle = compile_pipeline(cfg)
@@ -67,6 +68,8 @@ def main(argv=None) -> int:
     c.add_argument("--jmdict")
     c.add_argument("--embedder", default="lexicon", choices=["lexicon", "labse"])
     c.add_argument("--force", nargs="*", help="stage names to re-run")
+    c.add_argument("--no-analysis", action="store_true",
+                   help="skip the LLM analysis pass (stage4)")
     c.set_defaults(fn=cmd_compile)
 
     i = sub.add_parser("inspect", help="print bundle manifest + alignment summary")

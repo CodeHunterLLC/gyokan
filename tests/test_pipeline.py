@@ -16,7 +16,7 @@ def _cfg(tmp_path, name="b.sqlite"):
         jp_epub=SYN / "book_jp.epub", en_epub=SYN / "book_en.epub",
         bundle_path=tmp_path / name,
         tokenizer="fixture", lexicon_path=SYN / "lexicon.json",
-        jmdict_path=SYN / "mini_jmdict.xml", embedder="lexicon")
+        jmdict_path=SYN / "mini_jmdict.xml", embedder="lexicon", analysis=False)
 
 
 def _counts(bundle):

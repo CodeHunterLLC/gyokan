@@ -46,7 +46,7 @@ def test_paragraph_runs_on_real_tokens(tmp_path):
         jp_epub=syn / "book_jp.epub", en_epub=syn / "book_en.epub",
         bundle_path=tmp_path / "b.sqlite", tokenizer="fixture",
         lexicon_path=syn / "lexicon.json", jmdict_path=syn / "mini_jmdict.xml",
-        embedder="lexicon")
+        embedder="lexicon", analysis=False)
     b = run_compile(cfg, log=lambda s: None)
     rows = b.db.execute(
         "SELECT surface, lemma, reading_kana, pos, conj_type, conj_form, jmdict_id"

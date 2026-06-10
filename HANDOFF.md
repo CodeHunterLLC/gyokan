@@ -52,9 +52,44 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
   synthetic book with --embedder labse; run evals/alignment_eval.py and compare
   to the lexicon embedder's 98.3%."
 
+### llm.gemini.GeminiClient / llm.openrouter.OpenRouterClient
+- Status: WRITTEN-NOT-RUN (zero egress in sandbox)
+- Why stubbed: no network; even keys would be unusable here
+- Interface contract: LLMClient (llm/base.py) — generate(prompt, system,
+  json_mode) -> str; raise QuotaError on 429, TransportError on network/5xx,
+  BadResponseError otherwise. Chain + stage4 behavior is fully tested via mocks.
+- Tests the real impls must pass: tests/test_llm_chain.py semantics; then
+  scripts/run_live_analysis.py end-to-end (synthetic book, real Gemini)
+- Suggested first prompt for the next agent: "Fill .env, run
+  scripts/run_live_analysis.py, fix any Gemini/OpenRouter payload-shape drift,
+  and report the liberty-recall number from analysis_eval."
+
+### llm.ollama.OllamaClient + /ask live path
+- Status: WRITTEN-NOT-RUN; unreachable-by-default here by design (kickoff)
+- Interface contract: same LLMClient; /ask chain is LOCAL-FIRST (SPEC §7) —
+  build_ask_chain() = [ollama, gemini?, openrouter?]
+- Tests: tests/test_ask_service.py (mocked, incl. ollama-down fallback);
+  live: start Ollama with qwen3:32b, POST /ask, verify ask_cache row + repeat
+  question returns cached=true
+- Suggested first prompt: "With Ollama running locally, uvicorn the API, hit
+  /ask for a token and a paragraph scope, verify cache hits offline."
+
+### audio.stubs.StubAligner / StubTTSEngine  (Phase 4 — yours entirely)
+- Status: STUB (aligner: fake evenly-spaced spans at 60 ms/char; TTS: 1 s of
+  16 kHz silence)
+- Why stubbed: WhisperX + Style-Bert-VITS2/GPT-SoVITS need the 5090 (hard boundary)
+- Interface contract: audio/base.py — AudioAligner.align(audio, paragraphs,
+  lang) -> ordered, monotonic, non-overlapping ParagraphAlignments with word
+  spans inside paragraph spans; TTSEngine.synthesize(text, lang, voice,
+  out_path) -> valid wav written
+- Tests the real impls must pass: tests/audio/test_audio_contracts.py — append
+  real classes to IMPLEMENTATIONS, run unchanged
+- Suggested first prompt: "Implement WhisperXAligner per audio/base.py against
+  tests/audio/test_audio_contracts.py, then wire pipeline stage5 to write
+  audio_segment rows (schema already in bundle.py)."
+
 ### pipeline stage5_audio (placeholder fn in runner.py)
-- Status: STUB (returns 'skipped'); full AudioAligner/TTSEngine interfaces +
-  contract tests land before final handoff (see audio/ section, Phase 4 scope)
+- Status: STUB (returns 'skipped'); interfaces + contract tests above
 - Why stubbed: GPU-only (WhisperX, TTS) — hard boundary
 
 ## Manual verification needed
@@ -67,7 +102,8 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
 - [ ] Phone testing of PWA over Tailscale (rendering, tap targets, OPFS
       persistence, airplane-mode offline reading) — see pwa/README.md
 - [ ] Tailscale access to FastAPI server
-- [ ] Live Gemini analysis run on synthetic + real book
+- [ ] Live Gemini analysis run: `python3 scripts/run_live_analysis.py` —
+      report liberty recall (evals/analysis_eval.py) on synthetic, then a real book
 - [ ] Live /ask against local Ollama Qwen3 32B
 - [ ] Full UniDic install + real-book tokenization spot checks
 - [ ] Full JMdict download + coverage check

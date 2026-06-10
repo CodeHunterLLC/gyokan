@@ -1,13 +1,41 @@
-import React from "react";
+import React, { useRef } from "react";
 import { paragraphRuns } from "../script.js";
 
-export default function Paragraph({ tokens, mode, density, onTapToken }) {
+const LONG_PRESS_MS = 500;
+
+export default function Paragraph({ tokens, mode, density, onTapToken, onLongPress }) {
   const runs = paragraphRuns(tokens, mode, density);
+  const timer = useRef(null);
+  const fired = useRef(false);
+
+  function down() {
+    fired.current = false;
+    if (!onLongPress) return;
+    timer.current = setTimeout(() => {
+      fired.current = true;
+      onLongPress();
+    }, LONG_PRESS_MS);
+  }
+  function cancel() {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  }
+
   return (
-    <p className="para">
+    <p
+      className="para"
+      data-testid="para"
+      onPointerDown={down}
+      onPointerUp={cancel}
+      onPointerLeave={cancel}
+      onPointerCancel={cancel}
+      onContextMenu={(e) => { e.preventDefault(); onLongPress && onLongPress(); }}
+    >
       {runs.map((r) => {
         const cls = r.token ? "tok tok-tappable" : "tok";
-        const tap = r.token ? () => onTapToken(r.token) : undefined;
+        const tap = r.token
+          ? () => { if (!fired.current) onTapToken(r.token); }
+          : undefined;
         if (r.type === "ruby") {
           return (
             <ruby key={r.key} className={cls} onClick={tap} data-testid="tok">

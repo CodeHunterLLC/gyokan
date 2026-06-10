@@ -15,7 +15,7 @@ def _compile_into(d: Path, name="synthetic"):
         jp_epub=SYN / "book_jp.epub", en_epub=SYN / "book_en.epub",
         bundle_path=d / f"{name}.sqlite",
         tokenizer="fixture", lexicon_path=SYN / "lexicon.json",
-        jmdict_path=SYN / "mini_jmdict.xml", embedder="lexicon")
+        jmdict_path=SYN / "mini_jmdict.xml", embedder="lexicon", analysis=False)
     run_compile(cfg, log=lambda s: None).close()
     return cfg
 
@@ -46,7 +46,7 @@ def test_ingest_manager_runs_job(tmp_path):
         jp_epub=SYN / "book_jp.epub", en_epub=SYN / "book_en.epub",
         bundle_path=tmp_path / "job.sqlite",
         tokenizer="fixture", lexicon_path=SYN / "lexicon.json",
-        jmdict_path=SYN / "mini_jmdict.xml", embedder="lexicon")
+        jmdict_path=SYN / "mini_jmdict.xml", embedder="lexicon", analysis=False)
     mgr = IngestManager()
     job = mgr.submit(cfg)
     for _ in range(200):

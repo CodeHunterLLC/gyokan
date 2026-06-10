@@ -49,3 +49,22 @@ button:active { background: var(--tap); }
 .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 18px; }
 .status { color: var(--muted); font-size: 0.85rem; margin: 14px 0; }
 .error { color: #ff7c7c; }
+
+.badge-liberty {
+  background: #4d3a1f; color: var(--warn); border-radius: 8px;
+  padding: 8px 12px; font-size: 0.85rem; margin-bottom: 12px;
+}
+.focus-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 540px) { .focus-pair { grid-template-columns: 1fr; } }
+.focus-jp p { line-height: 1.9; }
+.focus-en p { color: var(--muted); }
+.sheet section { margin-top: 14px; }
+.sheet h3 { font-size: 0.8rem; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.ask textarea {
+  width: 100%; background: var(--bg); color: var(--text);
+  border: 1px solid #34345a; border-radius: 8px; padding: 8px; resize: vertical;
+}
+.ask button { margin-top: 6px; }
+.ask-answer { background: var(--bg); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+.layer2 { border-top: 1px solid #34345a; margin-top: 14px; padding-top: 10px; }
+.layer2 h3 { color: var(--warn); }
