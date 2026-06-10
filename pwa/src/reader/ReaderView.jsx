@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import Paragraph from "./Paragraph.jsx";
 import LookupSheet from "./LookupSheet.jsx";
 import FocusSheet from "./FocusSheet.jsx";
+import AudioBar from "./AudioBar.jsx";
+import { segmentFor } from "../audio/segments.js";
 import { SCRIPT_MODES, FURIGANA_DENSITY } from "../script.js";
 
 export default function ReaderView({ bundle, bundleId, onClose }) {
@@ -12,10 +14,16 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
   const [density, setDensity] = useState("all");
   const [lookup, setLookup] = useState(null);   // { token, paragraphId }
   const [focus, setFocus] = useState(null);     // paragraphId
+  const [playing, setPlaying] = useState(null); // audio_segment row
+  const [highlight, setHighlight] = useState(null); // {paragraphId, wordIndex}
 
   const chapter = chapters[chapterIdx];
   const paragraphs = useMemo(
     () => (chapter ? bundle.paragraphs(chapter.id, "jp") : []),
+    [bundle, chapter]
+  );
+  const segments = useMemo(
+    () => (chapter ? bundle.audioSegments(chapter.id) : []),
     [bundle, chapter]
   );
 
@@ -56,8 +64,21 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
           density={density}
           onTapToken={(token) => setLookup({ token, paragraphId: p.id })}
           onLongPress={() => setFocus(p.id)}
+          highlighted={highlight?.paragraphId === p.id}
+          playable={!!segmentFor(segments, p.id, "jp")}
+          onPlay={() => setPlaying(segmentFor(segments, p.id, "jp"))}
         />
       ))}
+      {segments.length > 0 && (
+        <AudioBar
+          bundleId={bundleId}
+          bundle={bundle}
+          segments={segments}
+          playing={playing}
+          onPlayingChange={setPlaying}
+          onHighlight={setHighlight}
+        />
+      )}
       <div className="chapter-nav">
         <button disabled={chapterIdx === 0}
                 onClick={() => setChapterIdx(chapterIdx - 1)}>← prev</button>
@@ -69,6 +90,7 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
           token={lookup.token}
           paragraphId={lookup.paragraphId}
           bundle={bundle}
+          bundleId={bundleId}
           onClose={() => setLookup(null)}
         />
       )}

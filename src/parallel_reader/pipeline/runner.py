@@ -16,7 +16,7 @@ from typing import Callable, List, Optional
 from ..bundle import Bundle
 from ..llm.base import QuotaError
 from . import (finalize, stage1_structure, stage2_tokenize, stage3_align,
-               stage4_analysis)
+               stage4_analysis, stage5_audio)
 
 PIPELINE_VERSION = "0.1.0"
 
@@ -32,6 +32,16 @@ class PipelineConfig:
     embedder: str = "lexicon"             # lexicon | labse
     llm_chain: Optional[object] = None    # test seam; None -> build_analysis_chain()
     analysis: bool = True                 # False skips stage4 (Phase 1/2 compiles)
+    # --- stage 5 (audio) ---
+    audio: bool = False                   # False skips stage5 entirely
+    en_audiobook: Optional[Path] = None   # m4b/mp3 -> WhisperX path
+    audio_dir: Optional[Path] = None      # default: <bundle>.audio/
+    aligner: str = "stub"                 # stub | whisperx (HOST)
+    tts_engine: str = "stub"              # stub | style-bert-vits2 | gpt-sovits
+    tts_voice: str = "default"
+    tts_langs: tuple = ("jp",)
+    aligner_obj: Optional[object] = None  # test seams
+    tts_obj: Optional[object] = None
     title_jp: Optional[str] = None
     title_en: Optional[str] = None
     force_stages: List[str] = field(default_factory=list)
@@ -79,7 +89,7 @@ def _resolve(name: str) -> Callable:
         "stage2_tokenize": stage2_tokenize.run,
         "stage3_align": stage3_align.run,
         "stage4_analysis": _stage4,
-        "stage5_audio": _stage5_placeholder,
+        "stage5_audio": _stage5,
         "finalize": finalize.run,
     }[name]
 
@@ -90,10 +100,10 @@ def _stage4(bundle: Bundle, cfg: PipelineConfig):
     return stage4_analysis.run(bundle, cfg)
 
 
-def _stage5_placeholder(bundle: Bundle, cfg: PipelineConfig):
-    """STUB — audio pass is Phase 4, host/GPU only (WhisperX + TTS).
-    See HANDOFF.md: audio.AudioAligner / audio.TTSEngine contracts."""
-    return "skipped (Phase 4, host GPU)"
+def _stage5(bundle: Bundle, cfg: PipelineConfig):
+    if not cfg.audio:
+        return "skipped (audio disabled; enable with audio=True / --audio)"
+    return stage5_audio.run(bundle, cfg)
 
 
 def compile(cfg: PipelineConfig, log: Callable[[str], None] = print) -> Bundle:

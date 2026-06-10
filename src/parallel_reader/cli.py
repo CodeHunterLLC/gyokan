@@ -19,6 +19,10 @@ def cmd_compile(args) -> int:
         jmdict_path=Path(args.jmdict) if args.jmdict else None,
         embedder=args.embedder,
         analysis=not args.no_analysis,
+        audio=args.audio,
+        en_audiobook=Path(args.en_audiobook) if args.en_audiobook else None,
+        aligner=args.aligner, tts_engine=args.tts_engine,
+        tts_voice=args.tts_voice,
         force_stages=args.force or [],
     )
     bundle = compile_pipeline(cfg)
@@ -70,6 +74,12 @@ def main(argv=None) -> int:
     c.add_argument("--force", nargs="*", help="stage names to re-run")
     c.add_argument("--no-analysis", action="store_true",
                    help="skip the LLM analysis pass (stage4)")
+    c.add_argument("--audio", action="store_true", help="run the audio pass")
+    c.add_argument("--en-audiobook", help="EN audiobook (m4b/mp3) for alignment")
+    c.add_argument("--aligner", default="stub", choices=["stub", "whisperx"])
+    c.add_argument("--tts-engine", default="stub",
+                   choices=["stub", "style-bert-vits2", "gpt-sovits"])
+    c.add_argument("--tts-voice", default="default")
     c.set_defaults(fn=cmd_compile)
 
     i = sub.add_parser("inspect", help="print bundle manifest + alignment summary")

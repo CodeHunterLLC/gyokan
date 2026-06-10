@@ -90,3 +90,32 @@ class IngestManager:
     def get(self, job_id: str) -> Optional[IngestJob]:
         with self._lock:
             return self._jobs.get(job_id)
+
+
+def audio_pack_dir(bundles_dir: "Path | str", bundle_id: str) -> Optional[Path]:
+    if "/" in bundle_id or "\\" in bundle_id or ".." in bundle_id:
+        return None
+    d = Path(bundles_dir) / f"{bundle_id}.audio"
+    return d if d.is_dir() else None
+
+
+def audio_pack_manifest(bundles_dir: "Path | str", bundle_id: str) -> Optional[List[dict]]:
+    """Relative files + sizes for the PWA's audio-pack download (SPEC §4:
+    audio pack is a separate, optional download)."""
+    d = audio_pack_dir(bundles_dir, bundle_id)
+    if d is None:
+        return None
+    return [{"path": str(f.relative_to(d)).replace("\\", "/"),
+             "size_bytes": f.stat().st_size}
+            for f in sorted(d.rglob("*")) if f.is_file()]
+
+
+def audio_file_path(bundles_dir: "Path | str", bundle_id: str,
+                    rel: str) -> Optional[Path]:
+    d = audio_pack_dir(bundles_dir, bundle_id)
+    if d is None:
+        return None
+    p = (d / rel).resolve()
+    if not str(p).startswith(str(d.resolve())) or not p.is_file():
+        return None   # traversal or missing
+    return p

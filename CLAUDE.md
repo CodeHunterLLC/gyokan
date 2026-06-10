@@ -8,6 +8,8 @@ Heavy AI runs once at compile time; reading is pure DB lookups.
 
 **Read docs/SPEC.md before any work.** Architecture decisions in SPEC §3 are final.
 
-**Current phase:** Phases 1–3 complete (sandbox scope done) → Phase 4 (audio) is host-machine work, see HANDOFF.md
+**Current phase:** Phases 1–3 complete; Phases 4–5 scaffolded end-to-end against
+stubs (FSRS fully implemented). Remaining host work = GPU seams + npm verification,
+see HANDOFF.md
 
 See HANDOFF.md for environment limitations, stubs, and host-machine work items.

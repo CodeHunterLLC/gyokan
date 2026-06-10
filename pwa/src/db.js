@@ -55,6 +55,12 @@ export class BookBundle {
     return { ...r[0], glosses: JSON.parse(r[0].glosses_json) };
   }
 
+  audioSegments(chapterId) {
+    return rows(this.db,
+      "SELECT s.* FROM audio_segment s JOIN paragraph p ON p.id=s.paragraph_id" +
+      " WHERE p.chapter_id=? ORDER BY s.lang, s.start_ms", [chapterId]);
+  }
+
   // Phase 3 consumes these (focus mode); harmless to expose now.
   alignmentForParagraph(paragraphId) {
     return rows(this.db,

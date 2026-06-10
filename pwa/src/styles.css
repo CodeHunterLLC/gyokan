@@ -68,3 +68,22 @@ button:active { background: var(--tap); }
 .ask-answer { background: var(--bg); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
 .layer2 { border-top: 1px solid #34345a; margin-top: 14px; padding-top: 10px; }
 .layer2 h3 { color: var(--warn); }
+
+.para-playing { background: rgba(108, 159, 255, 0.08); border-radius: 8px; }
+.play-btn {
+  border: none; background: transparent; color: var(--accent);
+  font-size: 0.85rem; padding: 0 8px 0 0; cursor: pointer;
+}
+.audiobar {
+  position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center;
+  background: var(--panel); border-radius: 12px 12px 0 0; padding: 10px 14px;
+  margin: 0 -14px; box-shadow: 0 -4px 16px rgba(0,0,0,0.3);
+}
+
+.review-card { cursor: default; }
+.review-card .front { font-size: 1.3rem; line-height: 2; min-height: 70px; }
+.review-card .flip { width: 100%; margin-top: 12px; }
+.review-card .back { border-top: 1px solid #34345a; margin-top: 12px; padding-top: 12px; }
+.review-card .sentence { line-height: 1.9; }
+.ratings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.add-deck { margin-top: 12px; }

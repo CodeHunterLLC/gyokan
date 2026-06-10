@@ -3,7 +3,7 @@ import { paragraphRuns } from "../script.js";
 
 const LONG_PRESS_MS = 500;
 
-export default function Paragraph({ tokens, mode, density, onTapToken, onLongPress }) {
+export default function Paragraph({ tokens, mode, density, onTapToken, onLongPress, highlighted, playable, onPlay }) {
   const runs = paragraphRuns(tokens, mode, density);
   const timer = useRef(null);
   const fired = useRef(false);
@@ -23,7 +23,7 @@ export default function Paragraph({ tokens, mode, density, onTapToken, onLongPre
 
   return (
     <p
-      className="para"
+      className={highlighted ? "para para-playing" : "para"}
       data-testid="para"
       onPointerDown={down}
       onPointerUp={cancel}
@@ -31,6 +31,10 @@ export default function Paragraph({ tokens, mode, density, onTapToken, onLongPre
       onPointerCancel={cancel}
       onContextMenu={(e) => { e.preventDefault(); onLongPress && onLongPress(); }}
     >
+      {playable && (
+        <button className="play-btn" aria-label="play paragraph"
+                onClick={(e) => { e.stopPropagation(); onPlay(); }}>♪</button>
+      )}
       {runs.map((r) => {
         const cls = r.token ? "tok tok-tappable" : "tok";
         const tap = r.token

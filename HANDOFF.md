@@ -74,23 +74,46 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
 - Suggested first prompt: "With Ollama running locally, uvicorn the API, hit
   /ask for a token and a paragraph scope, verify cache hits offline."
 
-### audio.stubs.StubAligner / StubTTSEngine  (Phase 4 — yours entirely)
-- Status: STUB (aligner: fake evenly-spaced spans at 60 ms/char; TTS: 1 s of
-  16 kHz silence)
-- Why stubbed: WhisperX + Style-Bert-VITS2/GPT-SoVITS need the 5090 (hard boundary)
-- Interface contract: audio/base.py — AudioAligner.align(audio, paragraphs,
-  lang) -> ordered, monotonic, non-overlapping ParagraphAlignments with word
-  spans inside paragraph spans; TTSEngine.synthesize(text, lang, voice,
-  out_path) -> valid wav written
-- Tests the real impls must pass: tests/audio/test_audio_contracts.py — append
-  real classes to IMPLEMENTATIONS, run unchanged
-- Suggested first prompt: "Implement WhisperXAligner per audio/base.py against
-  tests/audio/test_audio_contracts.py, then wire pipeline stage5 to write
-  audio_segment rows (schema already in bundle.py)."
+### audio: Phase 4 is now SCAFFOLDED, not just stubbed (session 2)
+stage5_audio is a REAL, tested orchestration: transcode (real ffmpeg, tested) →
+align → audio_segment rows incl. words_json karaoke timings; per-paragraph TTS
+with file reuse on rerun. It runs end-to-end against the stubs today
+(tests/audio/test_stage5_audio.py). Only two seams need the GPU:
 
-### pipeline stage5_audio (placeholder fn in runner.py)
-- Status: STUB (returns 'skipped'); interfaces + contract tests above
-- Why stubbed: GPU-only (WhisperX, TTS) — hard boundary
+#### audio.whisperx_aligner.WhisperXAligner._transcribe_words()
+- Status: NotImplementedError seam; ROLLUP HALF IS DONE+TESTED (audio/rollup.py
+  — greedy monotonic word→paragraph matching, ASR-junk skip budget,
+  interpolation for unmatched paragraphs)
+- Copilot TODO: ~15 lines, written out verbatim in the module docstring
+- Tests: tests/audio/test_audio_contracts.py (append to ALIGNERS) +
+  tests/audio/test_rollup.py already covers the hard logic
+
+#### audio.tts_engines.StyleBertVits2Engine / GptSovitsEngine.synthesize()
+- Status: NotImplementedError seams; constructor/contract + per-engine TODO
+  maps in the module docstring (incl. voice-cloning notes for GPT-SoVITS and
+  long-paragraph chunking responsibility)
+- Tests: tests/audio/test_audio_contracts.py (append to TTS_ENGINES)
+- After either works: recompile with --audio --tts-engine <name> and the whole
+  pipeline + PWA player light up unchanged
+
+### srs: Phase 5 is IMPLEMENTED except two host items
+- **FSRS-4.5 is COMPLETE** (python srs/fsrs.py ↔ js pwa/src/srs/fsrs.js, exact
+  parity over a 324-case grid). HOST CHECKBOX: `pip install fsrs` and sanity-
+  compare a few transitions against py-fsrs; if their defaults drifted, update
+  WEIGHTS in BOTH files (parity test will hold you honest).
+- /srs/sync server store: DONE + tested (LWW per card, idempotent logs).
+- Device store (pwa/src/srs/store.js, sql.js+OPFS), ReviewView, AudioBar:
+  written-not-run — same npm/vitest host pass as the rest of the PWA.
+
+#### srs.anki_export.export_apkg()
+- Status: WRITTEN-NOT-RUN (genanki not installable here); build_notes() is
+  framework-free and TESTED
+- Tests: import an exported .apkg into Anki once, eyeball the note type
+- Suggested prompt: "pip install genanki, hit /srs/export.apkg after a few
+  reviews, import into Anki and check fields/templates."
+
+### pipeline stage5_audio — no longer a stub
+- cfg.audio=False by default; `--audio` (CLI) or audio=True enables it
 
 ## Manual verification needed
 
@@ -119,8 +142,10 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
 5. `pip install fugashi unidic && python -m unidic download` → real-book compile
 6. `pip install sentence-transformers` → recompile `--embedder labse`, re-run
    `evals/alignment_eval.py`
-7. Phone test over Tailscale (pwa/README.md)
-8. Phase 4 (audio) against `audio/base.py` + `tests/audio/test_audio_contracts.py`
+7. Phone test over Tailscale (pwa/README.md) — incl. review deck + sync
+8. Phase 4 GPU seams: whisperx_aligner.py + tts_engines.py docstrings are the
+   exact TODO maps; contract tests are waiting
+9. deploy/ has the systemd unit + step list for making it permanent
 
 ## Exact first prompt for the next agent
 

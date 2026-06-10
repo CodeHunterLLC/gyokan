@@ -78,7 +78,8 @@ CREATE TABLE IF NOT EXISTS audio_segment (
   file_ref TEXT NOT NULL,
   start_ms INTEGER NOT NULL,
   end_ms INTEGER NOT NULL,
-  tts_voice TEXT
+  tts_voice TEXT,
+  words_json TEXT                          -- [[word,start_ms,end_ms],...] for karaoke
 );
 CREATE TABLE IF NOT EXISTS ask_cache (
   id INTEGER PRIMARY KEY,

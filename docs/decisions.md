@@ -17,3 +17,8 @@
 - Mock LLM (EchoAnalysisMock) parses the prompt's alignment map and emits schema-valid commentary — tests exercise prompt assembly, validation, repair and persistence without network.
 - /ask context for paragraph scope resolves to the alignment GROUP (both languages + compile-time notes) — richer than the bare paragraph.
 - Liberties badge in PWA: relation != 1to1 OR confidence < 0.45 (focus.js).
+- audio_segment gained words_json (word-level karaoke per SPEC §6 needs storage; §5 schema predated it).
+- stage5 audio: per-paragraph TTS files reused on rerun (cheap resume); delete the .audio dir to force regen.
+- FSRS-4.5 with linear initial difficulty (exponential D0 is FSRS-5 w/ different weights — caught by property test); day-granularity scheduling, no sub-day learning steps in v1.
+- SRS sync: server-canonical, last-write-wins per card on updated_at; review logs append-only idempotent by id.
+- Anki export server-side via genanki (client stays dependency-light); note fields denormalized at card creation so review works without the book bundle open.

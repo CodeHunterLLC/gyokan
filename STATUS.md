@@ -1,12 +1,12 @@
 # STATUS
 
-- Done: Steps 0–2; **Phases 1–3 complete** (full sandbox scope)
-  - Compiler: EPUB→tokens→JMdict→DP alignment→SQLite bundle; idempotent/resumable
-  - Reader PWA: offline bundles (OPFS+sql.js), script toggles, layered tap lookup,
-    paragraph focus mode with commentary + liberties badge, ask box
-  - Analysis: chapter-at-a-time prompt, strict-JSON schema validation w/ repair,
-    Gemini→OpenRouter→Ollama fallback chain, quota-resumable; /ask with ask_cache
-- Verification: 62 sandbox tests green; synthetic e2e: alignment 98.3%, 4/4
-  drops/additions, confidence↔liberty correlation YES, analysis 60/60 schema-valid
-- Host-deferred (HANDOFF.md): npm install/test/build + phone test, live LLM runs,
-  fugashi/UniDic, LaBSE, FastAPI boot, Phase 4 audio (interfaces+contract tests ready)
+- Done: Steps 0–2; Phases 1–3 complete; **Phases 4–5 scaffolded (session 2)**
+  - Audio: stage5 orchestration REAL + tested (ffmpeg transcode, word→paragraph
+    rollup, per-paragraph TTS layout, audio-pack API); GPU seams = 2 functions
+  - PWA: audio player w/ karaoke + language toggle + speed; review deck UI;
+    add-to-deck from lookup sheet; audio-pack OPFS download
+  - SRS: **FSRS-4.5 fully implemented** (Py↔JS exact parity), /srs/sync server
+    tested (LWW), Anki note builder tested, genanki export seam
+- Verification: **93 sandbox tests green**; e2e demo passes both evals
+- Host-deferred: npm install/test/build + phone, live LLM, fugashi/UniDic, LaBSE,
+  WhisperX/TTS seams, genanki, py-fsrs sanity (all mapped in HANDOFF.md)

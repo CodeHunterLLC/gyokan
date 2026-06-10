@@ -1,0 +1,22 @@
+# systemd unit for the home server (HOST: adjust paths/user, then
+#   sudo cp deploy/parallel-reader-api.service /etc/systemd/system/
+#   sudo systemctl enable --now parallel-reader-api
+[Unit]
+Description=Parallel Reader API (FastAPI)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/parallel-reader
+EnvironmentFile=/opt/parallel-reader/.env
+# Bind to the Tailscale interface only (SPEC §3 decision #2: no exposed ports).
+# Replace 100.x.y.z with `tailscale ip -4`.
+ExecStart=/opt/parallel-reader/.venv/bin/uvicorn parallel_reader.api.app:app \
+  --host 100.x.y.z --port 8500 --app-dir src
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

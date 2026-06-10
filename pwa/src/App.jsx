@@ -3,6 +3,7 @@ import { fetchBundleCatalog, downloadBundle } from "./api.js";
 import { listStoredBundles, loadBundle, storeBundle } from "./opfs.js";
 import { openBundle } from "./db.js";
 import ReaderView from "./reader/ReaderView.jsx";
+import ReviewView from "./review/ReviewView.jsx";
 
 export default function App() {
   const [stored, setStored] = useState([]);
@@ -10,6 +11,7 @@ export default function App() {
   const [serverError, setServerError] = useState(null);
   const [progress, setProgress] = useState(null);
   const [open, setOpen] = useState(null);   // { id, bundle }
+  const [view, setView] = useState("library"); // library | review
   const [error, setError] = useState(null);
 
   const refresh = useCallback(async () => {
@@ -46,6 +48,14 @@ export default function App() {
     }
   }
 
+  if (view === "review") {
+    return <ReviewView onClose={() => setView("library")}
+                       onJumpToBook={async (bookId) => {
+                         setView("library");
+                         await openStored(bookId);
+                       }} />;
+  }
+
   if (open) {
     return (
       <ReaderView
@@ -61,7 +71,12 @@ export default function App() {
 
   return (
     <div>
-      <header className="appbar"><h1>Parallel Reader</h1></header>
+      <header className="appbar">
+        <h1>Parallel Reader</h1>
+        <button onClick={() => setView("review")} aria-label="review">
+          review
+        </button>
+      </header>
       {error && <div className="status error" onClick={() => setError(null)}>{error}</div>}
       <h2>On this device</h2>
       {stored.length === 0 && <div className="status">No bundles stored yet.</div>}
