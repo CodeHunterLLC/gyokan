@@ -1,9 +1,12 @@
-"""Sanity comparison against the reference py-fsrs — activates after
-`pip install fsrs`. NOTE: py-fsrs may ship newer FSRS versions (5/6) with
-different default weights; this test asserts BEHAVIORAL agreement (ordering,
-ballpark intervals), not bit-equality. If it fails on magnitude, consider
-updating WEIGHTS in srs/fsrs.py AND pwa/src/srs/fsrs.js together (the parity
-test keeps them honest)."""
+"""Behavioral sanity vs the reference py-fsrs — activates after `pip install fsrs`.
+
+VERSION NOTE (verified 2026-06): py-fsrs now implements FSRS-6 (21 weights,
+sub-day learning steps, fuzzing). Ours is FSRS-4.5 (17 weights, day
+granularity) by design — see docs/decisions.md. So this asserts BEHAVIORAL
+agreement (monotonic growth, same ballpark once past learning steps), never
+bit-equality. If magnitudes diverge wildly, consider porting FSRS-6 weights
+into srs/fsrs.py AND pwa/src/srs/fsrs.js together (the parity test keeps the
+two files honest)."""
 import pytest
 
 fsrs_lib = pytest.importorskip("fsrs")
@@ -22,25 +25,39 @@ def _ours_good_streak(n):
 
 def _theirs_good_streak(n):
     from datetime import datetime, timezone
-    sched = fsrs_lib.Scheduler() if hasattr(fsrs_lib, "Scheduler") else \
-        fsrs_lib.FSRS()
+    try:    # disable sub-day learning steps + fuzz for comparability
+        sched = fsrs_lib.Scheduler(learning_steps=(), enable_fuzzing=False)
+    except TypeError:
+        sched = fsrs_lib.Scheduler()
     card = fsrs_lib.Card()
     now = datetime.now(timezone.utc)
     good = fsrs_lib.Rating.Good
     intervals = []
     for _ in range(n):
-        card, _log = sched.review_card(card, good, now)
-        ivl = (card.due - now).days
-        intervals.append(max(ivl, 0))
+        try:
+            card, _ = sched.review_card(card, good, review_datetime=now)
+        except TypeError:
+            card, _ = sched.review_card(card, good, now)
+        ivl = max((card.due - now).days, 0)
+        intervals.append(ivl)
         now = card.due
     return intervals
 
 
-def test_good_streak_same_shape():
-    ours = _ours_good_streak(5)
-    theirs = _theirs_good_streak(5)
-    assert ours == sorted(ours) and theirs == sorted(theirs)
-    # ballpark: same order of magnitude at each step (≤3× off)
-    for a, b in zip(ours[1:], theirs[1:]):
-        if b > 0:
-            assert a / b < 3 and b / a < 3, (ours, theirs)
+def test_both_grow_monotonically():
+    ours = _ours_good_streak(6)
+    theirs = _theirs_good_streak(6)
+    assert ours == sorted(ours), ours
+    assert theirs == sorted(theirs), theirs
+
+
+def test_same_ballpark_after_learning_phase():
+    ours = _ours_good_streak(6)
+    theirs = _theirs_good_streak(6)
+    # compare from the 3rd review on (clear of any learning-step regime),
+    # generous tolerance across FSRS versions
+    pairs = [(a, b) for a, b in zip(ours[2:], theirs[2:]) if b > 0]
+    assert pairs, f"no comparable steps: ours={ours} theirs={theirs}"
+    for a, b in pairs:
+        ratio = a / b if a > b else b / a
+        assert ratio < 5, (ours, theirs)

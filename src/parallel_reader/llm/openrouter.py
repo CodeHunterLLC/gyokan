@@ -1,4 +1,7 @@
-"""OpenRouter client (free-model fallback) — WRITTEN-NOT-RUN (no egress)."""
+"""OpenRouter client (free-model fallback) — endpoint/shape verified against
+openrouter.ai docs 2026-06-10. Free ids carry the :free suffix; current good
+options: qwen/qwen3-235b-a22b:free, qwen/qwen3.6-plus-preview:free (1M ctx).
+Set via OPENROUTER_MODEL."""
 from __future__ import annotations
 
 import os
@@ -16,7 +19,7 @@ class OpenRouterClient:
                  timeout: float = 120.0):
         self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY", "")
         self.model = model or os.environ.get("OPENROUTER_MODEL",
-                                             "qwen/qwen3-32b:free")
+                                             "qwen/qwen3-235b-a22b:free")
         self.timeout = timeout
         self.name = f"openrouter:{self.model}"
         if not self.api_key:

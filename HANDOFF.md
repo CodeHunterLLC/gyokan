@@ -145,6 +145,13 @@ with file reuse on rerun. It runs end-to-end against the stubs today
 
 ## Recommended host-machine order (Copilot + Opus 4.8)
 
+**docs/copilot-prompts.md contains a ready-to-paste prompt per task below,
+each with an explicit acceptance criterion. docs/qa-phone.md is the phone
+test script.** API shapes in llm/gemini.py, llm/openrouter.py and the
+WhisperX seam docstring were verified against live docs on 2026-06-10;
+py-fsrs is now FSRS-6 while ours is FSRS-4.5 by design (see
+tests/host/test_pyfsrs_host.py docstring).
+
 **Start with `python3 scripts/host_checklist.py`** — it walks everything below,
 prints exactly what's missing and the next command, and is safe to re-run until
 all green. The numbered list is the same content for human reading:

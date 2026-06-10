@@ -1,21 +1,24 @@
 """WhisperX forced aligner — SKELETON. The rollup half is real and tested
 (audio/rollup.py); only `_transcribe_words` needs the host GPU.
 
-COPILOT TODO (the only seam):
+COPILOT TODO (the only seam) — API verified against m-bain/whisperX docs
+2026-06-10:
     1. pip install whisperx (CUDA torch already on host)
     2. In _transcribe_words():
          import whisperx
-         model = whisperx.load_model("large-v3", device="cuda",
+         model = whisperx.load_model(self.model_name, self.device,
                                      compute_type="float16")
          audio = whisperx.load_audio(str(audio_path))
          result = model.transcribe(audio, language=lang, batch_size=16)
-         align_model, meta = whisperx.load_align_model(language_code=lang,
-                                                       device="cuda")
+         align_model, meta = whisperx.load_align_model(
+             language_code=result["language"], device=self.device)
          aligned = whisperx.align(result["segments"], align_model, meta,
-                                  audio, "cuda")
+                                  audio, self.device,
+                                  return_char_alignments=False)
          return [WordSpan(w["word"], int(w["start"]*1000), int(w["end"]*1000))
                  for seg in aligned["segments"] for w in seg.get("words", [])
                  if "start" in w and "end" in w]
+       (words occasionally lack start/end — the guard above is required)
     3. Append WhisperXAligner() to ALIGNERS in
        tests/audio/test_audio_contracts.py and run pytest.
     4. Memory note: 5090/32GB is plenty for large-v3; free the align model

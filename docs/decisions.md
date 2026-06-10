@@ -28,3 +28,4 @@
 - api/app.py refactored to create_app() factory (testable instances) with module-level app for uvicorn; SERVE_PWA_DIST mounts the built PWA from the same server.
 - /ask prefer (local|cloud) reorders the chain per request — SPEC §6 model preference implemented server-side so all clients benefit.
 - EPUB parser tag matching is local-name based (EPUB2/no-namespace tolerant); leaf-div fallback for paragraph-less chapters; pre-parse HTML entity mapping.
+- 2026-06-10 web verification: Gemini auth moved to x-goog-api-key header (default model -> gemini-2.5-flash, free tier cut late 2025); OpenRouter free default -> qwen/qwen3-235b-a22b:free; WhisperX align() needs device + return_char_alignments; py-fsrs is FSRS-6 (21w) vs our FSRS-4.5 — behavioral-only comparison in host test.
