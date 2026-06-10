@@ -4,6 +4,7 @@ import { listStoredBundles, loadBundle, storeBundle } from "./opfs.js";
 import { openBundle } from "./db.js";
 import ReaderView from "./reader/ReaderView.jsx";
 import ReviewView from "./review/ReviewView.jsx";
+import SettingsView from "./SettingsView.jsx";
 
 export default function App() {
   const [stored, setStored] = useState([]);
@@ -48,6 +49,10 @@ export default function App() {
     }
   }
 
+  if (view === "settings") {
+    return <SettingsView onClose={() => { setView("library"); refresh(); }} />;
+  }
+
   if (view === "review") {
     return <ReviewView onClose={() => setView("library")}
                        onJumpToBook={async (bookId) => {
@@ -75,6 +80,9 @@ export default function App() {
         <h1>Parallel Reader</h1>
         <button onClick={() => setView("review")} aria-label="review">
           review
+        </button>
+        <button onClick={() => setView("settings")} aria-label="settings">
+          ⚙
         </button>
       </header>
       {error && <div className="status error" onClick={() => setError(null)}>{error}</div>}

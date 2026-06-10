@@ -1,15 +1,18 @@
 // Server access (FastAPI over Tailscale). Everything degrades gracefully
 // offline — the reader itself never needs the network (SPEC §6).
-const BASE = import.meta.env.VITE_API_BASE || "";
+function base() {
+  return localStorage.getItem("pr-api-base") ||
+    import.meta.env.VITE_API_BASE || "";
+}
 
 export async function fetchBundleCatalog() {
-  const res = await fetch(`${BASE}/bundles`, { signal: AbortSignal.timeout(4000) });
+  const res = await fetch(`${base()}/bundles`, { signal: AbortSignal.timeout(4000) });
   if (!res.ok) throw new Error(`catalog: HTTP ${res.status}`);
   return res.json();
 }
 
 export async function downloadBundle(id, onProgress) {
-  const res = await fetch(`${BASE}/bundles/${encodeURIComponent(id)}`);
+  const res = await fetch(`${base()}/bundles/${encodeURIComponent(id)}`);
   if (!res.ok) throw new Error(`bundle ${id}: HTTP ${res.status}`);
   const total = Number(res.headers.get("content-length")) || 0;
   const reader = res.body.getReader();
@@ -29,7 +32,11 @@ export async function downloadBundle(id, onProgress) {
 }
 
 export async function ask(payload) {
-  const res = await fetch(`${BASE}/ask`, {
+  const prefer = localStorage.getItem("pr-ask-prefer");
+  if (prefer === "local" || prefer === "cloud") {
+    payload = { ...payload, prefer };
+  }
+  const res = await fetch(`${base()}/ask`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(payload),

@@ -145,6 +145,10 @@ with file reuse on rerun. It runs end-to-end against the stubs today
 
 ## Recommended host-machine order (Copilot + Opus 4.8)
 
+**Start with `python3 scripts/host_checklist.py`** — it walks everything below,
+prints exactly what's missing and the next command, and is safe to re-run until
+all green. The numbered list is the same content for human reading:
+
 1. `git clone repo.git.bundle parallel-reader && cd parallel-reader`
 2. Python 3.11+ venv; `pip install pytest ebooklib? (not needed) fastapi
    'uvicorn[standard]' requests python-dotenv` → `pytest` (62 tests must pass as-is)
@@ -157,6 +161,14 @@ with file reuse on rerun. It runs end-to-end against the stubs today
 8. Phase 4 GPU seams: whisperx_aligner.py + tts_engines.py docstrings are the
    exact TODO maps; contract tests are waiting
 9. deploy/ has the systemd unit + step list for making it permanent
+10. `python3 scripts/fetch_data.py` downloads JMdict + installs UniDic;
+    `make help` lists all common commands; .github/workflows/ci.yml runs the
+    whole gauntlet if the repo gets a GitHub remote
+11. Real-book intake: `python3 -m parallel_reader inspect-epub <file>` to
+    triage, compile, then `python3 -m parallel_reader doctor <bundle>` to
+    verify integrity. The parser is hardened against EPUB2/NCX, div-paragraph
+    books, rp-ruby and undefined entities (testdata/hostile/) — if a real book
+    still breaks Stage 1, add it as a hostile fixture first, then fix.
 
 ## Exact first prompt for the next agent
 

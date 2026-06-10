@@ -40,3 +40,13 @@ export async function deleteBundle(id) {
   const dir = await bundlesDir();
   await dir.removeEntry(`${id}.sqlite`);
 }
+
+export async function bundleSize(id) {
+  try {
+    const dir = await bundlesDir();
+    const fh = await dir.getFileHandle(`${id}.sqlite`);
+    return (await fh.getFile()).size;
+  } catch {
+    return 0;
+  }
+}

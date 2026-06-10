@@ -28,6 +28,7 @@ class AskRequest:
     scope_type: str               # "paragraph" | "token" | "alignment_group"
     scope_id: int
     question: str
+    prefer: Optional[str] = None  # "local" | "cloud" | None (SPEC §6 Settings)
 
 
 def _qhash(question: str) -> str:
@@ -83,10 +84,18 @@ class AskService:
         self.bundles_dir = Path(bundles_dir)
         self._chain = chain   # None -> build lazily (test seam)
 
-    def _get_chain(self):
+    def _get_chain(self, prefer: Optional[str] = None):
         if self._chain is None:
             from ..llm.chain import build_ask_chain
             self._chain = build_ask_chain()
+        if prefer in ("local", "cloud") and hasattr(self._chain, "clients"):
+            local = [c for c in self._chain.clients
+                     if c.name.startswith("ollama")]
+            cloud = [c for c in self._chain.clients
+                     if not c.name.startswith("ollama")]
+            ordered = local + cloud if prefer == "local" else cloud + local
+            from ..llm.chain import ChainClient
+            return ChainClient(ordered) if ordered else self._chain
         return self._chain
 
     def ask(self, req: AskRequest) -> dict:
@@ -106,7 +115,7 @@ class AskService:
                         "cached": True}
             context = build_context(db, req.scope_type, req.scope_id)
             prompt = f"CONTEXT:\n{context}\n\nQUESTION: {req.question}"
-            answer, source = self._get_chain().generate_with_source(
+            answer, source = self._get_chain(req.prefer).generate_with_source(
                 prompt, system=ASK_SYSTEM)
             db.execute(
                 "INSERT OR REPLACE INTO ask_cache(scope_type,scope_id,"

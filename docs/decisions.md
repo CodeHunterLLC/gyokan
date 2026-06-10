@@ -24,3 +24,7 @@
 - Anki export server-side via genanki (client stays dependency-light); note fields denormalized at card creation so review works without the book bundle open.
 - Synthetic generator validates relation-vs-liberty consistency structurally (shape implies merge/split/drop/addition and must be logged) — the liberty log stays trustworthy as eval ground truth even when an LLM writes the book.
 - build_synthetic.py refactored onto synthbook.derive_artifacts: hand-written and generated books share one artifact path.
+- tests/host/ pattern: pre-written suites gated by pytest.importorskip — host work becomes 'pip install X, re-run pytest' instead of writing tests; sandbox runner treats module-level skips as skipped modules.
+- api/app.py refactored to create_app() factory (testable instances) with module-level app for uvicorn; SERVE_PWA_DIST mounts the built PWA from the same server.
+- /ask prefer (local|cloud) reorders the chain per request — SPEC §6 model preference implemented server-side so all clients benefit.
+- EPUB parser tag matching is local-name based (EPUB2/no-namespace tolerant); leaf-div fallback for paragraph-less chapters; pre-parse HTML entity mapping.

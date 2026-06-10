@@ -68,6 +68,12 @@ def _install_pytest_shim():
     class _SkipTest(Exception):
         pass
 
+    def importorskip(modname, reason=None):
+        try:
+            return __import__(modname)
+        except ImportError:
+            raise _SkipTest(reason or f"{modname} not installed")
+
     class _Mark:
         def __getattr__(self, name):
             def deco(*a, **k):
@@ -77,6 +83,7 @@ def _install_pytest_shim():
             return deco
 
     shim.raises = raises
+    shim.importorskip = importorskip
     shim.approx = approx
     shim.fixture = fixture
     shim.skip = skip
@@ -101,7 +108,10 @@ def main():
         mod = importlib.util.module_from_spec(spec)
         try:
             spec.loader.exec_module(mod)
-        except Exception:
+        except BaseException as e:
+            if type(e).__name__ in ("_SkipTest", "Skipped"):
+                skipped += 1          # whole module skipped (importorskip)
+                continue
             failed += 1
             failures.append((str(tf), traceback.format_exc()))
             continue

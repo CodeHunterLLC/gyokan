@@ -1,6 +1,9 @@
 // Audio pack download + OPFS storage (SPEC §6 Offline: audio packs are a
 // separate optional download to keep text sync light).
-const BASE = import.meta.env.VITE_API_BASE || "";
+function BASEF() {
+  return localStorage.getItem("pr-api-base") ||
+    import.meta.env.VITE_API_BASE || "";
+}
 
 async function audioDir(bundleId, create = false) {
   const root = await navigator.storage.getDirectory();
@@ -18,14 +21,14 @@ export async function hasAudioPack(bundleId) {
 }
 
 export async function downloadAudioPack(bundleId, onProgress) {
-  const res = await fetch(`${BASE}/bundles/${encodeURIComponent(bundleId)}/audio`);
+  const res = await fetch(`${BASEF()}/bundles/${encodeURIComponent(bundleId)}/audio`);
   if (!res.ok) throw new Error(`audio manifest: HTTP ${res.status}`);
   const manifest = await res.json();
   const dir = await audioDir(bundleId, true);
   let done = 0;
   for (const item of manifest) {
     const r = await fetch(
-      `${BASE}/bundles/${encodeURIComponent(bundleId)}/audio/${item.path}`);
+      `${BASEF()}/bundles/${encodeURIComponent(bundleId)}/audio/${item.path}`);
     if (!r.ok) throw new Error(`audio ${item.path}: HTTP ${r.status}`);
     const parts = item.path.split("/");
     let d = dir;
@@ -57,5 +60,31 @@ export async function audioUrl(bundleId, fileRef) {
 }
 
 export function streamingUrl(bundleId, fileRef) {
-  return `${BASE}/bundles/${encodeURIComponent(bundleId)}/audio/${fileRef}`;
+  return `${BASEF()}/bundles/${encodeURIComponent(bundleId)}/audio/${fileRef}`;
+}
+
+export async function deleteAudioPack(bundleId) {
+  const root = await navigator.storage.getDirectory();
+  const packs = await root.getDirectoryHandle("audio", { create: true });
+  await packs.removeEntry(bundleId, { recursive: true });
+}
+
+export async function audioPackSize(bundleId) {
+  try {
+    let total = 0;
+    async function walk(dir) {
+      for await (const [, h] of dir.entries()) {
+        if (h.kind === "file") total += (await h.getFile()).size;
+        else await walk(h);
+      }
+    }
+    await walk(await (async () => {
+      const root = await navigator.storage.getDirectory();
+      const packs = await root.getDirectoryHandle("audio");
+      return packs.getDirectoryHandle(bundleId);
+    })());
+    return total;
+  } catch {
+    return 0;
+  }
 }

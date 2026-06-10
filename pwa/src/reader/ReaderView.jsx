@@ -9,7 +9,13 @@ import { SCRIPT_MODES, FURIGANA_DENSITY } from "../script.js";
 export default function ReaderView({ bundle, bundleId, onClose }) {
   const meta = useMemo(() => bundle.meta(), [bundle]);
   const chapters = useMemo(() => bundle.chapters(), [bundle]);
-  const [chapterIdx, setChapterIdx] = useState(0);
+  const posKey = `pr-pos-${bundleId}`;
+  const [chapterIdx, setChapterIdx] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(posKey) || "null");
+      return saved?.chapterIdx ?? 0;
+    } catch { return 0; }
+  });
   const [mode, setMode] = useState("furigana");
   const [density, setDensity] = useState("all");
   const [lookup, setLookup] = useState(null);   // { token, paragraphId }
@@ -27,7 +33,36 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
     [bundle, chapter]
   );
 
-  useEffect(() => { window.scrollTo(0, 0); }, [chapterIdx]);
+  // restore + persist reading position (SPEC §5: device-local)
+  const restored = React.useRef(false);
+  useEffect(() => {
+    let y = 0;
+    if (!restored.current) {
+      restored.current = true;
+      try {
+        const saved = JSON.parse(localStorage.getItem(posKey) || "null");
+        if (saved?.chapterIdx === chapterIdx) y = saved.scrollY || 0;
+      } catch { /* ignore */ }
+    }
+    window.scrollTo(0, y);
+  }, [chapterIdx, posKey]);
+
+  useEffect(() => {
+    let t = null;
+    function onScroll() {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        localStorage.setItem(posKey, JSON.stringify(
+          { chapterIdx, scrollY: window.scrollY }));
+      }, 300);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [chapterIdx, posKey]);
 
   if (!chapter) return <div className="status">Empty bundle.</div>;
 

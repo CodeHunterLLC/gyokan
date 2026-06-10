@@ -1,0 +1,42 @@
+# CI for when the repo gets a remote (GitHub). Mirrors the host checklist's
+# core: full pytest (host-only tests auto-activate from the deps below),
+# mock e2e + evals, PWA install/test/build.
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install deps
+        run: |
+          pip install pytest fastapi 'uvicorn[standard]' httpx requests \
+            python-dotenv pyyaml lxml beautifulsoup4 numpy genanki
+      - name: Tests (incl. host-activating API/genanki suites)
+        run: pytest -q
+        env:
+          PYTHONPATH: src
+      - name: Mock end-to-end + evals
+        run: python3 scripts/run_mock_e2e.py /tmp/e2e.sqlite
+
+  pwa:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pwa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm test
+      - run: npm run build
