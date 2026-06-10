@@ -22,3 +22,5 @@
 - FSRS-4.5 with linear initial difficulty (exponential D0 is FSRS-5 w/ different weights — caught by property test); day-granularity scheduling, no sub-day learning steps in v1.
 - SRS sync: server-canonical, last-write-wins per card on updated_at; review logs append-only idempotent by id.
 - Anki export server-side via genanki (client stays dependency-light); note fields denormalized at card creation so review works without the book bundle open.
+- Synthetic generator validates relation-vs-liberty consistency structurally (shape implies merge/split/drop/addition and must be logged) — the liberty log stays trustworthy as eval ground truth even when an LLM writes the book.
+- build_synthetic.py refactored onto synthbook.derive_artifacts: hand-written and generated books share one artifact path.

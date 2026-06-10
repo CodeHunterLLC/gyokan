@@ -8,5 +8,8 @@
   - SRS: **FSRS-4.5 fully implemented** (Py↔JS exact parity), /srs/sync server
     tested (LWW), Anki note builder tested, genanki export seam
 - Verification: **93 sandbox tests green**; e2e demo passes both evals
+- Session 3: **synthetic book generator engine** — LLM generation of new
+  ground-truth book pairs (validated, repair loop, vocab-constraint mode,
+  EPUB emission); build_synthetic refactored onto the shared engine; 100 tests
 - Host-deferred: npm install/test/build + phone, live LLM, fugashi/UniDic, LaBSE,
   WhisperX/TTS seams, genanki, py-fsrs sanity (all mapped in HANDOFF.md)

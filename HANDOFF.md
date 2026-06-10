@@ -132,6 +132,17 @@ with file reuse on rerun. It runs end-to-end against the stubs today
 - [ ] Full JMdict download + coverage check
 
 
+### synthbook.generate_book() — live generation (engine is DONE, tested)
+- Status: machinery complete (prompt design per SPEC §11, schema validation,
+  repair loop, vocabulary-constraint mode, artifact derivation shared with the
+  hand-written fixture); only LIVE generation needs an LLM
+- Entry point: `python3 scripts/generate_synthetic_book.py --theme "..."
+  --out testdata/generated/<name>` (add --constrain-to-lexicon to keep the
+  FixtureTokenizer/ruby path working; otherwise tokenize with fugashi)
+- Tests: tests/test_synthbook.py (incl. full pipeline compile of a generated
+  book); live checkbox = generate one book, eyeball the JP, run the evals
+  against its liberty_log.json
+
 ## Recommended host-machine order (Copilot + Opus 4.8)
 
 1. `git clone repo.git.bundle parallel-reader && cd parallel-reader`

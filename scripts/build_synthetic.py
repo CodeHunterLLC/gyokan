@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "testdata" / "synthetic"))
 
 import lexicon_data as L  # noqa: E402
-from parallel_reader.epub.writer import BookDoc, ChapterDoc, write_epub  # noqa: E402
+from parallel_reader.synthbook import derive_artifacts  # noqa: E402
 from parallel_reader.tokenize.fixture import FixtureTokenizer  # noqa: E402
 
 OUT = ROOT / "testdata" / "synthetic"
@@ -72,82 +72,16 @@ def build_mini_jmdict(seq):
     return "\n".join(out)
 
 
-def ruby_html(text, tok):
-    parts, cursor = [], 0
-    for t in tok.tokenize(text):
-        parts.append(escape(text[cursor:t.char_start]))
-        if t.pos not in ("punctuation", "unknown") and KANJI_RE.search(t.surface):
-            parts.append(f"<ruby>{escape(t.surface)}<rt>{escape(t.reading_kana)}</rt></ruby>")
-        else:
-            parts.append(escape(t.surface))
-        cursor = t.char_end
-    parts.append(escape(text[cursor:]))
-    return "".join(parts)
-
-
 def main():
     src = yaml.safe_load((OUT / "source.yaml").read_text(encoding="utf-8"))
     lexicon, seq = build_lexicon()
     (OUT / "lexicon.json").write_text(
         json.dumps(lexicon, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "mini_jmdict.xml").write_text(build_mini_jmdict(seq), encoding="utf-8")
-    tok = FixtureTokenizer({e["surface"]: e for e in lexicon["entries"]}, strict=True)
-
-    jp_book = {"title": src["meta"]["title_jp"], "chapters": []}
-    en_book = {"title": src["meta"]["title_en"], "chapters": []}
-    liberties, truth = [], []
-
-    for ci, ch in enumerate(src["chapters"]):
-        jp_ch = {"title": ch["title_jp"], "paragraphs": []}
-        en_ch = {"title": ch["title_en"], "paragraphs": []}
-        for item in ch["items"]:
-            jps, ens = item.get("jp") or [], item.get("en") or []
-            jp_idx = list(range(len(jp_ch["paragraphs"]),
-                                len(jp_ch["paragraphs"]) + len(jps)))
-            en_idx = list(range(len(en_ch["paragraphs"]),
-                                len(en_ch["paragraphs"]) + len(ens)))
-            jp_ch["paragraphs"].extend(jps)
-            en_ch["paragraphs"].extend(ens)
-            relation = {(1, 1): "1to1", (2, 1): "merge", (1, 2): "split",
-                        (1, 0): "jp_only", (0, 1): "en_only"}[(len(jps), len(ens))]
-            truth.append({"chapter": ci, "jp": jp_idx, "en": en_idx,
-                          "relation": relation})
-            for lib in item.get("liberties", []):
-                liberties.append({"chapter": ci, "jp": jp_idx, "en": en_idx,
-                                  "type": lib["type"], "note": lib["note"]})
-        # strict coverage check — every JP paragraph must tokenize fully
-        for p in jp_ch["paragraphs"]:
-            tok.tokenize(p)
-        jp_book["chapters"].append(jp_ch)
-        en_book["chapters"].append(en_ch)
-
-    (OUT / "jp.json").write_text(json.dumps(jp_book, ensure_ascii=False, indent=1),
-                                 encoding="utf-8")
-    (OUT / "en.json").write_text(json.dumps(en_book, ensure_ascii=False, indent=1),
-                                 encoding="utf-8")
-    (OUT / "liberty_log.json").write_text(
-        json.dumps(liberties, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT / "alignment_truth.json").write_text(
-        json.dumps(truth, ensure_ascii=False, indent=1), encoding="utf-8")
-
-    jp_doc = BookDoc(title=jp_book["title"], lang="ja", author="synthetic-fixture",
-                     identifier="urn:synthetic:jp:v1")
-    for ch in jp_book["chapters"]:
-        paras = [ruby_html(p, tok) if i == 0 else escape(p)
-                 for i, p in enumerate(ch["paragraphs"])]
-        jp_doc.chapters.append(ChapterDoc(title=ch["title"], paragraphs_html=paras))
-    write_epub(jp_doc, OUT / "book_jp.epub")
-
-    en_doc = BookDoc(title=en_book["title"], lang="en", author="synthetic-fixture",
-                     identifier="urn:synthetic:en:v1")
-    for ch in en_book["chapters"]:
-        en_doc.chapters.append(ChapterDoc(
-            title=ch["title"], paragraphs_html=[escape(p) for p in ch["paragraphs"]]))
-    write_epub(en_doc, OUT / "book_en.epub")
-
-    n_jp = sum(len(c["paragraphs"]) for c in jp_book["chapters"])
-    n_en = sum(len(c["paragraphs"]) for c in en_book["chapters"])
-    print(f"OK: {n_jp} JP / {n_en} EN paragraphs, {len(liberties)} liberties, "
+    tok = FixtureTokenizer({e["surface"]: e for e in lexicon["entries"]})
+    stats = derive_artifacts(src, OUT, tokenizer=tok)
+    print(f"OK: {stats['jp_paragraphs']} JP / {stats['en_paragraphs']} EN "
+          f"paragraphs, {stats['liberties']} liberties, "
           f"{len(lexicon['entries'])} lexicon entries")
 
 

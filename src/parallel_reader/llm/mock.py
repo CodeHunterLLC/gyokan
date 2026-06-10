@@ -91,3 +91,17 @@ class QuotaAfterNMock:
             raise QuotaError(f"{self.name}: quota exhausted")
         self._left -= 1
         return self._inner.generate(prompt, system=system, json_mode=json_mode)
+
+
+class SequenceMock:
+    """Returns queued responses in order (repair-loop tests)."""
+
+    def __init__(self, responses, name: str = "mock:sequence"):
+        self._responses = list(responses)
+        self.name = name
+
+    def generate(self, prompt: str, *, system: Optional[str] = None,
+                 json_mode: bool = False) -> str:
+        if not self._responses:
+            raise BadResponseError(f"{self.name}: out of queued responses")
+        return self._responses.pop(0)
