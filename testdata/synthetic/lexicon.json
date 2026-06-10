@@ -1,0 +1,2371 @@
+{
+ "entries": [
+  {
+   "surface": "四月",
+   "lemma": "四月",
+   "reading": "しがつ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000098
+  },
+  {
+   "surface": "朝",
+   "lemma": "朝",
+   "reading": "あさ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000145
+  },
+  {
+   "surface": "桜",
+   "lemma": "桜",
+   "reading": "さくら",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000151
+  },
+  {
+   "surface": "花びら",
+   "lemma": "花びら",
+   "reading": "はなびら",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000180
+  },
+  {
+   "surface": "校門",
+   "lemma": "校門",
+   "reading": "こうもん",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000150
+  },
+  {
+   "surface": "前",
+   "lemma": "前",
+   "reading": "まえ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000091
+  },
+  {
+   "surface": "二年生",
+   "lemma": "二年生",
+   "reading": "にねんせい",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000077
+  },
+  {
+   "surface": "天文部",
+   "lemma": "天文部",
+   "reading": "てんもんぶ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000105
+  },
+  {
+   "surface": "部長",
+   "lemma": "部長",
+   "reading": "ぶちょう",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000195
+  },
+  {
+   "surface": "友達",
+   "lemma": "友達",
+   "reading": "ともだち",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000094
+  },
+  {
+   "surface": "手",
+   "lemma": "手",
+   "reading": "て",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000125
+  },
+  {
+   "surface": "二人",
+   "lemma": "二人",
+   "reading": "ふたり",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000075
+  },
+  {
+   "surface": "一緒",
+   "lemma": "一緒",
+   "reading": "いっしょ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000069
+  },
+  {
+   "surface": "教室",
+   "lemma": "教室",
+   "reading": "きょうしつ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000129
+  },
+  {
+   "surface": "転校生",
+   "lemma": "転校生",
+   "reading": "てんこうせい",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000189
+  },
+  {
+   "surface": "先生",
+   "lemma": "先生",
+   "reading": "せんせい",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000085
+  },
+  {
+   "surface": "今日",
+   "lemma": "今日",
+   "reading": "きょう",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000079
+  },
+  {
+   "surface": "仲間",
+   "lemma": "仲間",
+   "reading": "なかま",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000080
+  },
+  {
+   "surface": "背",
+   "lemma": "背",
+   "reading": "せ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000177
+  },
+  {
+   "surface": "少年",
+   "lemma": "少年",
+   "reading": "しょうねん",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000114
+  },
+  {
+   "surface": "髪",
+   "lemma": "髪",
+   "reading": "かみ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000209
+  },
+  {
+   "surface": "目",
+   "lemma": "目",
+   "reading": "め",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000166
+  },
+  {
+   "surface": "窓",
+   "lemma": "窓",
+   "reading": "まど",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000170
+  },
+  {
+   "surface": "外",
+   "lemma": "外",
+   "reading": "そと",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000101
+  },
+  {
+   "surface": "席",
+   "lemma": "席",
+   "reading": "せき",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000117
+  },
+  {
+   "surface": "声",
+   "lemma": "声",
+   "reading": "こえ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000099
+  },
+  {
+   "surface": "昼休み",
+   "lemma": "昼休み",
+   "reading": "ひるやすみ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000138
+  },
+  {
+   "surface": "屋上",
+   "lemma": "屋上",
+   "reading": "おくじょう",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000115
+  },
+  {
+   "surface": "弁当",
+   "lemma": "弁当",
+   "reading": "べんとう",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000119
+  },
+  {
+   "surface": "こと",
+   "lemma": "こと",
+   "reading": "こと",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000017
+  },
+  {
+   "surface": "時",
+   "lemma": "時",
+   "reading": "とき",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000139
+  },
+  {
+   "surface": "ドア",
+   "lemma": "ドア",
+   "reading": "どあ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000059
+  },
+  {
+   "surface": "猫",
+   "lemma": "猫",
+   "reading": "ねこ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000163
+  },
+  {
+   "surface": "空",
+   "lemma": "空",
+   "reading": "そら",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000169
+  },
+  {
+   "surface": "夜",
+   "lemma": "夜",
+   "reading": "よる",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000102
+  },
+  {
+   "surface": "星",
+   "lemma": "星",
+   "reading": "ほし",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000133
+  },
+  {
+   "surface": "昔",
+   "lemma": "昔",
+   "reading": "むかし",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000132
+  },
+  {
+   "surface": "顔",
+   "lemma": "顔",
+   "reading": "かお",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000203
+  },
+  {
+   "surface": "決まり",
+   "lemma": "決まり",
+   "reading": "きまり",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000157
+  },
+  {
+   "surface": "笑顔",
+   "lemma": "笑顔",
+   "reading": "えがお",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000172
+  },
+  {
+   "surface": "放課後",
+   "lemma": "放課後",
+   "reading": "ほうかご",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000128
+  },
+  {
+   "surface": "三人",
+   "lemma": "三人",
+   "reading": "さんにん",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000071
+  },
+  {
+   "surface": "部室",
+   "lemma": "部室",
+   "reading": "ぶしつ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000194
+  },
+  {
+   "surface": "望遠鏡",
+   "lemma": "望遠鏡",
+   "reading": "ぼうえんきょう",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000144
+  },
+  {
+   "surface": "一つ",
+   "lemma": "一つ",
+   "reading": "ひとつ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000065
+  },
+  {
+   "surface": "八月",
+   "lemma": "八月",
+   "reading": "はちがつ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000087
+  },
+  {
+   "surface": "夏合宿",
+   "lemma": "夏合宿",
+   "reading": "なつがっしゅく",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000100
+  },
+  {
+   "surface": "準備",
+   "lemma": "準備",
+   "reading": "じゅんび",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000161
+  },
+  {
+   "surface": "今夜",
+   "lemma": "今夜",
+   "reading": "こんや",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000078
+  },
+  {
+   "surface": "ピーク",
+   "lemma": "ピーク",
+   "reading": "ぴーく",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000061
+  },
+  {
+   "surface": "雨",
+   "lemma": "雨",
+   "reading": "あめ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000201
+  },
+  {
+   "surface": "槍",
+   "lemma": "槍",
+   "reading": "やり",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000152
+  },
+  {
+   "surface": "機材",
+   "lemma": "機材",
+   "reading": "きざい",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000154
+  },
+  {
+   "surface": "三ヶ月",
+   "lemma": "三ヶ月",
+   "reading": "さんかげつ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000070
+  },
+  {
+   "surface": "部",
+   "lemma": "部",
+   "reading": "ぶ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000193
+  },
+  {
+   "surface": "日",
+   "lemma": "日",
+   "reading": "ひ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000131
+  },
+  {
+   "surface": "一番星",
+   "lemma": "一番星",
+   "reading": "いちばんぼし",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000068
+  },
+  {
+   "surface": "隣",
+   "lemma": "隣",
+   "reading": "となり",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000200
+  },
+  {
+   "surface": "子供",
+   "lemma": "子供",
+   "reading": "こども",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000109
+  },
+  {
+   "surface": "ころ",
+   "lemma": "ころ",
+   "reading": "ころ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000019
+  },
+  {
+   "surface": "何度",
+   "lemma": "何度",
+   "reading": "なんど",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000082
+  },
+  {
+   "surface": "時間",
+   "lemma": "時間",
+   "reading": "じかん",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000140
+  },
+  {
+   "surface": "町",
+   "lemma": "町",
+   "reading": "まち",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000165
+  },
+  {
+   "surface": "同じ",
+   "lemma": "同じ",
+   "reading": "おなじ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000097
+  },
+  {
+   "surface": "一人",
+   "lemma": "一人",
+   "reading": "ひとり",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000066
+  },
+  {
+   "surface": "遠く",
+   "lemma": "遠く",
+   "reading": "とおく",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000192
+  },
+  {
+   "surface": "虫",
+   "lemma": "虫",
+   "reading": "むし",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000181
+  },
+  {
+   "surface": "午後",
+   "lemma": "午後",
+   "reading": "ごご",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000093
+  },
+  {
+   "surface": "九時",
+   "lemma": "九時",
+   "reading": "くじ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000074
+  },
+  {
+   "surface": "最初",
+   "lemma": "最初",
+   "reading": "さいしょ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000142
+  },
+  {
+   "surface": "流星",
+   "lemma": "流星",
+   "reading": "りゅうせい",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000160
+  },
+  {
+   "surface": "願い事",
+   "lemma": "願い事",
+   "reading": "ねがいごと",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000204
+  },
+  {
+   "surface": "秘密",
+   "lemma": "秘密",
+   "reading": "ひみつ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000168
+  },
+  {
+   "surface": "来年",
+   "lemma": "来年",
+   "reading": "らいねん",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000149
+  },
+  {
+   "surface": "再来年",
+   "lemma": "再来年",
+   "reading": "さらいねん",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000088
+  },
+  {
+   "surface": "約束",
+   "lemma": "約束",
+   "reading": "やくそく",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000174
+  },
+  {
+   "surface": "夜明け",
+   "lemma": "夜明け",
+   "reading": "よあけ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000103
+  },
+  {
+   "surface": "片付け",
+   "lemma": "片付け",
+   "reading": "かたづけ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000162
+  },
+  {
+   "surface": "あくび",
+   "lemma": "あくび",
+   "reading": "あくび",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000001
+  },
+  {
+   "surface": "腕",
+   "lemma": "腕",
+   "reading": "うで",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000178
+  },
+  {
+   "surface": "朝日",
+   "lemma": "朝日",
+   "reading": "あさひ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000146
+  },
+  {
+   "surface": "山",
+   "lemma": "山",
+   "reading": "やま",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000116
+  },
+  {
+   "surface": "上",
+   "lemma": "上",
+   "reading": "うえ",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000073
+  },
+  {
+   "surface": "一日",
+   "lemma": "一日",
+   "reading": "いちにち",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000067
+  },
+  {
+   "surface": "星空",
+   "lemma": "星空",
+   "reading": "ほしぞら",
+   "pos": "noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000134
+  },
+  {
+   "surface": "星野",
+   "lemma": "星野",
+   "reading": "ほしの",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000136
+  },
+  {
+   "surface": "ハルカ",
+   "lemma": "ハルカ",
+   "reading": "はるか",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000060
+  },
+  {
+   "surface": "星見高校",
+   "lemma": "星見高校",
+   "reading": "ほしみこうこう",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000135
+  },
+  {
+   "surface": "田中",
+   "lemma": "田中",
+   "reading": "たなか",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000164
+  },
+  {
+   "surface": "ミキ",
+   "lemma": "ミキ",
+   "reading": "みき",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000063
+  },
+  {
+   "surface": "月島",
+   "lemma": "月島",
+   "reading": "つきしま",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000143
+  },
+  {
+   "surface": "レン",
+   "lemma": "レン",
+   "reading": "れん",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000064
+  },
+  {
+   "surface": "ペルセウス座流星群",
+   "lemma": "ペルセウス座流星群",
+   "reading": "ぺるせうすざりゅうせいぐん",
+   "pos": "proper-noun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000062
+  },
+  {
+   "surface": "彼",
+   "lemma": "彼",
+   "reading": "かれ",
+   "pos": "pronoun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000121
+  },
+  {
+   "surface": "みんな",
+   "lemma": "みんな",
+   "reading": "みんな",
+   "pos": "pronoun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000049
+  },
+  {
+   "surface": "ここ",
+   "lemma": "ここ",
+   "reading": "ここ",
+   "pos": "pronoun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000016
+  },
+  {
+   "surface": "何",
+   "lemma": "何",
+   "reading": "なに",
+   "pos": "pronoun",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000081
+  },
+  {
+   "surface": "あの",
+   "lemma": "あの",
+   "reading": "あの",
+   "pos": "determiner",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000002
+  },
+  {
+   "surface": "その",
+   "lemma": "その",
+   "reading": "その",
+   "pos": "determiner",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000026
+  },
+  {
+   "surface": "この",
+   "lemma": "この",
+   "reading": "この",
+   "pos": "determiner",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000018
+  },
+  {
+   "surface": "そんな",
+   "lemma": "そんな",
+   "reading": "そんな",
+   "pos": "determiner",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000028
+  },
+  {
+   "surface": "こんな",
+   "lemma": "こんな",
+   "reading": "こんな",
+   "pos": "determiner",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000020
+  },
+  {
+   "surface": "どの",
+   "lemma": "どの",
+   "reading": "どの",
+   "pos": "determiner",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000039
+  },
+  {
+   "surface": "舞う",
+   "lemma": "舞う",
+   "reading": "まう",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000179
+  },
+  {
+   "surface": "振る",
+   "lemma": "振る",
+   "reading": "ふる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000127
+  },
+  {
+   "surface": "答える",
+   "lemma": "答える",
+   "reading": "こたえる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000173
+  },
+  {
+   "surface": "歩く",
+   "lemma": "歩く",
+   "reading": "あるく",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000156
+  },
+  {
+   "surface": "来る",
+   "lemma": "来る",
+   "reading": "くる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000148
+  },
+  {
+   "surface": "言う",
+   "lemma": "言う",
+   "reading": "いう",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000187
+  },
+  {
+   "surface": "驚く",
+   "lemma": "驚く",
+   "reading": "おどろく",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000207
+  },
+  {
+   "surface": "入る",
+   "lemma": "入る",
+   "reading": "はいる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000086
+  },
+  {
+   "surface": "なる",
+   "lemma": "なる",
+   "reading": "なる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000042
+  },
+  {
+   "surface": "紹介する",
+   "lemma": "紹介する",
+   "reading": "しょうかいする",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000175
+  },
+  {
+   "surface": "座る",
+   "lemma": "座る",
+   "reading": "すわる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000118
+  },
+  {
+   "surface": "食べる",
+   "lemma": "食べる",
+   "reading": "たべる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000205
+  },
+  {
+   "surface": "開く",
+   "lemma": "開く",
+   "reading": "あく",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000198
+  },
+  {
+   "surface": "聞く",
+   "lemma": "聞く",
+   "reading": "きく",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000176
+  },
+  {
+   "surface": "借りる",
+   "lemma": "借りる",
+   "reading": "かりる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000084
+  },
+  {
+   "surface": "見上げる",
+   "lemma": "見上げる",
+   "reading": "みあげる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000184
+  },
+  {
+   "surface": "見合わせる",
+   "lemma": "見合わせる",
+   "reading": "みあわせる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000185
+  },
+  {
+   "surface": "笑う",
+   "lemma": "笑う",
+   "reading": "わらう",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000171
+  },
+  {
+   "surface": "行く",
+   "lemma": "行く",
+   "reading": "いく",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000182
+  },
+  {
+   "surface": "ある",
+   "lemma": "ある",
+   "reading": "ある",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000003
+  },
+  {
+   "surface": "迎える",
+   "lemma": "迎える",
+   "reading": "むかえる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000190
+  },
+  {
+   "surface": "降る",
+   "lemma": "降る",
+   "reading": "ふる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000199
+  },
+  {
+   "surface": "観測する",
+   "lemma": "観測する",
+   "reading": "かんそくする",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000186
+  },
+  {
+   "surface": "運ぶ",
+   "lemma": "運ぶ",
+   "reading": "はこぶ",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000191
+  },
+  {
+   "surface": "折れる",
+   "lemma": "折れる",
+   "reading": "おれる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000126
+  },
+  {
+   "surface": "チェックする",
+   "lemma": "チェックする",
+   "reading": "ちぇっくする",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000058
+  },
+  {
+   "surface": "沈む",
+   "lemma": "沈む",
+   "reading": "しずむ",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000158
+  },
+  {
+   "surface": "見る",
+   "lemma": "見る",
+   "reading": "みる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000183
+  },
+  {
+   "surface": "叫ぶ",
+   "lemma": "叫ぶ",
+   "reading": "さけぶ",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000096
+  },
+  {
+   "surface": "映す",
+   "lemma": "映す",
+   "reading": "うつす",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000137
+  },
+  {
+   "surface": "黙る",
+   "lemma": "黙る",
+   "reading": "だまる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000211
+  },
+  {
+   "surface": "話し始める",
+   "lemma": "話し始める",
+   "reading": "はなしはじめる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000188
+  },
+  {
+   "surface": "引っ越す",
+   "lemma": "引っ越す",
+   "reading": "ひっこす",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000120
+  },
+  {
+   "surface": "作る",
+   "lemma": "作る",
+   "reading": "つくる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000083
+  },
+  {
+   "surface": "安心する",
+   "lemma": "安心する",
+   "reading": "あんしんする",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000110
+  },
+  {
+   "surface": "思える",
+   "lemma": "思える",
+   "reading": "おもえる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000124
+  },
+  {
+   "surface": "いる",
+   "lemma": "いる",
+   "reading": "いる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000006
+  },
+  {
+   "surface": "する",
+   "lemma": "する",
+   "reading": "する",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000024
+  },
+  {
+   "surface": "横切る",
+   "lemma": "横切る",
+   "reading": "よこぎる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000153
+  },
+  {
+   "surface": "閉じる",
+   "lemma": "閉じる",
+   "reading": "とじる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000197
+  },
+  {
+   "surface": "流れる",
+   "lemma": "流れる",
+   "reading": "ながれる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000159
+  },
+  {
+   "surface": "ささやく",
+   "lemma": "ささやく",
+   "reading": "ささやく",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000021
+  },
+  {
+   "surface": "うなずく",
+   "lemma": "うなずく",
+   "reading": "うなずく",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000007
+  },
+  {
+   "surface": "出る",
+   "lemma": "出る",
+   "reading": "でる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000089
+  },
+  {
+   "surface": "始める",
+   "lemma": "始める",
+   "reading": "はじめる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000108
+  },
+  {
+   "surface": "始まる",
+   "lemma": "始まる",
+   "reading": "はじまる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000107
+  },
+  {
+   "surface": "忘れる",
+   "lemma": "忘れる",
+   "reading": "わすれる",
+   "pos": "verb",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000122
+  },
+  {
+   "surface": "騒がしい",
+   "lemma": "騒がしい",
+   "reading": "さわがしい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000206
+  },
+  {
+   "surface": "新しい",
+   "lemma": "新しい",
+   "reading": "あたらしい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000130
+  },
+  {
+   "surface": "高い",
+   "lemma": "高い",
+   "reading": "たかい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000208
+  },
+  {
+   "surface": "黒い",
+   "lemma": "黒い",
+   "reading": "くろい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000210
+  },
+  {
+   "surface": "小さい",
+   "lemma": "小さい",
+   "reading": "ちいさい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000111
+  },
+  {
+   "surface": "暗い",
+   "lemma": "暗い",
+   "reading": "くらい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000141
+  },
+  {
+   "surface": "いい",
+   "lemma": "いい",
+   "reading": "いい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000004
+  },
+  {
+   "surface": "忙しい",
+   "lemma": "忙しい",
+   "reading": "いそがしい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000123
+  },
+  {
+   "surface": "重い",
+   "lemma": "重い",
+   "reading": "おもい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000196
+  },
+  {
+   "surface": "すごい",
+   "lemma": "すごい",
+   "reading": "すごい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000023
+  },
+  {
+   "surface": "眠い",
+   "lemma": "眠い",
+   "reading": "ねむい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000167
+  },
+  {
+   "surface": "古い",
+   "lemma": "古い",
+   "reading": "ふるい",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000095
+  },
+  {
+   "surface": "静か",
+   "lemma": "静か",
+   "reading": "しずか",
+   "pos": "na-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000202
+  },
+  {
+   "surface": "好き",
+   "lemma": "好き",
+   "reading": "すき",
+   "pos": "na-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000106
+  },
+  {
+   "surface": "大事",
+   "lemma": "大事",
+   "reading": "だいじ",
+   "pos": "na-adjective",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000104
+  },
+  {
+   "surface": "ない",
+   "lemma": "ない",
+   "reading": "ない",
+   "pos": "i-adjective",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000041
+  },
+  {
+   "surface": "少し",
+   "lemma": "少し",
+   "reading": "すこし",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000112
+  },
+  {
+   "surface": "少しずつ",
+   "lemma": "少しずつ",
+   "reading": "すこしずつ",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000113
+  },
+  {
+   "surface": "本当に",
+   "lemma": "本当に",
+   "reading": "ほんとうに",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000147
+  },
+  {
+   "surface": "また",
+   "lemma": "また",
+   "reading": "また",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000048
+  },
+  {
+   "surface": "いつも",
+   "lemma": "いつも",
+   "reading": "いつも",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000005
+  },
+  {
+   "surface": "初めて",
+   "lemma": "初めて",
+   "reading": "はじめて",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000090
+  },
+  {
+   "surface": "ゆっくり",
+   "lemma": "ゆっくり",
+   "reading": "ゆっくり",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000051
+  },
+  {
+   "surface": "どうして",
+   "lemma": "どうして",
+   "reading": "どうして",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000038
+  },
+  {
+   "surface": "ただ",
+   "lemma": "ただ",
+   "reading": "ただ",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000029
+  },
+  {
+   "surface": "次々",
+   "lemma": "次々",
+   "reading": "つぎつぎ",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000155
+  },
+  {
+   "surface": "ずっと",
+   "lemma": "ずっと",
+   "reading": "ずっと",
+   "pos": "adverb",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000025
+  },
+  {
+   "surface": "十",
+   "lemma": "十",
+   "reading": "じゅう",
+   "pos": "number",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000092
+  },
+  {
+   "surface": "二十",
+   "lemma": "二十",
+   "reading": "にじゅう",
+   "pos": "number",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000076
+  },
+  {
+   "surface": "三十",
+   "lemma": "三十",
+   "reading": "さんじゅう",
+   "pos": "number",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000072
+  },
+  {
+   "surface": "でも",
+   "lemma": "でも",
+   "reading": "でも",
+   "pos": "conjunction",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000036
+  },
+  {
+   "surface": "だから",
+   "lemma": "だから",
+   "reading": "だから",
+   "pos": "conjunction",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000031
+  },
+  {
+   "surface": "それから",
+   "lemma": "それから",
+   "reading": "それから",
+   "pos": "conjunction",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000027
+  },
+  {
+   "surface": "じゃあ",
+   "lemma": "じゃあ",
+   "reading": "じゃあ",
+   "pos": "conjunction",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000022
+  },
+  {
+   "surface": "おはよう",
+   "lemma": "おはよう",
+   "reading": "おはよう",
+   "pos": "interjection",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000009
+  },
+  {
+   "surface": "ようこそ",
+   "lemma": "ようこそ",
+   "reading": "ようこそ",
+   "pos": "interjection",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000053
+  },
+  {
+   "surface": "うん",
+   "lemma": "うん",
+   "reading": "うん",
+   "pos": "interjection",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000008
+  },
+  {
+   "surface": "よろしく",
+   "lemma": "よろしく",
+   "reading": "よろしく",
+   "pos": "expression",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000055
+  },
+  {
+   "surface": "お願いします",
+   "lemma": "お願いします",
+   "reading": "おねがいします",
+   "pos": "expression",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000011
+  },
+  {
+   "surface": "お疲れ様",
+   "lemma": "お疲れ様",
+   "reading": "おつかれさま",
+   "pos": "expression",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000010
+  },
+  {
+   "surface": "は",
+   "lemma": "は",
+   "reading": "は",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000046
+  },
+  {
+   "surface": "が",
+   "lemma": "が",
+   "reading": "が",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000013
+  },
+  {
+   "surface": "を",
+   "lemma": "を",
+   "reading": "を",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000057
+  },
+  {
+   "surface": "に",
+   "lemma": "に",
+   "reading": "に",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000043
+  },
+  {
+   "surface": "で",
+   "lemma": "で",
+   "reading": "で",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000034
+  },
+  {
+   "surface": "と",
+   "lemma": "と",
+   "reading": "と",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000037
+  },
+  {
+   "surface": "へ",
+   "lemma": "へ",
+   "reading": "へ",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000047
+  },
+  {
+   "surface": "も",
+   "lemma": "も",
+   "reading": "も",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000050
+  },
+  {
+   "surface": "の",
+   "lemma": "の",
+   "reading": "の",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000045
+  },
+  {
+   "surface": "より",
+   "lemma": "より",
+   "reading": "より",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000054
+  },
+  {
+   "surface": "ね",
+   "lemma": "ね",
+   "reading": "ね",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000044
+  },
+  {
+   "surface": "よ",
+   "lemma": "よ",
+   "reading": "よ",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000052
+  },
+  {
+   "surface": "か",
+   "lemma": "か",
+   "reading": "か",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000012
+  },
+  {
+   "surface": "な",
+   "lemma": "な",
+   "reading": "な",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000040
+  },
+  {
+   "surface": "だけ",
+   "lemma": "だけ",
+   "reading": "だけ",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000032
+  },
+  {
+   "surface": "くらい",
+   "lemma": "くらい",
+   "reading": "くらい",
+   "pos": "particle",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000014
+  },
+  {
+   "surface": "だ",
+   "lemma": "だ",
+   "reading": "だ",
+   "pos": "auxiliary",
+   "conj_type": null,
+   "conj_form": "dictionary",
+   "jmdict_id": 5000030
+  },
+  {
+   "surface": "です",
+   "lemma": "です",
+   "reading": "です",
+   "pos": "auxiliary",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000035
+  },
+  {
+   "surface": "らしい",
+   "lemma": "らしい",
+   "reading": "らしい",
+   "pos": "auxiliary",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000056
+  },
+  {
+   "surface": "だろう",
+   "lemma": "だろう",
+   "reading": "だろう",
+   "pos": "auxiliary",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000033
+  },
+  {
+   "surface": "くん",
+   "lemma": "くん",
+   "reading": "くん",
+   "pos": "suffix",
+   "conj_type": null,
+   "conj_form": null,
+   "jmdict_id": 5000015
+  },
+  {
+   "surface": "舞っていた",
+   "lemma": "舞う",
+   "reading": "まっていた",
+   "pos": "verb",
+   "conj_type": "godan-u",
+   "conj_form": "te-form + iru, past (progressive)",
+   "jmdict_id": 5000179
+  },
+  {
+   "surface": "舞った",
+   "lemma": "舞う",
+   "reading": "まった",
+   "pos": "verb",
+   "conj_type": "godan-u",
+   "conj_form": "past",
+   "jmdict_id": 5000179
+  },
+  {
+   "surface": "振った",
+   "lemma": "振る",
+   "reading": "ふった",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "past",
+   "jmdict_id": 5000127
+  },
+  {
+   "surface": "答えた",
+   "lemma": "答える",
+   "reading": "こたえた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000173
+  },
+  {
+   "surface": "歩いた",
+   "lemma": "歩く",
+   "reading": "あるいた",
+   "pos": "verb",
+   "conj_type": "godan-ku",
+   "conj_form": "past",
+   "jmdict_id": 5000156
+  },
+  {
+   "surface": "騒がしかった",
+   "lemma": "騒がしい",
+   "reading": "さわがしかった",
+   "pos": "i-adjective",
+   "conj_type": "i-adjective",
+   "conj_form": "past",
+   "jmdict_id": 5000206
+  },
+  {
+   "surface": "言った",
+   "lemma": "言う",
+   "reading": "いった",
+   "pos": "verb",
+   "conj_type": "godan-u",
+   "conj_form": "past",
+   "jmdict_id": 5000187
+  },
+  {
+   "surface": "言わなかった",
+   "lemma": "言う",
+   "reading": "いわなかった",
+   "pos": "verb",
+   "conj_type": "godan-u",
+   "conj_form": "negative past",
+   "jmdict_id": 5000187
+  },
+  {
+   "surface": "驚いた",
+   "lemma": "驚く",
+   "reading": "おどろいた",
+   "pos": "verb",
+   "conj_type": "godan-ku",
+   "conj_form": "past",
+   "jmdict_id": 5000207
+  },
+  {
+   "surface": "入ってきた",
+   "lemma": "入る",
+   "reading": "はいってきた",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "te-form + kuru, past",
+   "jmdict_id": 5000086
+  },
+  {
+   "surface": "入らない",
+   "lemma": "入る",
+   "reading": "はいらない",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "negative",
+   "jmdict_id": 5000086
+  },
+  {
+   "surface": "なった",
+   "lemma": "なる",
+   "reading": "なった",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "past",
+   "jmdict_id": 5000042
+  },
+  {
+   "surface": "紹介します",
+   "lemma": "紹介する",
+   "reading": "しょうかいします",
+   "pos": "verb",
+   "conj_type": "suru",
+   "conj_form": "polite non-past",
+   "jmdict_id": 5000175
+  },
+  {
+   "surface": "座った",
+   "lemma": "座る",
+   "reading": "すわった",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "past",
+   "jmdict_id": 5000118
+  },
+  {
+   "surface": "食べた",
+   "lemma": "食べる",
+   "reading": "たべた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000205
+  },
+  {
+   "surface": "開いた",
+   "lemma": "開く",
+   "reading": "あいた",
+   "pos": "verb",
+   "conj_type": "godan-ku",
+   "conj_form": "past",
+   "jmdict_id": 5000198
+  },
+  {
+   "surface": "聞いた",
+   "lemma": "聞く",
+   "reading": "きいた",
+   "pos": "verb",
+   "conj_type": "godan-ku",
+   "conj_form": "past",
+   "jmdict_id": 5000176
+  },
+  {
+   "surface": "借りたい",
+   "lemma": "借りる",
+   "reading": "かりたい",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "desiderative (-tai)",
+   "jmdict_id": 5000084
+  },
+  {
+   "surface": "見上げた",
+   "lemma": "見上げる",
+   "reading": "みあげた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000184
+  },
+  {
+   "surface": "見合わせた",
+   "lemma": "見合わせる",
+   "reading": "みあわせた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000185
+  },
+  {
+   "surface": "笑った",
+   "lemma": "笑う",
+   "reading": "わらった",
+   "pos": "verb",
+   "conj_type": "godan-u",
+   "conj_form": "past",
+   "jmdict_id": 5000171
+  },
+  {
+   "surface": "行った",
+   "lemma": "行く",
+   "reading": "いった",
+   "pos": "verb",
+   "conj_type": "godan-ku",
+   "conj_form": "past",
+   "jmdict_id": 5000182
+  },
+  {
+   "surface": "あった",
+   "lemma": "ある",
+   "reading": "あった",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "past",
+   "jmdict_id": 5000003
+  },
+  {
+   "surface": "降ろう",
+   "lemma": "降る",
+   "reading": "ふろう",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "volitional",
+   "jmdict_id": 5000199
+  },
+  {
+   "surface": "運んだ",
+   "lemma": "運ぶ",
+   "reading": "はこんだ",
+   "pos": "verb",
+   "conj_type": "godan-bu",
+   "conj_form": "past",
+   "jmdict_id": 5000191
+  },
+  {
+   "surface": "折れそう",
+   "lemma": "折れる",
+   "reading": "おれそう",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "stem + sou (looks about to)",
+   "jmdict_id": 5000126
+  },
+  {
+   "surface": "チェックした",
+   "lemma": "チェックする",
+   "reading": "ちぇっくした",
+   "pos": "verb",
+   "conj_type": "suru",
+   "conj_form": "past",
+   "jmdict_id": 5000058
+  },
+  {
+   "surface": "沈んだ",
+   "lemma": "沈む",
+   "reading": "しずんだ",
+   "pos": "verb",
+   "conj_type": "godan-mu",
+   "conj_form": "past",
+   "jmdict_id": 5000158
+  },
+  {
+   "surface": "暗く",
+   "lemma": "暗い",
+   "reading": "くらく",
+   "pos": "i-adjective",
+   "conj_type": "i-adjective",
+   "conj_form": "adverbial (-ku)",
+   "jmdict_id": 5000141
+  },
+  {
+   "surface": "見て",
+   "lemma": "見る",
+   "reading": "みて",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "te-form",
+   "jmdict_id": 5000183
+  },
+  {
+   "surface": "見た",
+   "lemma": "見る",
+   "reading": "みた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000183
+  },
+  {
+   "surface": "見ましょう",
+   "lemma": "見る",
+   "reading": "みましょう",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "polite volitional",
+   "jmdict_id": 5000183
+  },
+  {
+   "surface": "叫んだ",
+   "lemma": "叫ぶ",
+   "reading": "さけんだ",
+   "pos": "verb",
+   "conj_type": "godan-bu",
+   "conj_form": "past",
+   "jmdict_id": 5000096
+  },
+  {
+   "surface": "映していた",
+   "lemma": "映す",
+   "reading": "うつしていた",
+   "pos": "verb",
+   "conj_type": "godan-su",
+   "conj_form": "te-form + iru, past",
+   "jmdict_id": 5000137
+  },
+  {
+   "surface": "黙った",
+   "lemma": "黙る",
+   "reading": "だまった",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "past",
+   "jmdict_id": 5000211
+  },
+  {
+   "surface": "話し始めた",
+   "lemma": "話し始める",
+   "reading": "はなしはじめた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000188
+  },
+  {
+   "surface": "引っ越した",
+   "lemma": "引っ越す",
+   "reading": "ひっこした",
+   "pos": "verb",
+   "conj_type": "godan-su",
+   "conj_form": "past",
+   "jmdict_id": 5000120
+  },
+  {
+   "surface": "いた",
+   "lemma": "いる",
+   "reading": "いた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000006
+  },
+  {
+   "surface": "した",
+   "lemma": "する",
+   "reading": "した",
+   "pos": "verb",
+   "conj_type": "suru",
+   "conj_form": "past",
+   "jmdict_id": 5000024
+  },
+  {
+   "surface": "横切った",
+   "lemma": "横切る",
+   "reading": "よこぎった",
+   "pos": "verb",
+   "conj_type": "godan-ru",
+   "conj_form": "past",
+   "jmdict_id": 5000153
+  },
+  {
+   "surface": "閉じた",
+   "lemma": "閉じる",
+   "reading": "とじた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000197
+  },
+  {
+   "surface": "流れた",
+   "lemma": "流れる",
+   "reading": "ながれた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000159
+  },
+  {
+   "surface": "ささやいた",
+   "lemma": "ささやく",
+   "reading": "ささやいた",
+   "pos": "verb",
+   "conj_type": "godan-ku",
+   "conj_form": "past",
+   "jmdict_id": 5000021
+  },
+  {
+   "surface": "うなずいた",
+   "lemma": "うなずく",
+   "reading": "うなずいた",
+   "pos": "verb",
+   "conj_type": "godan-ku",
+   "conj_form": "past",
+   "jmdict_id": 5000007
+  },
+  {
+   "surface": "出た",
+   "lemma": "出る",
+   "reading": "でた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000089
+  },
+  {
+   "surface": "始めた",
+   "lemma": "始める",
+   "reading": "はじめた",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "past",
+   "jmdict_id": 5000108
+  },
+  {
+   "surface": "忘れない",
+   "lemma": "忘れる",
+   "reading": "わすれない",
+   "pos": "verb",
+   "conj_type": "ichidan",
+   "conj_form": "negative",
+   "jmdict_id": 5000122
+  },
+  {
+   "surface": "忙しかった",
+   "lemma": "忙しい",
+   "reading": "いそがしかった",
+   "pos": "i-adjective",
+   "conj_type": "i-adjective",
+   "conj_form": "past",
+   "jmdict_id": 5000123
+  },
+  {
+   "surface": "小さくて",
+   "lemma": "小さい",
+   "reading": "ちいさくて",
+   "pos": "i-adjective",
+   "conj_type": "i-adjective",
+   "conj_form": "te-form",
+   "jmdict_id": 5000111
+  },
+  {
+   "surface": "だった",
+   "lemma": "だ",
+   "reading": "だった",
+   "pos": "auxiliary",
+   "conj_type": "copula",
+   "conj_form": "past",
+   "jmdict_id": 5000030
+  },
+  {
+   "surface": "じゃない",
+   "lemma": "だ",
+   "reading": "じゃない",
+   "pos": "auxiliary",
+   "conj_type": "copula",
+   "conj_form": "negative",
+   "jmdict_id": 5000030
+  },
+  {
+   "surface": "なかった",
+   "lemma": "ない",
+   "reading": "なかった",
+   "pos": "i-adjective",
+   "conj_type": "i-adjective",
+   "conj_form": "past",
+   "jmdict_id": 5000041
+  }
+ ]
+}

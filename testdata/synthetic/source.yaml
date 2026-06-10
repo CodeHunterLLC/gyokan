@@ -1,0 +1,180 @@
+# Synthetic test book — master source (JP-first, EN with deliberate logged liberties).
+# Each item: jp = list of JP paragraphs, en = list of EN paragraphs.
+# Relation derived from list lengths: 1/1=1to1, 2/1=merge, 1/2=split, 1/0=jp_only, 0/1=en_only.
+# Intra-paragraph liberties (localization, register_shift, softening, intensification)
+# are 1to1 with a liberty annotation. This file is GROUND TRUTH for pipeline evals.
+meta:
+  title_jp: "星見高校の屋上で"
+  title_en: "On the Rooftop of Hoshimi High"
+  author: "synthetic-fixture"
+  language_pair: ["ja", "en"]
+chapters:
+  - title_jp: "第一章　転校生"
+    title_en: "Chapter 1: The Transfer Student"
+    items:
+      - jp: ["四月の朝。桜の花びらが校門の前で舞っていた。"]
+        en: ["An April morning. Cherry blossom petals danced in front of the school gate."]
+      - jp: ["星野ハルカは星見高校の二年生だ。天文部の部長でもある。"]
+        en: ["Haruka Hoshino was a second-year at Hoshimi High, and president of the astronomy club."]
+      - jp: ["「おはよう、ハルカ！」友達の田中ミキが手を振った。"]
+        en: ["\"Morning, Haruka!\" Her friend Miki Tanaka waved at her."]
+      - jp: ["「おはよう」とハルカは答えた。", "二人は一緒に教室へ歩いた。"]
+        en: ["\"Morning,\" Haruka replied, and the two of them walked to the classroom together."]
+        liberties:
+          - type: merge
+            note: "Two JP paragraphs (reply + walking) merged into one EN sentence for pacing."
+      - jp: ["教室はいつもより騒がしかった。"]
+        en: ["The classroom was noisier than usual."]
+      - jp: ["「転校生が来るらしいよ」とミキが言った。"]
+        en: ["\"I hear we're getting a transfer student,\" said Miki."]
+      - jp: ["ハルカは少し驚いた。「本当に？」"]
+        en: ["Haruka was a little surprised. \"Really?\""]
+      - jp: ["先生が教室に入ってきた。みんなは静かになった。"]
+        en: ["The teacher came into the classroom, and everyone went quiet."]
+      - jp: ["「今日は新しい仲間を紹介します」と先生は言った。"]
+        en: ["\"Today I'd like to introduce a new classmate,\" the teacher said."]
+      - jp: ["背の高い少年が入ってきた。黒い髪と静かな目。"]
+        en: ["A tall boy walked in. Black hair, quiet eyes."]
+      - jp: ["「月島レンです。よろしくお願いします」"]
+        en: ["\"Hey. I'm Ren Tsukishima. Good to meet you.\""]
+        liberties:
+          - type: register_shift
+            note: "Polite keigo self-introduction (です／よろしくお願いします) rendered as casual AmE teen speech; formality lost."
+      - jp: ["窓の外で、桜の花びらがまた舞った。"]
+        en: []
+        liberties:
+          - type: drop
+            note: "Atmospheric one-line aside (petals outside the window) dropped entirely in EN."
+      - jp: ["レンはハルカの隣の席に座った。"]
+        en: ["Ren took the seat next to Haruka."]
+      - jp: ["「よろしく」と彼は小さい声で言った。"]
+        en: ["\"Nice to meet you,\" he said in a small voice."]
+      - jp: ["昼休み。ハルカとミキは屋上で弁当を食べた。"]
+        en: ["Lunchtime. Haruka and Miki ate their boxed lunches up on the roof."]
+      - jp: ["「あの転校生、暗いね」とミキは言った。"]
+        en: ["\"That transfer student seems pretty quiet, huh,\" said Miki."]
+        liberties:
+          - type: softening
+            note: "暗い (gloomy/dark, mildly unkind) softened to 'pretty quiet' in EN."
+      - jp: ["「そんなことないよ」とハルカは言った。"]
+        en: ["\"He's not like that,\" said Haruka."]
+      - jp: ["その時、屋上のドアが開いた。レンだった。"]
+        en: ["Just then the rooftop door opened. It was Ren."]
+      - jp: ["「ここ、いいですか」と彼は聞いた。"]
+        en: ["\"Mind if I sit here?\" he asked."]
+      - jp: ["「猫の手も借りたいくらい忙しいの。天文部、入らない？」とハルカは言った。"]
+        en: ["\"We're so short-handed we'd take anyone we can get. Want to join the astronomy club?\" said Haruka."]
+        liberties:
+          - type: localization
+            note: "Idiom 猫の手も借りたい ('would even borrow a cat's paws') localized to 'so short-handed we'd take anyone'."
+      - jp: ["レンは空を見上げた。「天文部……」"]
+        en: ["Ren looked up at the sky. \"The astronomy club...\""]
+      - jp: ["「夜の空が好きですか」とハルカは聞いた。"]
+        en: ["\"Do you like the night sky?\" Haruka asked."]
+      - jp: ["「星だけが、昔の友達だった」とレンは言った。"]
+        en: ["\"The stars,\" Ren said.", "\"Back then, they were the only friends I had.\""]
+        liberties:
+          - type: split
+            note: "Single JP line split into two EN paragraphs for dramatic beat."
+      - jp: ["ミキとハルカは顔を見合わせた。"]
+        en: ["Miki and Haruka exchanged a look."]
+      - jp: ["「じゃあ、決まりだね！」とミキは笑った。"]
+        en: ["\"Then it's settled!\" Miki laughed."]
+      - jp: ["レンは少しだけ笑った。初めての笑顔だった。"]
+        en: ["Ren smiled, just a little. It was the first smile they had seen from him."]
+      - jp: []
+        en: ["Spring, it seemed, had finally arrived."]
+        liberties:
+          - type: addition
+            note: "Translator-added closing line; no JP source."
+      - jp: ["放課後、三人は部室へ行った。"]
+        en: ["After school, the three of them went to the club room."]
+      - jp: ["部室は小さくて、古い望遠鏡が一つあった。"]
+        en: ["The club room was small, with a single old telescope."]
+      - jp: ["「ようこそ、天文部へ」とハルカは言った。"]
+        en: ["\"Welcome to the astronomy club,\" said Haruka."]
+  - title_jp: "第二章　流星群の夜"
+    title_en: "Chapter 2: The Night of the Meteor Shower"
+    items:
+      - jp: ["八月。天文部は夏合宿の準備で忙しかった。"]
+        en: ["August. The astronomy club was busy preparing for summer camp."]
+      - jp: ["今夜はペルセウス座流星群がピークを迎える。"]
+        en: ["Tonight the Perseid meteor shower would reach its peak."]
+      - jp: ["「雨が降ろうと槍が降ろうと、今夜は観測するよ」とハルカは言った。"]
+        en: ["\"Come hell or high water, we're observing tonight,\" said Haruka."]
+        liberties:
+          - type: localization
+            note: "Idiom 雨が降ろうと槍が降ろうと ('though rain or spears may fall') localized to 'come hell or high water'."
+      - jp: ["ミキは望遠鏡を運んだ。「重い！腕が折れそう」"]
+        en: ["Miki carried the telescope. \"It's heavy! My arms are going to fall off.\""]
+      - jp: ["レンは静かに機材をチェックした。この三ヶ月で、彼は部の大事な仲間になった。"]
+        en: ["Ren quietly checked the equipment. In these three months, he had become a precious member of the club."]
+      - jp: ["日が沈んだ。", "空は少しずつ暗くなった。"]
+        en: ["The sun set, and little by little the sky grew dark."]
+        liberties:
+          - type: merge
+            note: "Two short scene-setting JP paragraphs merged into one EN sentence."
+      - jp: ["「見て！一番星！」とミキが叫んだ。"]
+        en: ["\"Look! The first star!\" Miki shouted."]
+      - jp: ["ハルカは隣のレンを見た。彼の目は空を映していた。"]
+        en: ["Haruka glanced at Ren beside her. The sky was reflected in his eyes."]
+      - jp: ["「レンくんは、どうして星が好きなの？」"]
+        en: ["\"Ren, why do you love the stars?\""]
+      - jp: ["レンは少し黙った。それから、ゆっくり話し始めた。"]
+        en: ["Ren was silent for a moment. Then, slowly, he began to speak."]
+      - jp: ["「子供のころ、何度も引っ越した。友達を作る時間がなかった」"]
+        en: ["\"When I was a kid, we moved again and again. There was never time to make friends.\""]
+      - jp: ["「でも、星はどの町でも同じだった」"]
+        en: ["\"But the stars were the same in every town.\""]
+      - jp: ["「だから、星を見ると安心する。一人じゃないと思える」"]
+        en: ["\"That's why looking at the stars calms me.\"", "\"It makes me feel like I'm not alone.\""]
+        liberties:
+          - type: split
+            note: "One JP confession line split into two EN paragraphs for emphasis."
+      - jp: ["ハルカは何も言わなかった。ただ、隣にいた。"]
+        en: ["Haruka said nothing. She simply stayed beside him."]
+      - jp: ["遠くで虫の声がした。"]
+        en: []
+        liberties:
+          - type: drop
+            note: "Insect-song ambience line dropped in EN."
+      - jp: ["午後九時。最初の流星が空を横切った。"]
+        en: ["Nine p.m. The first meteor cut across the sky."]
+      - jp: ["「願い事！願い事！」とミキは目を閉じた。"]
+        en: ["\"Make a wish! Make a wish!\" Miki squeezed her eyes shut."]
+      - jp: ["ハルカも目を閉じた。でも、願い事は秘密だ。"]
+        en: ["Haruka closed her eyes too. But her wish was a secret."]
+      - jp: ["流星は次々に流れた。十、二十、三十……"]
+        en: ["The meteors streamed past one after another. Ten, twenty, thirty..."]
+      - jp: ["「すごい」とレンはささやいた。「こんな夜は初めてだ」"]
+        en: ["\"Incredible,\" Ren whispered. \"I've never seen a night like this.\""]
+      - jp: ["「来年も、再来年も、一緒に見ましょう」とハルカは言った。"]
+        en: ["\"Let's watch them together next year too. And the year after that,\" said Haruka."]
+        liberties:
+          - type: register_shift
+            note: "Polite 見ましょう rendered as plain casual EN; the gentle formality of the invitation is lost."
+      - jp: ["レンはうなずいた。「うん。約束だ」"]
+        en: ["Ren nodded. \"Yeah. It's a promise.\""]
+      - jp: []
+        en: ["Above them, the Perseids went on falling, indifferent and beautiful."]
+        liberties:
+          - type: addition
+            note: "Translator-added lyrical line; no JP source."
+      - jp: ["夜明け前、三人は片付けを始めた。"]
+        en: ["Before dawn, the three of them began to pack up."]
+      - jp: ["ミキはあくびをした。「眠い……」"]
+        en: ["Miki yawned. \"So sleepy...\""]
+      - jp: ["「お疲れ様」とハルカは笑った。"]
+        en: ["\"Good work tonight,\" Haruka said with a laugh."]
+        liberties:
+          - type: localization
+            note: "お疲れ様 (untranslatable labor-acknowledging formula) localized to 'Good work tonight'."
+      - jp: ["朝日が山の上に出た。"]
+        en: ["The morning sun rose over the mountains."]
+      - jp: ["新しい一日が始まる。"]
+        en: ["A new day was beginning."]
+      - jp: ["でも、あの夜の星空を、三人はずっと忘れないだろう。"]
+        en: ["But none of the three would ever forget the starry sky of that night."]
+        liberties:
+          - type: intensification
+            note: "忘れないだろう ('probably won't forget') intensified to 'would ever forget' certainty in EN."

@@ -1,0 +1,1214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JMdict>
+<entry>
+<ent_seq>5000001</ent_seq>
+<r_ele><reb>あくび</reb></r_ele>
+<sense><pos>noun</pos><gloss>yawn</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000002</ent_seq>
+<r_ele><reb>あの</reb></r_ele>
+<sense><pos>determiner</pos><gloss>that (over there)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000003</ent_seq>
+<r_ele><reb>ある</reb></r_ele>
+<sense><pos>verb</pos><gloss>to exist; to have (inanimate)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000004</ent_seq>
+<r_ele><reb>いい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>good</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000005</ent_seq>
+<r_ele><reb>いつも</reb></r_ele>
+<sense><pos>adverb</pos><gloss>always; usual</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000006</ent_seq>
+<r_ele><reb>いる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to be; to exist (animate)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000007</ent_seq>
+<r_ele><reb>うなずく</reb></r_ele>
+<sense><pos>verb</pos><gloss>to nod</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000008</ent_seq>
+<r_ele><reb>うん</reb></r_ele>
+<sense><pos>interjection</pos><gloss>yeah; uh-huh</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000009</ent_seq>
+<r_ele><reb>おはよう</reb></r_ele>
+<sense><pos>interjection</pos><gloss>good morning</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000010</ent_seq>
+<k_ele><keb>お疲れ様</keb></k_ele>
+<r_ele><reb>おつかれさま</reb></r_ele>
+<sense><pos>expression</pos><gloss>thank you for your hard work</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000011</ent_seq>
+<k_ele><keb>お願いします</keb></k_ele>
+<r_ele><reb>おねがいします</reb></r_ele>
+<sense><pos>expression</pos><gloss>please (polite request)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000012</ent_seq>
+<r_ele><reb>か</reb></r_ele>
+<sense><pos>particle</pos><gloss>question marker</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000013</ent_seq>
+<r_ele><reb>が</reb></r_ele>
+<sense><pos>particle</pos><gloss>subject marker</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000014</ent_seq>
+<r_ele><reb>くらい</reb></r_ele>
+<sense><pos>particle</pos><gloss>about; to the extent that</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000015</ent_seq>
+<r_ele><reb>くん</reb></r_ele>
+<sense><pos>suffix</pos><gloss>familiar male name suffix</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000016</ent_seq>
+<r_ele><reb>ここ</reb></r_ele>
+<sense><pos>pronoun</pos><gloss>here</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000017</ent_seq>
+<r_ele><reb>こと</reb></r_ele>
+<sense><pos>noun</pos><gloss>thing; matter</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000018</ent_seq>
+<r_ele><reb>この</reb></r_ele>
+<sense><pos>determiner</pos><gloss>this</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000019</ent_seq>
+<r_ele><reb>ころ</reb></r_ele>
+<sense><pos>noun</pos><gloss>around (a time); days (of)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000020</ent_seq>
+<r_ele><reb>こんな</reb></r_ele>
+<sense><pos>determiner</pos><gloss>this kind of</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000021</ent_seq>
+<r_ele><reb>ささやく</reb></r_ele>
+<sense><pos>verb</pos><gloss>to whisper</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000022</ent_seq>
+<r_ele><reb>じゃあ</reb></r_ele>
+<sense><pos>conjunction</pos><gloss>well then</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000023</ent_seq>
+<r_ele><reb>すごい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>amazing; incredible</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000024</ent_seq>
+<r_ele><reb>する</reb></r_ele>
+<sense><pos>verb</pos><gloss>to do</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000025</ent_seq>
+<r_ele><reb>ずっと</reb></r_ele>
+<sense><pos>adverb</pos><gloss>all along; forever</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000026</ent_seq>
+<r_ele><reb>その</reb></r_ele>
+<sense><pos>determiner</pos><gloss>that</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000027</ent_seq>
+<r_ele><reb>それから</reb></r_ele>
+<sense><pos>conjunction</pos><gloss>and then; after that</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000028</ent_seq>
+<r_ele><reb>そんな</reb></r_ele>
+<sense><pos>determiner</pos><gloss>that kind of</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000029</ent_seq>
+<r_ele><reb>ただ</reb></r_ele>
+<sense><pos>adverb</pos><gloss>simply; just</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000030</ent_seq>
+<r_ele><reb>だ</reb></r_ele>
+<sense><pos>auxiliary</pos><gloss>copula (plain)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000031</ent_seq>
+<r_ele><reb>だから</reb></r_ele>
+<sense><pos>conjunction</pos><gloss>so; that's why</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000032</ent_seq>
+<r_ele><reb>だけ</reb></r_ele>
+<sense><pos>particle</pos><gloss>only; just</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000033</ent_seq>
+<r_ele><reb>だろう</reb></r_ele>
+<sense><pos>auxiliary</pos><gloss>probably; I suppose</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000034</ent_seq>
+<r_ele><reb>で</reb></r_ele>
+<sense><pos>particle</pos><gloss>at; by means of</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000035</ent_seq>
+<r_ele><reb>です</reb></r_ele>
+<sense><pos>auxiliary</pos><gloss>copula (polite)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000036</ent_seq>
+<r_ele><reb>でも</reb></r_ele>
+<sense><pos>conjunction</pos><gloss>but; however</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000037</ent_seq>
+<r_ele><reb>と</reb></r_ele>
+<sense><pos>particle</pos><gloss>and; with; quotation marker; conditional</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000038</ent_seq>
+<r_ele><reb>どうして</reb></r_ele>
+<sense><pos>adverb</pos><gloss>why</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000039</ent_seq>
+<r_ele><reb>どの</reb></r_ele>
+<sense><pos>determiner</pos><gloss>which</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000040</ent_seq>
+<r_ele><reb>な</reb></r_ele>
+<sense><pos>particle</pos><gloss>adjectival linker; sentence-final</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000041</ent_seq>
+<r_ele><reb>ない</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>not existing; not having</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000042</ent_seq>
+<r_ele><reb>なる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to become</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000043</ent_seq>
+<r_ele><reb>に</reb></r_ele>
+<sense><pos>particle</pos><gloss>to; at; in</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000044</ent_seq>
+<r_ele><reb>ね</reb></r_ele>
+<sense><pos>particle</pos><gloss>isn't it? (seeking agreement)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000045</ent_seq>
+<r_ele><reb>の</reb></r_ele>
+<sense><pos>particle</pos><gloss>possessive; nominalizer; explanatory</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000046</ent_seq>
+<r_ele><reb>は</reb></r_ele>
+<sense><pos>particle</pos><gloss>topic marker</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000047</ent_seq>
+<r_ele><reb>へ</reb></r_ele>
+<sense><pos>particle</pos><gloss>to; toward</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000048</ent_seq>
+<r_ele><reb>また</reb></r_ele>
+<sense><pos>adverb</pos><gloss>again</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000049</ent_seq>
+<r_ele><reb>みんな</reb></r_ele>
+<sense><pos>pronoun</pos><gloss>everyone</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000050</ent_seq>
+<r_ele><reb>も</reb></r_ele>
+<sense><pos>particle</pos><gloss>also; too</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000051</ent_seq>
+<r_ele><reb>ゆっくり</reb></r_ele>
+<sense><pos>adverb</pos><gloss>slowly</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000052</ent_seq>
+<r_ele><reb>よ</reb></r_ele>
+<sense><pos>particle</pos><gloss>you know (assertion)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000053</ent_seq>
+<r_ele><reb>ようこそ</reb></r_ele>
+<sense><pos>interjection</pos><gloss>welcome</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000054</ent_seq>
+<r_ele><reb>より</reb></r_ele>
+<sense><pos>particle</pos><gloss>than; from</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000055</ent_seq>
+<r_ele><reb>よろしく</reb></r_ele>
+<sense><pos>expression</pos><gloss>best regards; nice to meet you</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000056</ent_seq>
+<r_ele><reb>らしい</reb></r_ele>
+<sense><pos>auxiliary</pos><gloss>apparently; I hear</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000057</ent_seq>
+<r_ele><reb>を</reb></r_ele>
+<sense><pos>particle</pos><gloss>object marker</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000058</ent_seq>
+<k_ele><keb>チェックする</keb></k_ele>
+<r_ele><reb>ちぇっくする</reb></r_ele>
+<sense><pos>verb</pos><gloss>to check</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000059</ent_seq>
+<k_ele><keb>ドア</keb></k_ele>
+<r_ele><reb>どあ</reb></r_ele>
+<sense><pos>noun</pos><gloss>door</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000060</ent_seq>
+<k_ele><keb>ハルカ</keb></k_ele>
+<r_ele><reb>はるか</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Haruka (given name)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000061</ent_seq>
+<k_ele><keb>ピーク</keb></k_ele>
+<r_ele><reb>ぴーく</reb></r_ele>
+<sense><pos>noun</pos><gloss>peak</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000062</ent_seq>
+<k_ele><keb>ペルセウス座流星群</keb></k_ele>
+<r_ele><reb>ぺるせうすざりゅうせいぐん</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Perseid meteor shower</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000063</ent_seq>
+<k_ele><keb>ミキ</keb></k_ele>
+<r_ele><reb>みき</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Miki (given name)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000064</ent_seq>
+<k_ele><keb>レン</keb></k_ele>
+<r_ele><reb>れん</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Ren (given name)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000065</ent_seq>
+<k_ele><keb>一つ</keb></k_ele>
+<r_ele><reb>ひとつ</reb></r_ele>
+<sense><pos>noun</pos><gloss>one (thing)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000066</ent_seq>
+<k_ele><keb>一人</keb></k_ele>
+<r_ele><reb>ひとり</reb></r_ele>
+<sense><pos>noun</pos><gloss>one person; alone</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000067</ent_seq>
+<k_ele><keb>一日</keb></k_ele>
+<r_ele><reb>いちにち</reb></r_ele>
+<sense><pos>noun</pos><gloss>one day; a day</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000068</ent_seq>
+<k_ele><keb>一番星</keb></k_ele>
+<r_ele><reb>いちばんぼし</reb></r_ele>
+<sense><pos>noun</pos><gloss>first star of the evening</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000069</ent_seq>
+<k_ele><keb>一緒</keb></k_ele>
+<r_ele><reb>いっしょ</reb></r_ele>
+<sense><pos>noun</pos><gloss>together</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000070</ent_seq>
+<k_ele><keb>三ヶ月</keb></k_ele>
+<r_ele><reb>さんかげつ</reb></r_ele>
+<sense><pos>noun</pos><gloss>three months</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000071</ent_seq>
+<k_ele><keb>三人</keb></k_ele>
+<r_ele><reb>さんにん</reb></r_ele>
+<sense><pos>noun</pos><gloss>three people</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000072</ent_seq>
+<k_ele><keb>三十</keb></k_ele>
+<r_ele><reb>さんじゅう</reb></r_ele>
+<sense><pos>number</pos><gloss>thirty</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000073</ent_seq>
+<k_ele><keb>上</keb></k_ele>
+<r_ele><reb>うえ</reb></r_ele>
+<sense><pos>noun</pos><gloss>top; above</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000074</ent_seq>
+<k_ele><keb>九時</keb></k_ele>
+<r_ele><reb>くじ</reb></r_ele>
+<sense><pos>noun</pos><gloss>nine o'clock</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000075</ent_seq>
+<k_ele><keb>二人</keb></k_ele>
+<r_ele><reb>ふたり</reb></r_ele>
+<sense><pos>noun</pos><gloss>two people; pair</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000076</ent_seq>
+<k_ele><keb>二十</keb></k_ele>
+<r_ele><reb>にじゅう</reb></r_ele>
+<sense><pos>number</pos><gloss>twenty</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000077</ent_seq>
+<k_ele><keb>二年生</keb></k_ele>
+<r_ele><reb>にねんせい</reb></r_ele>
+<sense><pos>noun</pos><gloss>second-year student</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000078</ent_seq>
+<k_ele><keb>今夜</keb></k_ele>
+<r_ele><reb>こんや</reb></r_ele>
+<sense><pos>noun</pos><gloss>tonight</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000079</ent_seq>
+<k_ele><keb>今日</keb></k_ele>
+<r_ele><reb>きょう</reb></r_ele>
+<sense><pos>noun</pos><gloss>today</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000080</ent_seq>
+<k_ele><keb>仲間</keb></k_ele>
+<r_ele><reb>なかま</reb></r_ele>
+<sense><pos>noun</pos><gloss>companion; member</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000081</ent_seq>
+<k_ele><keb>何</keb></k_ele>
+<r_ele><reb>なに</reb></r_ele>
+<sense><pos>pronoun</pos><gloss>what; anything</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000082</ent_seq>
+<k_ele><keb>何度</keb></k_ele>
+<r_ele><reb>なんど</reb></r_ele>
+<sense><pos>noun</pos><gloss>how many times</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000083</ent_seq>
+<k_ele><keb>作る</keb></k_ele>
+<r_ele><reb>つくる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to make</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000084</ent_seq>
+<k_ele><keb>借りる</keb></k_ele>
+<r_ele><reb>かりる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to borrow</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000085</ent_seq>
+<k_ele><keb>先生</keb></k_ele>
+<r_ele><reb>せんせい</reb></r_ele>
+<sense><pos>noun</pos><gloss>teacher</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000086</ent_seq>
+<k_ele><keb>入る</keb></k_ele>
+<r_ele><reb>はいる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to enter; to join</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000087</ent_seq>
+<k_ele><keb>八月</keb></k_ele>
+<r_ele><reb>はちがつ</reb></r_ele>
+<sense><pos>noun</pos><gloss>August</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000088</ent_seq>
+<k_ele><keb>再来年</keb></k_ele>
+<r_ele><reb>さらいねん</reb></r_ele>
+<sense><pos>noun</pos><gloss>the year after next</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000089</ent_seq>
+<k_ele><keb>出る</keb></k_ele>
+<r_ele><reb>でる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to come out; to appear</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000090</ent_seq>
+<k_ele><keb>初めて</keb></k_ele>
+<r_ele><reb>はじめて</reb></r_ele>
+<sense><pos>adverb</pos><gloss>for the first time</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000091</ent_seq>
+<k_ele><keb>前</keb></k_ele>
+<r_ele><reb>まえ</reb></r_ele>
+<sense><pos>noun</pos><gloss>front; before</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000092</ent_seq>
+<k_ele><keb>十</keb></k_ele>
+<r_ele><reb>じゅう</reb></r_ele>
+<sense><pos>number</pos><gloss>ten</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000093</ent_seq>
+<k_ele><keb>午後</keb></k_ele>
+<r_ele><reb>ごご</reb></r_ele>
+<sense><pos>noun</pos><gloss>afternoon; p.m.</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000094</ent_seq>
+<k_ele><keb>友達</keb></k_ele>
+<r_ele><reb>ともだち</reb></r_ele>
+<sense><pos>noun</pos><gloss>friend</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000095</ent_seq>
+<k_ele><keb>古い</keb></k_ele>
+<r_ele><reb>ふるい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>old</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000096</ent_seq>
+<k_ele><keb>叫ぶ</keb></k_ele>
+<r_ele><reb>さけぶ</reb></r_ele>
+<sense><pos>verb</pos><gloss>to shout</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000097</ent_seq>
+<k_ele><keb>同じ</keb></k_ele>
+<r_ele><reb>おなじ</reb></r_ele>
+<sense><pos>noun</pos><gloss>same</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000098</ent_seq>
+<k_ele><keb>四月</keb></k_ele>
+<r_ele><reb>しがつ</reb></r_ele>
+<sense><pos>noun</pos><gloss>April</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000099</ent_seq>
+<k_ele><keb>声</keb></k_ele>
+<r_ele><reb>こえ</reb></r_ele>
+<sense><pos>noun</pos><gloss>voice</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000100</ent_seq>
+<k_ele><keb>夏合宿</keb></k_ele>
+<r_ele><reb>なつがっしゅく</reb></r_ele>
+<sense><pos>noun</pos><gloss>summer training camp</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000101</ent_seq>
+<k_ele><keb>外</keb></k_ele>
+<r_ele><reb>そと</reb></r_ele>
+<sense><pos>noun</pos><gloss>outside</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000102</ent_seq>
+<k_ele><keb>夜</keb></k_ele>
+<r_ele><reb>よる</reb></r_ele>
+<sense><pos>noun</pos><gloss>night</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000103</ent_seq>
+<k_ele><keb>夜明け</keb></k_ele>
+<r_ele><reb>よあけ</reb></r_ele>
+<sense><pos>noun</pos><gloss>dawn; daybreak</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000104</ent_seq>
+<k_ele><keb>大事</keb></k_ele>
+<r_ele><reb>だいじ</reb></r_ele>
+<sense><pos>na-adjective</pos><gloss>important; precious</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000105</ent_seq>
+<k_ele><keb>天文部</keb></k_ele>
+<r_ele><reb>てんもんぶ</reb></r_ele>
+<sense><pos>noun</pos><gloss>astronomy club</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000106</ent_seq>
+<k_ele><keb>好き</keb></k_ele>
+<r_ele><reb>すき</reb></r_ele>
+<sense><pos>na-adjective</pos><gloss>liked; loved</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000107</ent_seq>
+<k_ele><keb>始まる</keb></k_ele>
+<r_ele><reb>はじまる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to begin (intransitive)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000108</ent_seq>
+<k_ele><keb>始める</keb></k_ele>
+<r_ele><reb>はじめる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to begin (something)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000109</ent_seq>
+<k_ele><keb>子供</keb></k_ele>
+<r_ele><reb>こども</reb></r_ele>
+<sense><pos>noun</pos><gloss>child</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000110</ent_seq>
+<k_ele><keb>安心する</keb></k_ele>
+<r_ele><reb>あんしんする</reb></r_ele>
+<sense><pos>verb</pos><gloss>to feel relieved; to feel at ease</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000111</ent_seq>
+<k_ele><keb>小さい</keb></k_ele>
+<r_ele><reb>ちいさい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>small</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000112</ent_seq>
+<k_ele><keb>少し</keb></k_ele>
+<r_ele><reb>すこし</reb></r_ele>
+<sense><pos>adverb</pos><gloss>a little</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000113</ent_seq>
+<k_ele><keb>少しずつ</keb></k_ele>
+<r_ele><reb>すこしずつ</reb></r_ele>
+<sense><pos>adverb</pos><gloss>little by little</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000114</ent_seq>
+<k_ele><keb>少年</keb></k_ele>
+<r_ele><reb>しょうねん</reb></r_ele>
+<sense><pos>noun</pos><gloss>boy; youth</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000115</ent_seq>
+<k_ele><keb>屋上</keb></k_ele>
+<r_ele><reb>おくじょう</reb></r_ele>
+<sense><pos>noun</pos><gloss>rooftop</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000116</ent_seq>
+<k_ele><keb>山</keb></k_ele>
+<r_ele><reb>やま</reb></r_ele>
+<sense><pos>noun</pos><gloss>mountain</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000117</ent_seq>
+<k_ele><keb>席</keb></k_ele>
+<r_ele><reb>せき</reb></r_ele>
+<sense><pos>noun</pos><gloss>seat</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000118</ent_seq>
+<k_ele><keb>座る</keb></k_ele>
+<r_ele><reb>すわる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to sit</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000119</ent_seq>
+<k_ele><keb>弁当</keb></k_ele>
+<r_ele><reb>べんとう</reb></r_ele>
+<sense><pos>noun</pos><gloss>boxed lunch; bento</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000120</ent_seq>
+<k_ele><keb>引っ越す</keb></k_ele>
+<r_ele><reb>ひっこす</reb></r_ele>
+<sense><pos>verb</pos><gloss>to move (house)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000121</ent_seq>
+<k_ele><keb>彼</keb></k_ele>
+<r_ele><reb>かれ</reb></r_ele>
+<sense><pos>pronoun</pos><gloss>he; him</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000122</ent_seq>
+<k_ele><keb>忘れる</keb></k_ele>
+<r_ele><reb>わすれる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to forget</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000123</ent_seq>
+<k_ele><keb>忙しい</keb></k_ele>
+<r_ele><reb>いそがしい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>busy</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000124</ent_seq>
+<k_ele><keb>思える</keb></k_ele>
+<r_ele><reb>おもえる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to seem; to feel (spontaneously)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000125</ent_seq>
+<k_ele><keb>手</keb></k_ele>
+<r_ele><reb>て</reb></r_ele>
+<sense><pos>noun</pos><gloss>hand</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000126</ent_seq>
+<k_ele><keb>折れる</keb></k_ele>
+<r_ele><reb>おれる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to break; to snap</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000127</ent_seq>
+<k_ele><keb>振る</keb></k_ele>
+<r_ele><reb>ふる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to wave; to shake</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000128</ent_seq>
+<k_ele><keb>放課後</keb></k_ele>
+<r_ele><reb>ほうかご</reb></r_ele>
+<sense><pos>noun</pos><gloss>after school</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000129</ent_seq>
+<k_ele><keb>教室</keb></k_ele>
+<r_ele><reb>きょうしつ</reb></r_ele>
+<sense><pos>noun</pos><gloss>classroom</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000130</ent_seq>
+<k_ele><keb>新しい</keb></k_ele>
+<r_ele><reb>あたらしい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>new</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000131</ent_seq>
+<k_ele><keb>日</keb></k_ele>
+<r_ele><reb>ひ</reb></r_ele>
+<sense><pos>noun</pos><gloss>sun; day</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000132</ent_seq>
+<k_ele><keb>昔</keb></k_ele>
+<r_ele><reb>むかし</reb></r_ele>
+<sense><pos>noun</pos><gloss>long ago; the past</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000133</ent_seq>
+<k_ele><keb>星</keb></k_ele>
+<r_ele><reb>ほし</reb></r_ele>
+<sense><pos>noun</pos><gloss>star</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000134</ent_seq>
+<k_ele><keb>星空</keb></k_ele>
+<r_ele><reb>ほしぞら</reb></r_ele>
+<sense><pos>noun</pos><gloss>starry sky</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000135</ent_seq>
+<k_ele><keb>星見高校</keb></k_ele>
+<r_ele><reb>ほしみこうこう</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Hoshimi High School</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000136</ent_seq>
+<k_ele><keb>星野</keb></k_ele>
+<r_ele><reb>ほしの</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Hoshino (surname)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000137</ent_seq>
+<k_ele><keb>映す</keb></k_ele>
+<r_ele><reb>うつす</reb></r_ele>
+<sense><pos>verb</pos><gloss>to reflect; to project</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000138</ent_seq>
+<k_ele><keb>昼休み</keb></k_ele>
+<r_ele><reb>ひるやすみ</reb></r_ele>
+<sense><pos>noun</pos><gloss>lunch break</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000139</ent_seq>
+<k_ele><keb>時</keb></k_ele>
+<r_ele><reb>とき</reb></r_ele>
+<sense><pos>noun</pos><gloss>time; moment</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000140</ent_seq>
+<k_ele><keb>時間</keb></k_ele>
+<r_ele><reb>じかん</reb></r_ele>
+<sense><pos>noun</pos><gloss>time; hours</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000141</ent_seq>
+<k_ele><keb>暗い</keb></k_ele>
+<r_ele><reb>くらい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>dark; gloomy</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000142</ent_seq>
+<k_ele><keb>最初</keb></k_ele>
+<r_ele><reb>さいしょ</reb></r_ele>
+<sense><pos>noun</pos><gloss>first; beginning</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000143</ent_seq>
+<k_ele><keb>月島</keb></k_ele>
+<r_ele><reb>つきしま</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Tsukishima (surname)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000144</ent_seq>
+<k_ele><keb>望遠鏡</keb></k_ele>
+<r_ele><reb>ぼうえんきょう</reb></r_ele>
+<sense><pos>noun</pos><gloss>telescope</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000145</ent_seq>
+<k_ele><keb>朝</keb></k_ele>
+<r_ele><reb>あさ</reb></r_ele>
+<sense><pos>noun</pos><gloss>morning</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000146</ent_seq>
+<k_ele><keb>朝日</keb></k_ele>
+<r_ele><reb>あさひ</reb></r_ele>
+<sense><pos>noun</pos><gloss>morning sun</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000147</ent_seq>
+<k_ele><keb>本当に</keb></k_ele>
+<r_ele><reb>ほんとうに</reb></r_ele>
+<sense><pos>adverb</pos><gloss>really; truly</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000148</ent_seq>
+<k_ele><keb>来る</keb></k_ele>
+<r_ele><reb>くる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to come</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000149</ent_seq>
+<k_ele><keb>来年</keb></k_ele>
+<r_ele><reb>らいねん</reb></r_ele>
+<sense><pos>noun</pos><gloss>next year</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000150</ent_seq>
+<k_ele><keb>校門</keb></k_ele>
+<r_ele><reb>こうもん</reb></r_ele>
+<sense><pos>noun</pos><gloss>school gate</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000151</ent_seq>
+<k_ele><keb>桜</keb></k_ele>
+<r_ele><reb>さくら</reb></r_ele>
+<sense><pos>noun</pos><gloss>cherry blossom</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000152</ent_seq>
+<k_ele><keb>槍</keb></k_ele>
+<r_ele><reb>やり</reb></r_ele>
+<sense><pos>noun</pos><gloss>spear</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000153</ent_seq>
+<k_ele><keb>横切る</keb></k_ele>
+<r_ele><reb>よこぎる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to cross; to cut across</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000154</ent_seq>
+<k_ele><keb>機材</keb></k_ele>
+<r_ele><reb>きざい</reb></r_ele>
+<sense><pos>noun</pos><gloss>equipment</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000155</ent_seq>
+<k_ele><keb>次々</keb></k_ele>
+<r_ele><reb>つぎつぎ</reb></r_ele>
+<sense><pos>adverb</pos><gloss>one after another</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000156</ent_seq>
+<k_ele><keb>歩く</keb></k_ele>
+<r_ele><reb>あるく</reb></r_ele>
+<sense><pos>verb</pos><gloss>to walk</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000157</ent_seq>
+<k_ele><keb>決まり</keb></k_ele>
+<r_ele><reb>きまり</reb></r_ele>
+<sense><pos>noun</pos><gloss>decision; settled matter</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000158</ent_seq>
+<k_ele><keb>沈む</keb></k_ele>
+<r_ele><reb>しずむ</reb></r_ele>
+<sense><pos>verb</pos><gloss>to sink; to set (sun)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000159</ent_seq>
+<k_ele><keb>流れる</keb></k_ele>
+<r_ele><reb>ながれる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to flow; to stream</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000160</ent_seq>
+<k_ele><keb>流星</keb></k_ele>
+<r_ele><reb>りゅうせい</reb></r_ele>
+<sense><pos>noun</pos><gloss>meteor; shooting star</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000161</ent_seq>
+<k_ele><keb>準備</keb></k_ele>
+<r_ele><reb>じゅんび</reb></r_ele>
+<sense><pos>noun</pos><gloss>preparation</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000162</ent_seq>
+<k_ele><keb>片付け</keb></k_ele>
+<r_ele><reb>かたづけ</reb></r_ele>
+<sense><pos>noun</pos><gloss>tidying up; cleanup</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000163</ent_seq>
+<k_ele><keb>猫</keb></k_ele>
+<r_ele><reb>ねこ</reb></r_ele>
+<sense><pos>noun</pos><gloss>cat</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000164</ent_seq>
+<k_ele><keb>田中</keb></k_ele>
+<r_ele><reb>たなか</reb></r_ele>
+<sense><pos>proper-noun</pos><gloss>Tanaka (surname)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000165</ent_seq>
+<k_ele><keb>町</keb></k_ele>
+<r_ele><reb>まち</reb></r_ele>
+<sense><pos>noun</pos><gloss>town</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000166</ent_seq>
+<k_ele><keb>目</keb></k_ele>
+<r_ele><reb>め</reb></r_ele>
+<sense><pos>noun</pos><gloss>eye</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000167</ent_seq>
+<k_ele><keb>眠い</keb></k_ele>
+<r_ele><reb>ねむい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>sleepy</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000168</ent_seq>
+<k_ele><keb>秘密</keb></k_ele>
+<r_ele><reb>ひみつ</reb></r_ele>
+<sense><pos>noun</pos><gloss>secret</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000169</ent_seq>
+<k_ele><keb>空</keb></k_ele>
+<r_ele><reb>そら</reb></r_ele>
+<sense><pos>noun</pos><gloss>sky</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000170</ent_seq>
+<k_ele><keb>窓</keb></k_ele>
+<r_ele><reb>まど</reb></r_ele>
+<sense><pos>noun</pos><gloss>window</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000171</ent_seq>
+<k_ele><keb>笑う</keb></k_ele>
+<r_ele><reb>わらう</reb></r_ele>
+<sense><pos>verb</pos><gloss>to laugh; to smile</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000172</ent_seq>
+<k_ele><keb>笑顔</keb></k_ele>
+<r_ele><reb>えがお</reb></r_ele>
+<sense><pos>noun</pos><gloss>smile; smiling face</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000173</ent_seq>
+<k_ele><keb>答える</keb></k_ele>
+<r_ele><reb>こたえる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to answer</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000174</ent_seq>
+<k_ele><keb>約束</keb></k_ele>
+<r_ele><reb>やくそく</reb></r_ele>
+<sense><pos>noun</pos><gloss>promise</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000175</ent_seq>
+<k_ele><keb>紹介する</keb></k_ele>
+<r_ele><reb>しょうかいする</reb></r_ele>
+<sense><pos>verb</pos><gloss>to introduce</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000176</ent_seq>
+<k_ele><keb>聞く</keb></k_ele>
+<r_ele><reb>きく</reb></r_ele>
+<sense><pos>verb</pos><gloss>to ask; to listen</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000177</ent_seq>
+<k_ele><keb>背</keb></k_ele>
+<r_ele><reb>せ</reb></r_ele>
+<sense><pos>noun</pos><gloss>height; back</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000178</ent_seq>
+<k_ele><keb>腕</keb></k_ele>
+<r_ele><reb>うで</reb></r_ele>
+<sense><pos>noun</pos><gloss>arm</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000179</ent_seq>
+<k_ele><keb>舞う</keb></k_ele>
+<r_ele><reb>まう</reb></r_ele>
+<sense><pos>verb</pos><gloss>to dance; to flutter</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000180</ent_seq>
+<k_ele><keb>花びら</keb></k_ele>
+<r_ele><reb>はなびら</reb></r_ele>
+<sense><pos>noun</pos><gloss>flower petal</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000181</ent_seq>
+<k_ele><keb>虫</keb></k_ele>
+<r_ele><reb>むし</reb></r_ele>
+<sense><pos>noun</pos><gloss>insect</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000182</ent_seq>
+<k_ele><keb>行く</keb></k_ele>
+<r_ele><reb>いく</reb></r_ele>
+<sense><pos>verb</pos><gloss>to go</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000183</ent_seq>
+<k_ele><keb>見る</keb></k_ele>
+<r_ele><reb>みる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to see; to watch</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000184</ent_seq>
+<k_ele><keb>見上げる</keb></k_ele>
+<r_ele><reb>みあげる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to look up at</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000185</ent_seq>
+<k_ele><keb>見合わせる</keb></k_ele>
+<r_ele><reb>みあわせる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to exchange (glances)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000186</ent_seq>
+<k_ele><keb>観測する</keb></k_ele>
+<r_ele><reb>かんそくする</reb></r_ele>
+<sense><pos>verb</pos><gloss>to observe (scientifically)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000187</ent_seq>
+<k_ele><keb>言う</keb></k_ele>
+<r_ele><reb>いう</reb></r_ele>
+<sense><pos>verb</pos><gloss>to say</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000188</ent_seq>
+<k_ele><keb>話し始める</keb></k_ele>
+<r_ele><reb>はなしはじめる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to begin to speak</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000189</ent_seq>
+<k_ele><keb>転校生</keb></k_ele>
+<r_ele><reb>てんこうせい</reb></r_ele>
+<sense><pos>noun</pos><gloss>transfer student</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000190</ent_seq>
+<k_ele><keb>迎える</keb></k_ele>
+<r_ele><reb>むかえる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to greet; to reach (a point)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000191</ent_seq>
+<k_ele><keb>運ぶ</keb></k_ele>
+<r_ele><reb>はこぶ</reb></r_ele>
+<sense><pos>verb</pos><gloss>to carry</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000192</ent_seq>
+<k_ele><keb>遠く</keb></k_ele>
+<r_ele><reb>とおく</reb></r_ele>
+<sense><pos>noun</pos><gloss>far away; the distance</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000193</ent_seq>
+<k_ele><keb>部</keb></k_ele>
+<r_ele><reb>ぶ</reb></r_ele>
+<sense><pos>noun</pos><gloss>club; department</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000194</ent_seq>
+<k_ele><keb>部室</keb></k_ele>
+<r_ele><reb>ぶしつ</reb></r_ele>
+<sense><pos>noun</pos><gloss>club room</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000195</ent_seq>
+<k_ele><keb>部長</keb></k_ele>
+<r_ele><reb>ぶちょう</reb></r_ele>
+<sense><pos>noun</pos><gloss>club president</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000196</ent_seq>
+<k_ele><keb>重い</keb></k_ele>
+<r_ele><reb>おもい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>heavy</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000197</ent_seq>
+<k_ele><keb>閉じる</keb></k_ele>
+<r_ele><reb>とじる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to close</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000198</ent_seq>
+<k_ele><keb>開く</keb></k_ele>
+<r_ele><reb>あく</reb></r_ele>
+<sense><pos>verb</pos><gloss>to open</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000199</ent_seq>
+<k_ele><keb>降る</keb></k_ele>
+<r_ele><reb>ふる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to fall (rain, snow)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000200</ent_seq>
+<k_ele><keb>隣</keb></k_ele>
+<r_ele><reb>となり</reb></r_ele>
+<sense><pos>noun</pos><gloss>next to; beside</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000201</ent_seq>
+<k_ele><keb>雨</keb></k_ele>
+<r_ele><reb>あめ</reb></r_ele>
+<sense><pos>noun</pos><gloss>rain</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000202</ent_seq>
+<k_ele><keb>静か</keb></k_ele>
+<r_ele><reb>しずか</reb></r_ele>
+<sense><pos>na-adjective</pos><gloss>quiet</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000203</ent_seq>
+<k_ele><keb>顔</keb></k_ele>
+<r_ele><reb>かお</reb></r_ele>
+<sense><pos>noun</pos><gloss>face</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000204</ent_seq>
+<k_ele><keb>願い事</keb></k_ele>
+<r_ele><reb>ねがいごと</reb></r_ele>
+<sense><pos>noun</pos><gloss>wish</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000205</ent_seq>
+<k_ele><keb>食べる</keb></k_ele>
+<r_ele><reb>たべる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to eat</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000206</ent_seq>
+<k_ele><keb>騒がしい</keb></k_ele>
+<r_ele><reb>さわがしい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>noisy</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000207</ent_seq>
+<k_ele><keb>驚く</keb></k_ele>
+<r_ele><reb>おどろく</reb></r_ele>
+<sense><pos>verb</pos><gloss>to be surprised</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000208</ent_seq>
+<k_ele><keb>高い</keb></k_ele>
+<r_ele><reb>たかい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>tall; high</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000209</ent_seq>
+<k_ele><keb>髪</keb></k_ele>
+<r_ele><reb>かみ</reb></r_ele>
+<sense><pos>noun</pos><gloss>hair</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000210</ent_seq>
+<k_ele><keb>黒い</keb></k_ele>
+<r_ele><reb>くろい</reb></r_ele>
+<sense><pos>i-adjective</pos><gloss>black</gloss></sense>
+</entry>
+<entry>
+<ent_seq>5000211</ent_seq>
+<k_ele><keb>黙る</keb></k_ele>
+<r_ele><reb>だまる</reb></r_ele>
+<sense><pos>verb</pos><gloss>to fall silent</gloss></sense>
+</entry>
+</JMdict>

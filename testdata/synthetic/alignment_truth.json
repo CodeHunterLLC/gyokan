@@ -1,0 +1,588 @@
+[
+ {
+  "chapter": 0,
+  "jp": [
+   0
+  ],
+  "en": [
+   0
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   1
+  ],
+  "en": [
+   1
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   2
+  ],
+  "en": [
+   2
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   3,
+   4
+  ],
+  "en": [
+   3
+  ],
+  "relation": "merge"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   5
+  ],
+  "en": [
+   4
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   6
+  ],
+  "en": [
+   5
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   7
+  ],
+  "en": [
+   6
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   8
+  ],
+  "en": [
+   7
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   9
+  ],
+  "en": [
+   8
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   10
+  ],
+  "en": [
+   9
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   11
+  ],
+  "en": [
+   10
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   12
+  ],
+  "en": [],
+  "relation": "jp_only"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   13
+  ],
+  "en": [
+   11
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   14
+  ],
+  "en": [
+   12
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   15
+  ],
+  "en": [
+   13
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   16
+  ],
+  "en": [
+   14
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   17
+  ],
+  "en": [
+   15
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   18
+  ],
+  "en": [
+   16
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   19
+  ],
+  "en": [
+   17
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   20
+  ],
+  "en": [
+   18
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   21
+  ],
+  "en": [
+   19
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   22
+  ],
+  "en": [
+   20
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   23
+  ],
+  "en": [
+   21,
+   22
+  ],
+  "relation": "split"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   24
+  ],
+  "en": [
+   23
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   25
+  ],
+  "en": [
+   24
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   26
+  ],
+  "en": [
+   25
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [],
+  "en": [
+   26
+  ],
+  "relation": "en_only"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   27
+  ],
+  "en": [
+   27
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   28
+  ],
+  "en": [
+   28
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   29
+  ],
+  "en": [
+   29
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   0
+  ],
+  "en": [
+   0
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   1
+  ],
+  "en": [
+   1
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   2
+  ],
+  "en": [
+   2
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   3
+  ],
+  "en": [
+   3
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   4
+  ],
+  "en": [
+   4
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   5,
+   6
+  ],
+  "en": [
+   5
+  ],
+  "relation": "merge"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   7
+  ],
+  "en": [
+   6
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   8
+  ],
+  "en": [
+   7
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   9
+  ],
+  "en": [
+   8
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   10
+  ],
+  "en": [
+   9
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   11
+  ],
+  "en": [
+   10
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   12
+  ],
+  "en": [
+   11
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   13
+  ],
+  "en": [
+   12,
+   13
+  ],
+  "relation": "split"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   14
+  ],
+  "en": [
+   14
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   15
+  ],
+  "en": [],
+  "relation": "jp_only"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   16
+  ],
+  "en": [
+   15
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   17
+  ],
+  "en": [
+   16
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   18
+  ],
+  "en": [
+   17
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   19
+  ],
+  "en": [
+   18
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   20
+  ],
+  "en": [
+   19
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   21
+  ],
+  "en": [
+   20
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   22
+  ],
+  "en": [
+   21
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [],
+  "en": [
+   22
+  ],
+  "relation": "en_only"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   23
+  ],
+  "en": [
+   23
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   24
+  ],
+  "en": [
+   24
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   25
+  ],
+  "en": [
+   25
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   26
+  ],
+  "en": [
+   26
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   27
+  ],
+  "en": [
+   27
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   28
+  ],
+  "en": [
+   28
+  ],
+  "relation": "1to1"
+ }
+]

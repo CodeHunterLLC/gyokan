@@ -1,0 +1,163 @@
+[
+ {
+  "chapter": 0,
+  "jp": [
+   3,
+   4
+  ],
+  "en": [
+   3
+  ],
+  "type": "merge",
+  "note": "Two JP paragraphs (reply + walking) merged into one EN sentence for pacing."
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   11
+  ],
+  "en": [
+   10
+  ],
+  "type": "register_shift",
+  "note": "Polite keigo self-introduction (です／よろしくお願いします) rendered as casual AmE teen speech; formality lost."
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   12
+  ],
+  "en": [],
+  "type": "drop",
+  "note": "Atmospheric one-line aside (petals outside the window) dropped entirely in EN."
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   16
+  ],
+  "en": [
+   14
+  ],
+  "type": "softening",
+  "note": "暗い (gloomy/dark, mildly unkind) softened to 'pretty quiet' in EN."
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   20
+  ],
+  "en": [
+   18
+  ],
+  "type": "localization",
+  "note": "Idiom 猫の手も借りたい ('would even borrow a cat's paws') localized to 'so short-handed we'd take anyone'."
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   23
+  ],
+  "en": [
+   21,
+   22
+  ],
+  "type": "split",
+  "note": "Single JP line split into two EN paragraphs for dramatic beat."
+ },
+ {
+  "chapter": 0,
+  "jp": [],
+  "en": [
+   26
+  ],
+  "type": "addition",
+  "note": "Translator-added closing line; no JP source."
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   2
+  ],
+  "en": [
+   2
+  ],
+  "type": "localization",
+  "note": "Idiom 雨が降ろうと槍が降ろうと ('though rain or spears may fall') localized to 'come hell or high water'."
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   5,
+   6
+  ],
+  "en": [
+   5
+  ],
+  "type": "merge",
+  "note": "Two short scene-setting JP paragraphs merged into one EN sentence."
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   13
+  ],
+  "en": [
+   12,
+   13
+  ],
+  "type": "split",
+  "note": "One JP confession line split into two EN paragraphs for emphasis."
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   15
+  ],
+  "en": [],
+  "type": "drop",
+  "note": "Insect-song ambience line dropped in EN."
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   21
+  ],
+  "en": [
+   20
+  ],
+  "type": "register_shift",
+  "note": "Polite 見ましょう rendered as plain casual EN; the gentle formality of the invitation is lost."
+ },
+ {
+  "chapter": 1,
+  "jp": [],
+  "en": [
+   22
+  ],
+  "type": "addition",
+  "note": "Translator-added lyrical line; no JP source."
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   25
+  ],
+  "en": [
+   25
+  ],
+  "type": "localization",
+  "note": "お疲れ様 (untranslatable labor-acknowledging formula) localized to 'Good work tonight'."
+ },
+ {
+  "chapter": 1,
+  "jp": [
+   28
+  ],
+  "en": [
+   28
+  ],
+  "type": "intensification",
+  "note": "忘れないだろう ('probably won't forget') intensified to 'would ever forget' certainty in EN."
+ }
+]
