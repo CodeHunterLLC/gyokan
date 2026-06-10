@@ -29,7 +29,33 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
 
 ## Stub registry
 
-(populated as stubs are created — every stub gets an entry)
+### tokenize.fugashi_adapter.FugashiTokenizer
+- Status: WRITTEN-NOT-RUN (fugashi + UniDic uninstallable in sandbox)
+- Why stubbed: UniDic is a ~1 GB download; no PyPI access either
+- Interface contract: Tokenizer protocol (tokenize/base.py) — tokens tile the
+  text, simplified POS tags per docs/pos-tags.md, readings in hiragana
+- Tests the real impl must pass: tests/test_synthetic_fixture.py token-shape
+  assertions generalize; on host run `pytest tests/` plus spot-check a real
+  paragraph: surfaces concatenate to input, offsets correct, readings kana
+- Suggested first prompt for the next agent: "Install fugashi + unidic, run
+  pytest, then tokenize 青空文庫の一段落 with FugashiTokenizer and verify
+  offsets/readings; fix _POS_MAP gaps that surface."
+
+### embed.labse.LaBSEEmbedder
+- Status: WRITTEN-NOT-RUN (model ~1.8 GB; no downloads in sandbox)
+- Why stubbed: hard boundary — no large model downloads
+- Interface contract: embed(texts, lang) -> (n, dim) float32, L2-normalized rows
+- Tests the real impl must pass: tests/test_align.py invariants + evals/
+  alignment_eval.py on the synthetic bundle must PASS (>=85% acc, all gaps,
+  confidence correlation) when compiled with --embedder labse
+- Suggested first prompt: "pip install sentence-transformers; recompile the
+  synthetic book with --embedder labse; run evals/alignment_eval.py and compare
+  to the lexicon embedder's 98.3%."
+
+### pipeline stage5_audio (placeholder fn in runner.py)
+- Status: STUB (returns 'skipped'); full AudioAligner/TTSEngine interfaces +
+  contract tests land before final handoff (see audio/ section, Phase 4 scope)
+- Why stubbed: GPU-only (WhisperX, TTS) — hard boundary
 
 ## Manual verification needed
 
