@@ -36,13 +36,28 @@ from .rollup import rollup_words_to_paragraphs
 class WhisperXAligner:
     name = "whisperx:large-v3"
 
-    def __init__(self, device: str = "cuda", model_name: str = "large-v3"):
+    def __init__(self, device: str = "cuda", model_name: str = "large-v3",
+                 compute_type: str = "float16", batch_size: int = 16):
         self.device = device
         self.model_name = model_name
+        self.compute_type = compute_type
+        self.batch_size = batch_size
 
     def _transcribe_words(self, audio_path: Path, lang: str) -> List[WordSpan]:
-        raise NotImplementedError(
-            "host implementation required — see module docstring / HANDOFF.md")
+        import whisperx
+
+        model = whisperx.load_model(self.model_name, self.device,
+                                    compute_type=self.compute_type)
+        audio = whisperx.load_audio(str(audio_path))
+        result = model.transcribe(audio, language=lang, batch_size=self.batch_size)
+        align_model, meta = whisperx.load_align_model(
+            language_code=result["language"], device=self.device)
+        aligned = whisperx.align(result["segments"], align_model, meta,
+                                 audio, self.device,
+                                 return_char_alignments=False)
+        return [WordSpan(w["word"], int(w["start"] * 1000), int(w["end"] * 1000))
+                for seg in aligned["segments"] for w in seg.get("words", [])
+                if "start" in w and "end" in w]
 
     def align(self, audio_path: Path, paragraphs: List[str],
               lang: str) -> List[ParagraphAlignment]:
