@@ -9,7 +9,7 @@ SEG = (ROOT / "pwa" / "src" / "audio" / "segments.js").as_uri()
 
 def _node(script):
     res = subprocess.run(["node", "--input-type=module", "-e", script],
-                         capture_output=True, text=True, timeout=60)
+                         capture_output=True, text=True, encoding="utf-8", timeout=60)
     assert res.returncode == 0, res.stderr
     return json.loads(res.stdout)
 

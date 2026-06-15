@@ -1,6 +1,8 @@
 """FSRS-4.5: algorithm properties + exact Python↔JS parity."""
 import json
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -96,8 +98,18 @@ const cases = {json.dumps(cases)};
 console.log(JSON.stringify(cases.map((c) =>
   review(c.state, c.rating, c.elapsed))));
 """
-    res = subprocess.run(["node", "--input-type=module", "-e", script],
-                         capture_output=True, text=True, timeout=60)
+    # The full grid is too large for `node -e` on Windows (command-line length
+    # limit, WinError 206); run it from a temp module file instead.
+    with tempfile.NamedTemporaryFile("w", suffix=".mjs", delete=False,
+                                     encoding="utf-8") as fh:
+        fh.write(script)
+        script_path = fh.name
+    try:
+        res = subprocess.run(["node", script_path],
+                             capture_output=True, text=True, encoding="utf-8",
+                             timeout=60)
+    finally:
+        os.unlink(script_path)
     assert res.returncode == 0, res.stderr
     js_results = json.loads(res.stdout)
     assert len(js_results) == len(cases)
