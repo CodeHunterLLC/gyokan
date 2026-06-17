@@ -38,6 +38,8 @@ def client(tmp_path):
 def test_bundle_catalog_and_download(client):
     cat = client.get("/bundles").json()
     assert cat[0]["id"] == "synthetic"
+    assert cat[0]["has_audio"] is True
+    assert cat[0]["audio_size_bytes"] > 0
     res = client.get("/bundles/synthetic")
     assert res.status_code == 200
     assert res.headers["content-type"].startswith("application/vnd.sqlite3")
@@ -77,17 +79,78 @@ def test_srs_sync_endpoint(client):
     assert len(res["cards"]) == 1
 
 
-def test_ingest_endpoint_runs_job(client, tmp_path):
+def test_ingest_endpoint_runs_job(client, tmp_path, monkeypatch):
+    monkeypatch.setenv("LEXICON_PATH", str(SYN / "lexicon.json"))
     res = client.post("/ingest", params={
         "jp": str(SYN / "book_jp.epub"), "en": str(SYN / "book_en.epub"),
-        "output": "job1", "tokenizer": "fixture", "embedder": "lexicon"})
-    # fixture tokenizer without lexicon path fails inside the job — the
-    # endpoint itself must accept and track it either way
+        "output": "job1", "tokenizer": "fixture", "embedder": "lexicon",
+        "analysis": "false", "audio": "false"})
     job_id = res.json()["job_id"]
+    assert res.json()["bundle_id"] == "job1"
     import time
-    for _ in range(100):
+    st = None
+    for _ in range(300):
         st = client.get(f"/ingest/{job_id}").json()
         if st["status"] in ("done", "failed"):
             break
         time.sleep(0.1)
-    assert st["status"] in ("done", "failed")
+    assert st is not None
+    assert st["status"] == "done", st
+
+
+def test_ingest_upload_endpoint(client, tmp_path, monkeypatch):
+    monkeypatch.setenv("LEXICON_PATH", str(SYN / "lexicon.json"))
+    with open(SYN / "book_jp.epub", "rb") as jp, open(SYN / "book_en.epub", "rb") as en:
+        res = client.post("/ingest/upload", data={
+            "output": "from-upload",
+            "tokenizer": "fixture",
+            "embedder": "lexicon",
+            "analysis": "false",
+            "audio": "true",
+            "tts_engine": "stub",
+        }, files={
+            "jp": ("book_jp.epub", jp, "application/epub+zip"),
+            "en": ("book_en.epub", en, "application/epub+zip"),
+        })
+    assert res.status_code == 200
+    body = res.json()
+    job_id = body["job_id"]
+    assert body["bundle_id"] == "from-upload"
+    import time
+    for _ in range(150):
+        st = client.get(f"/ingest/{job_id}").json()
+        if st["status"] in ("done", "failed"):
+            break
+        time.sleep(0.1)
+    assert st["status"] == "done"
+    row = next(b for b in client.get("/bundles").json() if b["id"] == "from-upload")
+    assert row["has_audio"] is True
+    assert (tmp_path / "uploads" / "from-upload" / "jp.epub").exists()
+
+
+def test_tts_endpoint(client, monkeypatch):
+    from parallel_reader.audio import edge_tts
+
+    async def fake(text, voice):
+        return b"\xff\xfb" + b"0" * 32
+
+    monkeypatch.setattr(edge_tts, "synthesize_edge_mp3", fake)
+    res = client.post("/tts", json={
+        "text": "Cherry blossoms.",
+        "voice": "en-US-AriaNeural",
+    })
+    assert res.status_code == 200
+    assert res.headers["content-type"] == "audio/mpeg"
+    assert len(res.content) > 10
+
+
+def test_tts_endpoint_empty_audio(client, monkeypatch):
+    from parallel_reader.audio import edge_tts
+
+    async def fake(text, voice):
+        return b""
+
+    monkeypatch.setattr(edge_tts, "synthesize_edge_mp3", fake)
+    res = client.post("/tts", json={"text": "x", "voice": "en-US-AriaNeural"})
+    assert res.status_code == 204
+

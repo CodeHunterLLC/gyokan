@@ -11,6 +11,7 @@ from .pipeline.runner import PipelineConfig, compile as compile_pipeline
 
 
 def cmd_compile(args) -> int:
+    tts_langs = tuple(x.strip() for x in args.tts_langs.split(",") if x.strip())
     cfg = PipelineConfig(
         jp_epub=Path(args.jp), en_epub=Path(args.en),
         bundle_path=Path(args.output),
@@ -22,7 +23,10 @@ def cmd_compile(args) -> int:
         audio=args.audio,
         en_audiobook=Path(args.en_audiobook) if args.en_audiobook else None,
         aligner=args.aligner, tts_engine=args.tts_engine,
+        en_tts_engine=args.en_tts_engine,
+        en_tts_voice=args.en_tts_voice,
         tts_voice=args.tts_voice,
+        tts_langs=tts_langs,
         force_stages=args.force or [],
     )
     bundle = compile_pipeline(cfg)
@@ -173,8 +177,14 @@ def main(argv=None) -> int:
     c.add_argument("--en-audiobook", help="EN audiobook (m4b/mp3) for alignment")
     c.add_argument("--aligner", default="stub", choices=["stub", "whisperx"])
     c.add_argument("--tts-engine", default="stub",
-                   choices=["stub", "style-bert-vits2", "gpt-sovits"])
+                   choices=["stub", "style-bert-vits2", "gpt-sovits", "xtts-v2"])
+    c.add_argument("--en-tts-engine",
+                   help="EN compile engine (default: xtts-v2 when JP engine is real)")
+    c.add_argument("--en-tts-voice", default=None,
+                   help="XTTS voice id under XTTS_VOICES_DIR (default: angie.F)")
     c.add_argument("--tts-voice", default="default")
+    c.add_argument("--tts-langs", default="jp",
+                   help="comma-separated langs for per-paragraph TTS: jp,en")
     c.set_defaults(fn=cmd_compile)
 
     i = sub.add_parser("inspect", help="print bundle manifest + alignment summary")

@@ -171,3 +171,116 @@ class GptSovitsEngine:
             "GPT-SoVITS engine not wired on this host yet — Style-Bert-VITS2 is "
             "the active engine. See module docstring for the cloning seam.")
 
+
+def resolve_voice_sample(voices_dir: Path, voice_id: str) -> Path | None:
+    """Locate a cloning sample under audiobook-maker style voice folders."""
+    voice_dir = voices_dir / voice_id
+    sample_path = voice_dir / "sample.wav"
+    if sample_path.exists():
+        return sample_path
+    if voice_dir.is_dir():
+        for f in voice_dir.iterdir():
+            if f.suffix.lower() in (".wav", ".mp3"):
+                return f
+    embedding_path = voice_dir / "embedding.pt"
+    if embedding_path.exists():
+        try:
+            import torch
+
+            emb = torch.load(str(embedding_path), map_location="cpu")
+            if isinstance(emb, dict) and "sample_path" in emb:
+                candidate = Path(emb["sample_path"])
+                if candidate.exists():
+                    return candidate
+                candidate_rel = voice_dir / emb["sample_path"]
+                if candidate_rel.exists():
+                    return candidate_rel
+        except Exception:
+            pass
+    return None
+
+
+class XttsV2Engine:
+    """Offline EN TTS via Coqui XTTS v2 + voice samples (audiobook-maker layout)."""
+
+    name = "xtts-v2"
+
+    def __init__(self, voices_dir: "Path | str | None" = None,
+                 device: str | None = None,
+                 default_voice: str | None = None):
+        import os
+
+        raw = voices_dir or os.environ.get("XTTS_VOICES_DIR", "")
+        self.voices_dir = Path(raw) if raw else None
+        self.device = device or os.environ.get("XTTS_DEVICE", "cuda")
+        self.default_voice = default_voice or os.environ.get(
+            "EN_TTS_VOICE", "angie.F")
+        self._model = None
+
+    def _load(self) -> None:
+        if self._model is not None:
+            return
+        from TTS.api import TTS
+
+        use_gpu = self.device.startswith("cuda")
+        self._model = TTS(
+            model_name="tts_models/multilingual/multi-dataset/xtts_v2",
+            gpu=use_gpu,
+            progress_bar=False,
+        )
+
+    def synthesize(self, text: str, lang: str, voice: str,
+                   out_path: Path) -> Path:
+        import os
+        import tempfile
+
+        import numpy as np
+        import soundfile as sf
+
+        if not self.voices_dir or not self.voices_dir.is_dir():
+            raise FileNotFoundError(
+                "XTTS_VOICES_DIR must point at audiobook-maker tortoise/voices "
+                "(voice folders with sample.wav). Set env XTTS_VOICES_DIR.")
+        self._load()
+        vid = voice if voice not in ("default", "", None) else self.default_voice
+        sample = resolve_voice_sample(self.voices_dir, vid)
+        if sample is None:
+            raise FileNotFoundError(
+                f"no XTTS voice sample for {vid!r} under {self.voices_dir}")
+        tts_lang = "en" if lang.startswith("en") or lang == "en" else lang
+        pieces: list = []
+        sr = None
+        for chunk in _chunk_text(text, limit=250) or [text]:
+            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+                tmp_path = tmp.name
+            try:
+                self._model.tts_to_file(
+                    text=chunk,
+                    speaker_wav=str(sample),
+                    file_path=tmp_path,
+                    language=tts_lang,
+                )
+                audio, sr = sf.read(tmp_path)
+                pieces.append(np.asarray(audio))
+            finally:
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+        combined = np.concatenate(pieces) if len(pieces) > 1 else pieces[0]
+        return _write_wav_int16(out_path, sr, combined)
+
+
+class RoutingTtsEngine:
+    """Route JP and EN synthesis to different backends (SBV2 + XTTS v2)."""
+
+    def __init__(self, jp_engine, en_engine):
+        self.jp = jp_engine
+        self.en = en_engine
+        self.name = f"jp:{jp_engine.name},en:{en_engine.name}"
+
+    def synthesize(self, text: str, lang: str, voice: str,
+                   out_path: Path) -> Path:
+        eng = self.jp if lang in ("jp", "ja") or lang.startswith("ja") else self.en
+        return eng.synthesize(text, lang, voice, out_path)
+

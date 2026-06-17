@@ -31,6 +31,37 @@ def test_list_bundles(tmp_path):
     assert b["title_jp"] == "星見高校の屋上で"
     assert b["counts"]["paragraph"] == 118
     assert b["size_bytes"] > 10000
+    assert b["has_audio"] is False
+    assert b["audio_size_bytes"] == 0
+
+
+def test_list_bundles_with_audio_pack(tmp_path):
+    cfg = PipelineConfig(
+        jp_epub=SYN / "book_jp.epub", en_epub=SYN / "book_en.epub",
+        bundle_path=tmp_path / "audio.sqlite",
+        tokenizer="fixture", lexicon_path=SYN / "lexicon.json",
+        jmdict_path=SYN / "mini_jmdict.xml", embedder="lexicon",
+        analysis=False, audio=True, tts_engine="stub")
+    run_compile(cfg, log=lambda s: None).close()
+    b = list_bundles(tmp_path)[0]
+    assert b["has_audio"] is True
+    assert b["audio_size_bytes"] > 0
+    assert b["audio_segments"] > 0
+
+
+def test_make_ingest_config_audio_defaults(tmp_path, monkeypatch):
+    from parallel_reader.api.services import make_ingest_config
+    monkeypatch.setenv("INGEST_AUDIO", "true")
+    monkeypatch.setenv("INGEST_TTS_ENGINE", "stub")
+    cfg = make_ingest_config(
+        tmp_path, jp=SYN / "book_jp.epub", en=SYN / "book_en.epub",
+        output="my-book", tokenizer="fixture", embedder="lexicon",
+        lexicon_path=SYN / "lexicon.json")
+    assert cfg.audio is True
+    assert cfg.tts_engine == "stub"
+    assert cfg.en_tts_engine == "stub"
+    assert cfg.en_tts_voice == "william.M"
+    assert cfg.bundle_path == tmp_path / "my-book.sqlite"
 
 
 def test_bundle_path_traversal_refused(tmp_path):

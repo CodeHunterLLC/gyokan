@@ -1,16 +1,15 @@
 """Contract tests for AudioAligner / TTSEngine (SPEC §4 Stage 5).
 
-Runs against the stubs in-sandbox. HOST: append the real implementations to
-IMPLEMENTATIONS below (WhisperXAligner, StyleBertVits2Engine/GptSovitsEngine)
-— they must pass UNCHANGED tests.
+Runs against stubs in CI. Real GPU implementations are tested in
+tests/audio/test_audio_host_contracts.py (Bucket B — run on host only).
 """
 import wave
 from pathlib import Path
 
 from parallel_reader.audio.stubs import StubAligner, StubTTSEngine
 
-ALIGNERS = [StubAligner()]          # HOST: + WhisperXAligner(...)
-TTS_ENGINES = [StubTTSEngine()]     # HOST: + real engines
+ALIGNERS = [StubAligner()]
+TTS_ENGINES = [StubTTSEngine()]
 
 PARAGRAPHS = ["It was an April morning.",
               "Cherry blossom petals danced in front of the school gate.",

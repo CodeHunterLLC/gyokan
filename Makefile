@@ -39,8 +39,14 @@ serve:          ## HOST: run the API (reads .env)
 pwa-build:      ## HOST: install/test/build the PWA
 	cd pwa && npm install && npm test && npm run build
 
+micro:          ## build 2-sentence EPUB pair + compile to bundles/micro.sqlite
+	$(PY) scripts/run_micro_demo.py
+
+micro-serve:    ## micro book + API+PWA at :8500
+	$(PY) scripts/run_micro_demo.py --serve
+
 live-analysis:  ## HOST: live Gemini run on the synthetic book + evals
 	$(PY) scripts/run_live_analysis.py
 
 .PHONY: help test e2e checklist compile-synth doctor fixtures fetch-data \
-	serve pwa-build live-analysis
+	serve pwa-build micro micro-serve live-analysis

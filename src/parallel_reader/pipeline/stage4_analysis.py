@@ -52,7 +52,7 @@ intensification|idiom|cultural|other>", "note": "<analysis>"}}], \
 group_id values MUST be exactly those in ALIGNMENT_MAP_JSON. grammar_highlight \
 spans index into that group's jp_texts joined with a single space."""
 
-MAX_REPAIR_ATTEMPTS = 2
+MAX_REPAIR_ATTEMPTS = 4
 
 
 def _chapter_groups(db, chapter_id: int) -> List[dict]:
@@ -134,8 +134,16 @@ def run(bundle, cfg) -> str:
             except SchemaError as e:
                 if attempt == MAX_REPAIR_ATTEMPTS:
                     raise
-                repair = (prompt + "\n\nYour previous response was rejected: "
-                          f"{e}\nRespond again with STRICT valid JSON only.")
+                bounds = ", ".join(
+                    f"group {gid}: jp_len={n}, char_end≤{n}"
+                    for gid, n in sorted(expected.items()))
+                repair = (prompt
+                          + "\n\nYour previous response was rejected: "
+                          + f"{e}\n"
+                          + "SPAN_BOUNDS (0-based into each group's JP text, "
+                          + "space-joined if multiple): "
+                          + bounds
+                          + "\nRespond again with STRICT valid JSON only.")
                 text, source = chain.generate_with_source(
                     repair, system=SYSTEM_PROMPT, json_mode=True)
         with db:

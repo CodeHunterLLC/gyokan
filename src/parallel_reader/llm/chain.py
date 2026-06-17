@@ -60,15 +60,16 @@ def build_analysis_chain() -> ChainClient:
 
 
 def build_ask_chain() -> ChainClient:
-    """Live /ask chain per SPEC §7: LOCAL-first (fast/free/private), cloud fallback."""
+    """Live /ask chain: Gemini → OpenRouter (cloud-only; Ollama removed — too slow)."""
     from .gemini import GeminiClient
-    from .ollama import OllamaClient
     from .openrouter import OpenRouterClient
     from .base import TransportError
-    clients = [OllamaClient()]
+    clients = []
     for ctor in (GeminiClient, OpenRouterClient):
         try:
             clients.append(ctor())
         except TransportError:
             pass
+    if not clients:
+        raise TransportError("no /ask LLM configured — set GEMINI_API_KEY or OPENROUTER_API_KEY")
     return ChainClient(clients)

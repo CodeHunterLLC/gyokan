@@ -1,18 +1,34 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { fetchBundleCatalog, downloadBundle } from "./api.js";
-import { listStoredBundles, loadBundle, storeBundle } from "./opfs.js";
+import { fetchBundleCatalog, downloadBundleWithAudio } from "./api.js";
+import { listStoredBundles, loadBundle } from "./opfs.js";
 import { openBundle } from "./db.js";
 import ReaderView from "./reader/ReaderView.jsx";
 import ReviewView from "./review/ReviewView.jsx";
 import SettingsView from "./SettingsView.jsx";
+import IngestView from "./IngestView.jsx";
+import LibraryCard from "./LibraryCard.jsx";
+
+function bundleMetaLine(b, prefix) {
+  const parts = [prefix];
+  if (b?.counts?.paragraph) {
+    parts.push(`${b.counts.paragraph / 2 | 0} aligned pairs`);
+  }
+  if (b?.has_audio) parts.push("audio");
+  const mb = ((b?.size_bytes || 0) / 1024 / 1024).toFixed(1);
+  parts.push(`${mb} MB text`);
+  if (b?.has_audio) {
+    parts.push(`+ ${(b.audio_size_bytes / 1024 / 1024).toFixed(1)} MB audio`);
+  }
+  return parts.join(" · ");
+}
 
 export default function App() {
   const [stored, setStored] = useState([]);
   const [catalog, setCatalog] = useState([]);
   const [serverError, setServerError] = useState(null);
   const [progress, setProgress] = useState(null);
-  const [open, setOpen] = useState(null);   // { id, bundle }
-  const [view, setView] = useState("library"); // library | review
+  const [open, setOpen] = useState(null);
+  const [view, setView] = useState("library");
   const [error, setError] = useState(null);
 
   const refresh = useCallback(async () => {
@@ -39,8 +55,7 @@ export default function App() {
   async function download(id) {
     try {
       setProgress(0);
-      const bytes = await downloadBundle(id, setProgress);
-      await storeBundle(id, bytes);
+      await downloadBundleWithAudio(id, setProgress);
       setProgress(null);
       await refresh();
     } catch (e) {
@@ -61,6 +76,18 @@ export default function App() {
                        }} />;
   }
 
+  if (view === "ingest") {
+    return (
+      <IngestView
+        onCancel={() => setView("library")}
+        onComplete={async (bundleId) => {
+          setView("library");
+          await download(bundleId);
+        }}
+      />
+    );
+  }
+
   if (open) {
     return (
       <ReaderView
@@ -73,39 +100,72 @@ export default function App() {
 
   const storedSet = new Set(stored);
   const downloadable = catalog.filter((b) => !storedSet.has(b.id));
+  const catalogById = Object.fromEntries(catalog.map((b) => [b.id, b]));
 
   return (
-    <div>
-      <header className="appbar">
+    <div className="library">
+      <header className="appbar library-appbar">
         <h1>Parallel Reader</h1>
-        <button onClick={() => setView("review")} aria-label="review">
+        {!serverError && (
+          <button type="button" onClick={() => setView("ingest")} aria-label="add book">
+            + add
+          </button>
+        )}
+        <button type="button" onClick={() => setView("review")} aria-label="review">
           review
         </button>
-        <button onClick={() => setView("settings")} aria-label="settings">
+        <button type="button" onClick={() => setView("settings")} aria-label="settings">
           ⚙
         </button>
       </header>
-      {error && <div className="status error" onClick={() => setError(null)}>{error}</div>}
-      <h2>On this device</h2>
-      {stored.length === 0 && <div className="status">No bundles stored yet.</div>}
-      {stored.map((id) => (
-        <div key={id} className="card" onClick={() => openStored(id)}>
-          <div className="t-jp">{id}</div>
-          <div className="meta">stored offline — tap to read</div>
+      {error && (
+        <div className="status error" role="alert" onClick={() => setError(null)}>
+          {error}
         </div>
-      ))}
-      <h2>On the server</h2>
-      {serverError && <div className="status">{serverError}</div>}
-      {downloadable.map((b) => (
-        <div key={b.id} className="card" onClick={() => download(b.id)}>
-          <div className="t-jp">{b.title_jp || b.id}</div>
-          {b.title_en && <div className="t-en">{b.title_en}</div>}
-          <div className="meta">
-            {(b.size_bytes / 1024 / 1024).toFixed(1)} MB — tap to download
-            {progress !== null && ` (${Math.round(progress * 100)}%)`}
-          </div>
-        </div>
-      ))}
+      )}
+
+      <section className="library-section">
+        <h2 className="library-section__title">On this device</h2>
+        {stored.length === 0 && (
+          <div className="status">No bundles stored yet.</div>
+        )}
+        {stored.map((id) => {
+          const remote = catalogById[id];
+          return (
+            <LibraryCard
+              key={id}
+              titleJp={remote?.title_jp || id}
+              titleEn={remote?.title_en}
+              meta={remote
+                ? bundleMetaLine(remote, "stored offline — tap to read")
+                : "stored offline — tap to read"}
+              onOpen={() => openStored(id)}
+              action={remote ? () => download(id) : null}
+              actionLabel="sync + audio"
+              actionDisabled={progress !== null}
+              progress={progress}
+            />
+          );
+        })}
+      </section>
+
+      <section className="library-section">
+        <h2 className="library-section__title">On the server</h2>
+        {serverError && <div className="status">{serverError}</div>}
+        {downloadable.length === 0 && !serverError && (
+          <div className="status">All server bundles are on this device.</div>
+        )}
+        {downloadable.map((b) => (
+          <LibraryCard
+            key={b.id}
+            titleJp={b.title_jp || b.id}
+            titleEn={b.title_en}
+            meta={bundleMetaLine(b, "tap to download")}
+            onOpen={() => download(b.id)}
+            progress={progress}
+          />
+        ))}
+      </section>
     </div>
   );
 }

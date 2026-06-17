@@ -1,5 +1,11 @@
 # HANDOFF.md — contract for finishing on the host machine
 
+**2026-06-15 host closure:** Bucket A complete on RTX 5090. See STATUS.md and
+CURSOR_HANDOFF.md for numbers. Remaining: phone QA (Tailscale), owned-book compile.
+
+Update 2026-06-15: For current execution ownership and remaining-work split,
+start with CURSOR_HANDOFF.md.
+
 Target: Copilot + Opus 4.8 on the owner's machine (RTX 5090, Ollama, Tailscale).
 Scope done here: Phases 1–3 (compiler core, minimal reader, LLM analysis), with stubs
 where the dev sandbox couldn't run things. Phases 4–5 are yours.
@@ -64,15 +70,11 @@ where the dev sandbox couldn't run things. Phases 4–5 are yours.
   scripts/run_live_analysis.py, fix any Gemini/OpenRouter payload-shape drift,
   and report the liberty-recall number from analysis_eval."
 
-### llm.ollama.OllamaClient + /ask live path
-- Status: WRITTEN-NOT-RUN; unreachable-by-default here by design (kickoff)
-- Interface contract: same LLMClient; /ask chain is LOCAL-FIRST (SPEC §7) —
-  build_ask_chain() = [ollama, gemini?, openrouter?]
-- Tests: tests/test_ask_service.py (mocked, incl. ollama-down fallback);
-  live: start Ollama with qwen3:32b, POST /ask, verify ask_cache row + repeat
-  question returns cached=true
-- Suggested first prompt: "With Ollama running locally, uvicorn the API, hit
-  /ask for a token and a paragraph scope, verify cache hits offline."
+### /ask live path (Gemini cloud-first)
+- Status: WRITTEN; `build_ask_chain()` = [gemini?, openrouter?] — Ollama removed (too slow)
+- Tests: tests/test_ask_service.py, tests/test_ask_prefer.py; live: `scripts/run_live_ask.py`
+- Requires `GEMINI_API_KEY` (or `OPENROUTER_API_KEY`); `prefer: cloud` is default
+- Ollama remains in `build_analysis_chain()` for compile-time analysis only
 
 ### audio: Phase 4 is now SCAFFOLDED, not just stubbed (session 2)
 stage5_audio is a REAL, tested orchestration: transcode (real ffmpeg, tested) →
@@ -117,19 +119,16 @@ with file reuse on rerun. It runs end-to-end against the stubs today
 
 ## Manual verification needed
 
-- [ ] `cd pwa && npm install && npm test && npm run build` — FIRST host task;
-      vitest component tests + clean build have never run (no npm egress here).
-      Pure JS logic (romaji/script) is already verified via node parity tests.
-- [ ] FastAPI app boot: `uvicorn parallel_reader.api.app:app` (fastapi was not
-      installable here; services layer is fully tested, the HTTP shell is not)
-- [ ] Phone testing of PWA over Tailscale (rendering, tap targets, OPFS
-      persistence, airplane-mode offline reading) — see pwa/README.md
+- [x] `cd pwa && npm install && npm test && npm run build` — 16 vitest, dist/ OK
+- [x] FastAPI app boot + bundle catalog (`tests/host/test_api_app.py`)
+- [ ] Phone testing of PWA over Tailscale — see docs/qa-phone.md
 - [ ] Tailscale access to FastAPI server
-- [ ] Live Gemini analysis run: `python3 scripts/run_live_analysis.py` —
-      report liberty recall (evals/analysis_eval.py) on synthetic, then a real book
-- [ ] Live /ask against local Ollama Qwen3 32B
-- [ ] Full UniDic install + real-book tokenization spot checks
-- [ ] Full JMdict download + coverage check
+- [x] Live Gemini analysis — liberty recall **46.7%** (`out/synthetic_live.sqlite`)
+- [x] Live /ask against local Ollama Qwen3 32B (`scripts/run_live_ask.py`)
+- [x] Full UniDic install + fugashi host tests
+- [x] Full JMdict download (`data/JMdict_e.xml`, 217k entries)
+- [x] WhisperX + SBV2 GPU seams — `tests/audio/test_audio_host_contracts.py`
+- [x] Micro 2-sentence interactive fixture — `make micro-serve`
 
 
 ### synthbook.generate_book() — live generation (engine is DONE, tested)

@@ -1,8 +1,9 @@
 // Audio pack download + OPFS storage (SPEC §6 Offline: audio packs are a
 // separate optional download to keep text sync light).
+import { apiBase } from "../api.js";
+
 function BASEF() {
-  return localStorage.getItem("pr-api-base") ||
-    import.meta.env.VITE_API_BASE || "";
+  return apiBase();
 }
 
 async function audioDir(bundleId, create = false) {
@@ -60,7 +61,7 @@ export async function audioUrl(bundleId, fileRef) {
 }
 
 export function streamingUrl(bundleId, fileRef) {
-  return `${BASEF()}/bundles/${encodeURIComponent(bundleId)}/audio/${fileRef}`;
+  return apiUrl(`/bundles/${encodeURIComponent(bundleId)}/audio/${fileRef}`);
 }
 
 export async function deleteAudioPack(bundleId) {

@@ -38,7 +38,10 @@ class PipelineConfig:
     audio_dir: Optional[Path] = None      # default: <bundle>.audio/
     aligner: str = "stub"                 # stub | whisperx (HOST)
     tts_engine: str = "stub"              # stub | style-bert-vits2 | gpt-sovits
+    jp_tts_engine: Optional[str] = None   # default: tts_engine
+    en_tts_engine: Optional[str] = None   # default: EN_TTS_ENGINE or xtts-v2
     tts_voice: str = "default"
+    en_tts_voice: Optional[str] = None    # default: EN_TTS_VOICE or angie.F
     tts_langs: tuple = ("jp",)
     aligner_obj: Optional[object] = None  # test seams
     tts_obj: Optional[object] = None

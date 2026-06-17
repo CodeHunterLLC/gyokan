@@ -2,8 +2,9 @@
 
 /** Segment rows for one paragraph+lang (bundle audio_segment rows). */
 export function segmentFor(segments, paragraphId, lang) {
+  const pid = Number(paragraphId);
   return segments.find(
-    (s) => s.paragraph_id === paragraphId && s.lang === lang
+    (s) => Number(s.paragraph_id) === pid && s.lang === lang,
   ) ?? null;
 }
 

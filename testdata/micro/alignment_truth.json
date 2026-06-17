@@ -1,0 +1,22 @@
+[
+ {
+  "chapter": 0,
+  "jp": [
+   0
+  ],
+  "en": [
+   0
+  ],
+  "relation": "1to1"
+ },
+ {
+  "chapter": 0,
+  "jp": [
+   1
+  ],
+  "en": [
+   1
+  ],
+  "relation": "1to1"
+ }
+]

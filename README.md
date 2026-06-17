@@ -18,7 +18,7 @@ compile time; reading is pure DB lookups.
 ## Quick start (host machine)
 
 ```bash
-git clone repo.git.bundle parallel-reader && cd parallel-reader
+git clone https://github.com/hunter13118/gyokan.git && cd gyokan
 python3 scripts/host_checklist.py   # tells you everything else
 ```
 
@@ -34,6 +34,5 @@ evals/                 alignment + analysis evals against the liberty log
 deploy/                systemd unit + server setup
 ```
 
-Built in an offline Cowork sandbox (Phases 1–3 complete, 4–5 scaffolded);
-git history lives in `repo.git.bundle` because the project folder can't host
-a live `.git` (see HANDOFF.md).
+Built in an offline Cowork sandbox (Phases 1–3 complete, 4–5 scaffolded).
+GitHub: https://github.com/hunter13118/gyokan

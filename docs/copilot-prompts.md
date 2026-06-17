@@ -1,5 +1,7 @@
 # Copilot prompt pack — one surgical prompt per remaining host task
 
+**2026-06-15:** Tasks 1–6, 8–9, 10 (partial) verified on host. Still open: **7 Phone QA**, owned-book compile, live synthbook generation.
+
 Run `python3 scripts/host_checklist.py` first; do tasks top-to-bottom. Each
 prompt is self-contained — paste it as-is. Keep sessions single-task to
 minimize credit burn; the acceptance criterion tells you when to stop.

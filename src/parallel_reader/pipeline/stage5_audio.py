@@ -16,6 +16,7 @@ delete the audio dir to force regeneration.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from ..audio.transcode import transcode_audiobook, wav_duration_ms
@@ -35,11 +36,7 @@ def make_aligner(cfg):
     raise ValueError(f"unknown aligner {name!r}")
 
 
-def make_tts(cfg):
-    obj = getattr(cfg, "tts_obj", None)
-    if obj is not None:
-        return obj
-    name = getattr(cfg, "tts_engine", "stub")
+def _instantiate_tts(name: str):
     if name == "stub":
         from ..audio.stubs import StubTTSEngine
         return StubTTSEngine()
@@ -49,7 +46,31 @@ def make_tts(cfg):
     if name == "gpt-sovits":
         from ..audio.tts_engines import GptSovitsEngine
         return GptSovitsEngine()
+    if name == "xtts-v2":
+        from ..audio.tts_engines import XttsV2Engine
+        return XttsV2Engine()
     raise ValueError(f"unknown tts engine {name!r}")
+
+
+def make_tts(cfg):
+    import os
+
+    obj = getattr(cfg, "tts_obj", None)
+    if obj is not None:
+        return obj
+    jp_name = getattr(cfg, "jp_tts_engine", None) or getattr(
+        cfg, "tts_engine", "stub")
+    en_override = getattr(cfg, "en_tts_engine", None)
+    if en_override:
+        en_name = en_override
+    elif jp_name == "stub":
+        en_name = "stub"
+    else:
+        en_name = os.environ.get("EN_TTS_ENGINE", "xtts-v2")
+    if jp_name == en_name:
+        return _instantiate_tts(jp_name)
+    from ..audio.tts_engines import RoutingTtsEngine
+    return RoutingTtsEngine(_instantiate_tts(jp_name), _instantiate_tts(en_name))
 
 
 def _paragraphs(db, lang):
@@ -93,7 +114,9 @@ def run(bundle, cfg) -> str:
         tts_langs.remove("en")          # m4b wins (SPEC: TTS path when no m4b)
     if tts_langs:
         tts = make_tts(cfg)
-        voice = getattr(cfg, "tts_voice", "default")
+        voice_jp = getattr(cfg, "tts_voice", "default")
+        voice_en = getattr(cfg, "en_tts_voice", None) or os.environ.get(
+            "EN_TTS_VOICE", "angie.F")
         for lang in tts_langs:
             rows = _paragraphs(db, lang)
             n = 0
@@ -101,6 +124,7 @@ def run(bundle, cfg) -> str:
                 for r in rows:
                     rel = f"{lang}/p{r['id']}.wav"
                     out = audio_dir / rel
+                    voice = voice_jp if lang == "jp" else voice_en
                     if not out.exists():            # cheap resume
                         tts.synthesize(r["text"], "ja" if lang == "jp" else "en",
                                        voice, out)

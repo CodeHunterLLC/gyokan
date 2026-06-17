@@ -1,0 +1,9 @@
+# Host-only deps (install after core: pytest fastapi uvicorn httpx python-multipart requests python-dotenv pyyaml lxml beautifulsoup4 numpy)
+# Pin sentence-transformers<4 to avoid torchcodec DLL issues on Windows (whisperx pulls torchcodec separately).
+fugashi
+unidic
+sentence-transformers==3.4.1
+genanki
+fsrs
+edge-tts
+# XTTS v2 (offline EN compile): pip install TTS soundfile torch — set XTTS_VOICES_DIR to audiobook-maker tortoise/voices

@@ -1,20 +1,29 @@
-# STATUS
+# STATUS (2026-06-15 — host machine verified)
 
-- Done: Steps 0–2; Phases 1–3 complete; **Phases 4–5 scaffolded (session 2)**
-  - Audio: stage5 orchestration REAL + tested (ffmpeg transcode, word→paragraph
-    rollup, per-paragraph TTS layout, audio-pack API); GPU seams = 2 functions
-  - PWA: audio player w/ karaoke + language toggle + speed; review deck UI;
-    add-to-deck from lookup sheet; audio-pack OPFS download
-  - SRS: **FSRS-4.5 fully implemented** (Py↔JS exact parity), /srs/sync server
-    tested (LWW), Anki note builder tested, genanki export seam
-- Verification: **93 sandbox tests green**; e2e demo passes both evals
-- Session 3: **synthetic book generator engine** — LLM generation of new
-  ground-truth book pairs (validated, repair loop, vocab-constraint mode,
-  EPUB emission); build_synthetic refactored onto the shared engine; 100 tests
-- Session 4 (credit savers): host-activating test suites (tests/host/ — API
-  TestClient, fugashi, LaBSE, genanki, py-fsrs; skip-if-missing), host_checklist
-  doctor, parser hardening + hostile EPUB fixtures, inspect-epub + bundle doctor
-  CLIs, PWA settings/reading-position/theme/ask-preference, PWA-serving flag,
-  CI workflow, Makefile, fetch_data.py — **110 tests green**
-- Host-deferred: npm install/test/build + phone, live LLM, fugashi/UniDic, LaBSE,
-  WhisperX/TTS seams, genanki, py-fsrs sanity (all mapped in HANDOFF.md)
+## Phases
+
+| Phase | State |
+|---|---|
+| 1–3 Compiler + reader + LLM analysis | **Complete** |
+| 4 Audio (stage5 + GPU seams) | **Complete on RTX 5090** (WhisperX CPU-ASR + SBV2 TTS) |
+| 5 SRS (FSRS, sync, Anki export) | **Complete** (genanki host-verified) |
+
+## Test gate (host)
+
+- **129+ pytest** (incl. `tests/host/`, `tests/audio/test_bucket_b_guardrails.py`, `tests/test_micro_book.py`)
+- **16 vitest** PWA component tests
+- Mock e2e + evals: **PASS** (98.3% alignment)
+- Live Gemini analysis: **PASS** (liberty recall **46.7%**)
+- Live Ollama `/ask` + cache: **PASS**
+
+## Interactive fixtures
+
+- `testdata/synthetic/` — full eval book (60 alignment groups)
+- `testdata/micro/` — **2-sentence EPUB** for quick tap/lookup smoke (`make micro-serve`)
+- `testdata/audio/` — short EN/JP samples for WhisperX + TTS host contract tests
+
+## Remaining (non-blocking)
+
+- Phone QA over Tailscale (`docs/qa-phone.md`)
+- Real owned JP+EN book pair compile (drop EPUBs + `inspect-epub`)
+- Synthetic book live generation (`scripts/generate_synthetic_book.py`)

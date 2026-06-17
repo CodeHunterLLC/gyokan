@@ -1,9 +1,7 @@
 """/ask service (SPEC §6 layer 3): live follow-up Q&A about a paragraph or
 token, cached into the bundle's ask_cache so repeats are offline.
 
-Chain order per SPEC §7: local Ollama first, cloud fallback. In the dev
-sandbox Ollama is unreachable-by-default and there is no cloud egress — tests
-inject mock chains; live verification is a HANDOFF item.
+Chain: Gemini → OpenRouter (cloud). Tests inject mock chains.
 """
 from __future__ import annotations
 
@@ -89,11 +87,12 @@ class AskService:
             from ..llm.chain import build_ask_chain
             self._chain = build_ask_chain()
         if prefer in ("local", "cloud") and hasattr(self._chain, "clients"):
-            local = [c for c in self._chain.clients
-                     if c.name.startswith("ollama")]
-            cloud = [c for c in self._chain.clients
-                     if not c.name.startswith("ollama")]
-            ordered = local + cloud if prefer == "local" else cloud + local
+            gemini = [c for c in self._chain.clients
+                      if c.name.startswith("gemini")]
+            other = [c for c in self._chain.clients
+                     if not c.name.startswith("gemini")]
+            # "cloud" = Gemini first; "local" = OpenRouter/free models first
+            ordered = gemini + other if prefer != "local" else other + gemini
             from ..llm.chain import ChainClient
             return ChainClient(ordered) if ordered else self._chain
         return self._chain

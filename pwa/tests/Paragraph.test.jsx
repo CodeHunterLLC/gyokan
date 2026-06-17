@@ -11,19 +11,23 @@ const tokens = [
 ];
 
 describe("Paragraph", () => {
-  it("renders ruby in furigana mode and fires tap with the token", () => {
-    const onTap = vi.fn();
-    render(<Paragraph tokens={tokens} mode="furigana" density="all" onTapToken={onTap} />);
+  it("renders ruby in furigana mode and binds token clicks", () => {
+    const bindToken = vi.fn(() => ({ onClick: vi.fn() }));
+    render(
+      <Paragraph tokens={tokens} mode="furigana" density="all"
+                 bindToken={bindToken} />,
+    );
     const toks = screen.getAllByTestId("tok");
     expect(toks[0].tagName.toLowerCase()).toBe("ruby");
-    fireEvent.click(toks[0]);
-    expect(onTap).toHaveBeenCalledWith(expect.objectContaining({ surface: "星" }));
-    fireEvent.click(toks[1]);              // punctuation: no tap
-    expect(onTap).toHaveBeenCalledTimes(1);
+    expect(bindToken).toHaveBeenCalledWith(
+      expect.objectContaining({ surface: "星" }));
   });
 
   it("renders kana mode without ruby", () => {
-    render(<Paragraph tokens={tokens} mode="kana" density="all" onTapToken={() => {}} />);
+    render(
+      <Paragraph tokens={tokens} mode="kana" density="all"
+                 bindToken={() => ({})} />,
+    );
     const toks = screen.getAllByTestId("tok");
     expect(toks[0].tagName.toLowerCase()).toBe("span");
     expect(toks[0].textContent).toBe("ほし");

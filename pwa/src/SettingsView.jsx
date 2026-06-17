@@ -67,8 +67,8 @@ export default function SettingsView({ onClose }) {
       <section className="settings-block">
         <h3>Ask model preference</h3>
         <select value={prefer} onChange={(e) => savePrefer(e.target.value)}>
-          <option value="local">local first (Ollama — fast, private)</option>
-          <option value="cloud">cloud first (Gemini/OpenRouter)</option>
+          <option value="local">OpenRouter first (fallback)</option>
+          <option value="cloud">Gemini first (recommended)</option>
         </select>
       </section>
 

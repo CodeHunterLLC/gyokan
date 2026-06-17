@@ -69,6 +69,18 @@ export class BookBundle {
       [paragraphId, paragraphId]);
   }
 
+  alignmentsForChapter(chapterId) {
+    return rows(this.db, `
+      SELECT a.id, a.jp_paragraph_id, a.en_paragraph_id, a.confidence,
+             a.relation, a.group_id
+      FROM alignment a
+      LEFT JOIN paragraph pj ON pj.id = a.jp_paragraph_id
+      LEFT JOIN paragraph pe ON pe.id = a.en_paragraph_id
+      WHERE pj.chapter_id = ? OR pe.chapter_id = ?
+      ORDER BY a.group_id, pj.idx, pe.idx
+    `, [chapterId, chapterId]);
+  }
+
   analysisForGroup(groupId) {
     const r = rows(this.db,
       "SELECT * FROM analysis WHERE alignment_group_id=?", [groupId]);

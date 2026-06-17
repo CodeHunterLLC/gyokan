@@ -1,0 +1,14 @@
+# Minimal interactive test book: exactly two JP sentences + two EN translations.
+# Regenerate EPUBs: python scripts/build_micro_book.py
+meta:
+  title_jp: "テスト二文"
+  title_en: "Two Sentence Test"
+  author: "Gyōkan"
+chapters:
+  - title_jp: "第一章"
+    title_en: "Chapter One"
+    items:
+      - jp: ["星がきれいな夜だった。"]
+        en: ["It was a night of beautiful stars."]
+      - jp: ["彼女は何も言わなかった。"]
+        en: ["She said nothing."]

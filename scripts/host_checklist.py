@@ -58,7 +58,7 @@ def main():
     env = ROOT / ".env"
     check(".env exists", env.exists(), "cp .env.example .env  # then fill keys")
     if env.exists():
-        content = env.read_text()
+        content = env.read_text(encoding="utf-8")
         for key in ("GEMINI_API_KEY", "OPENROUTER_API_KEY"):
             filled = any(line.startswith(key + "=") and len(line.split("=", 1)[1].strip()) > 8
                          for line in content.splitlines())
@@ -67,7 +67,8 @@ def main():
     print("\n[4] Test suite")
     if has_module("pytest"):
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--co", "-x"],
-                           cwd=ROOT, capture_output=True, text=True)
+                           cwd=ROOT, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
         check("pytest collects", r.returncode == 0,
               "pytest -q --co  # read the error")
         print("     → now run: pytest  (host-only tests in tests/host/ "

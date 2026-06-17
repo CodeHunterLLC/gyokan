@@ -15,13 +15,19 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
+from pydantic import BaseModel, Field
 
 from . import services
 from .ask import AskRequest, AskService
 from ..srs.sync import SrsStore
+
+
+class TtsRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=8000)
+    voice: str = "en-AU-WilliamMultilingualNeural"
 
 
 def create_app(bundles_dir: "Path | None" = None,
@@ -66,25 +72,100 @@ def create_app(bundles_dir: "Path | None" = None,
         return FileResponse(p, media_type=media)
 
     @app.post("/ingest")
-    def ingest(jp: str, en: str, output: str, tokenizer: str = "fugashi",
-               embedder: str = "labse"):
-        from ..pipeline.runner import PipelineConfig
-        cfg = PipelineConfig(
-            jp_epub=Path(jp), en_epub=Path(en),
-            bundle_path=bundles_path / f"{output}.sqlite",
-            tokenizer=tokenizer, embedder=embedder,
-            jmdict_path=Path(os.environ.get("JMDICT_PATH",
-                                            "./data/JMdict_e.xml")))
+    def ingest(
+        jp: str,
+        en: str,
+        output: str,
+        tokenizer: str | None = None,
+        embedder: str | None = None,
+        audio: bool | None = None,
+        analysis: bool | None = None,
+        en_audiobook: str | None = None,
+        tts_engine: str | None = None,
+        tts_langs: str = "jp,en",
+        aligner: str | None = None,
+    ):
+        try:
+            langs = tuple(x.strip() for x in tts_langs.split(",") if x.strip())
+            cfg = services.make_ingest_config(
+                bundles_path,
+                jp=Path(jp),
+                en=Path(en),
+                output=output,
+                tokenizer=tokenizer,
+                embedder=embedder,
+                audio=audio,
+                analysis=analysis,
+                en_audiobook=Path(en_audiobook) if en_audiobook else None,
+                tts_engine=tts_engine,
+                tts_langs=langs,
+                aligner=aligner,
+            )
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
         job = ingest_mgr.submit(cfg)
-        return {"job_id": job.id, "status": job.status}
+        return {"job_id": job.id, "bundle_id": cfg.bundle_path.stem,
+                "status": job.status}
+
+    @app.post("/ingest/upload")
+    async def ingest_upload(
+        output: str = Form(...),
+        jp: UploadFile = File(...),
+        en: UploadFile = File(...),
+        en_audiobook: UploadFile | None = File(None),
+        tokenizer: str | None = Form(None),
+        embedder: str | None = Form(None),
+        audio: bool | None = Form(None),
+        analysis: bool | None = Form(None),
+        tts_engine: str | None = Form(None),
+        tts_langs: str = Form("jp,en"),
+        aligner: str | None = Form(None),
+    ):
+        """Upload JP+EN EPUBs (optional EN m4b), compile with audio, serve bundle."""
+        try:
+            bundle_id = services.safe_bundle_id(output)
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+        try:
+            jp_path = services.save_upload(
+                bundles_path, bundle_id, "jp", jp.filename or "jp.epub",
+                await jp.read())
+            en_path = services.save_upload(
+                bundles_path, bundle_id, "en", en.filename or "en.epub",
+                await en.read())
+            m4b_path = None
+            if en_audiobook and en_audiobook.filename:
+                m4b_path = services.save_upload(
+                    bundles_path, bundle_id, "en_audiobook",
+                    en_audiobook.filename, await en_audiobook.read())
+            langs = tuple(x.strip() for x in tts_langs.split(",") if x.strip())
+            cfg = services.make_ingest_config(
+                bundles_path,
+                jp=jp_path,
+                en=en_path,
+                output=bundle_id,
+                tokenizer=tokenizer,
+                embedder=embedder,
+                audio=audio,
+                analysis=analysis,
+                en_audiobook=m4b_path,
+                tts_engine=tts_engine,
+                tts_langs=langs,
+                aligner=aligner,
+            )
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+        job = ingest_mgr.submit(cfg)
+        return {"job_id": job.id, "bundle_id": bundle_id, "status": job.status}
 
     @app.get("/ingest/{job_id}")
     def ingest_status(job_id: str):
         job = ingest_mgr.get(job_id)
         if not job:
             raise HTTPException(404, "no such job")
-        return {"job_id": job.id, "status": job.status,
-                "detail": job.detail, "log": job.log[-20:]}
+        return {"job_id": job.id, "bundle_id": job.bundle_id,
+                "status": job.status, "detail": job.detail,
+                "log": job.log[-20:]}
 
     @app.post("/ask")
     def ask(req: AskRequest):
@@ -92,6 +173,36 @@ def create_app(bundles_dir: "Path | None" = None,
             return ask_svc.ask(req)
         except FileNotFoundError as e:
             raise HTTPException(404, str(e))
+
+    @app.post("/tts")
+    async def tts(req: TtsRequest):
+        """Runtime speech via Edge neural voices — EN, JP, or any Edge locale."""
+        from ..audio.edge_tts import synthesize_edge_mp3
+
+        try:
+            audio = await synthesize_edge_mp3(req.text, req.voice)
+        except Exception as e:
+            raise HTTPException(502, f"edge tts failed: {e}") from e
+        if not audio:
+            return Response(status_code=204)
+        return Response(content=audio, media_type="audio/mpeg")
+
+    @app.get("/voices/edge")
+    async def edge_voices(locale: str | None = None):
+        """List Edge neural voices (locale=ja-JP or en-US to filter)."""
+        from ..audio.edge_tts import list_edge_voices
+
+        try:
+            return await list_edge_voices(locale)
+        except Exception as e:
+            raise HTTPException(502, f"edge voice list failed: {e}") from e
+
+    @app.get("/voices/offline")
+    def offline_voices():
+        """XTTS (EN) + Style-Bert-VITS2 style (JP) options for compile-time audio."""
+        from ..audio.voice_catalog import offline_voice_catalog
+
+        return offline_voice_catalog()
 
     @app.post("/srs/sync")
     def srs_sync(payload: dict):

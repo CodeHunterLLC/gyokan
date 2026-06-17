@@ -22,31 +22,31 @@ def _bundle(tmp_path):
 
 def _svc(tmp_path):
     chain = ChainClient([
-        StaticMock("local answer", name="ollama:qwen3:32b"),
-        StaticMock("cloud answer", name="gemini:test"),
+        StaticMock("gemini answer", name="gemini:2.5-flash"),
+        StaticMock("openrouter answer", name="openrouter:free"),
     ])
     return AskService(tmp_path, chain=chain)
 
 
-def test_prefer_cloud_reorders(tmp_path):
+def test_prefer_cloud_puts_gemini_first(tmp_path):
     _bundle(tmp_path)
     svc = _svc(tmp_path)
     r = svc.ask(AskRequest("synthetic", "paragraph", 1, "q1",
                            prefer="cloud"))
-    assert r["model"] == "gemini:test"
+    assert r["model"] == "gemini:2.5-flash"
 
 
-def test_prefer_local_and_default_keep_local_first(tmp_path):
+def test_prefer_local_puts_openrouter_first(tmp_path):
     _bundle(tmp_path)
     svc = _svc(tmp_path)
     assert svc.ask(AskRequest("synthetic", "paragraph", 1, "q2",
-                              prefer="local"))["model"].startswith("ollama")
+                              prefer="local"))["model"].startswith("openrouter")
     assert svc.ask(AskRequest("synthetic", "paragraph", 1, "q3")
-                   )["model"].startswith("ollama")
+                   )["model"].startswith("gemini")
 
 
 def test_bogus_prefer_ignored(tmp_path):
     _bundle(tmp_path)
     svc = _svc(tmp_path)
     assert svc.ask(AskRequest("synthetic", "paragraph", 1, "q4",
-                              prefer="quantum"))["model"].startswith("ollama")
+                              prefer="quantum"))["model"].startswith("gemini")
