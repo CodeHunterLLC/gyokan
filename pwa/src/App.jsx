@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { AuthGate } from "./lib/portfolioAuth.jsx";
 import { fetchBundleCatalog, downloadBundleWithAudio } from "./api.js";
 import { listStoredBundles, loadBundle } from "./opfs.js";
 import { openBundle } from "./db.js";
@@ -22,7 +23,7 @@ function bundleMetaLine(b, prefix) {
   return parts.join(" · ");
 }
 
-export default function App() {
+function AppInner() {
   const [stored, setStored] = useState([]);
   const [catalog, setCatalog] = useState([]);
   const [serverError, setServerError] = useState(null);
@@ -167,5 +168,13 @@ export default function App() {
         ))}
       </section>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthGate title="Gyōkan" tagline="JP⇄EN parallel reader — sign in to sync your library.">
+      <AppInner />
+    </AuthGate>
   );
 }
