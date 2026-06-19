@@ -48,3 +48,6 @@ repo.git.bundle
 bundles/
 out/
 data/
+
+# e2e fixture bundle (committed for Playwright)
+!pwa/e2e/fixtures/synthetic.sqlite

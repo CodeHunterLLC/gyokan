@@ -9,6 +9,7 @@ Usage: python3 scripts/runtests.py [substring-filter ...]
 """
 import importlib.util
 import inspect
+import os
 import shutil
 import sys
 import tempfile
@@ -20,6 +21,68 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
+
+
+class _MonkeyPatch:
+    """Minimal pytest `monkeypatch` for the offline shim (setenv/attr/item + undo)."""
+
+    def __init__(self):
+        self._undo = []
+
+    def setenv(self, name, value):
+        self._undo.append(("env", name, os.environ.get(name)))
+        os.environ[name] = str(value)
+
+    def delenv(self, name, raising=False):
+        self._undo.append(("env", name, os.environ.get(name)))
+        os.environ.pop(name, None)
+
+    def setattr(self, target, name, value=None, raising=True):
+        if value is None and isinstance(target, str):
+            mod, _, attr = target.rpartition(".")
+            obj = importlib.import_module(mod)
+            name, value = attr, name
+        else:
+            obj = target
+        old = getattr(obj, name, None)
+        self._undo.append(("attr", obj, name, old, hasattr(obj, name)))
+        setattr(obj, name, value)
+
+    def delattr(self, target, name, raising=True):
+        old = getattr(target, name, None)
+        self._undo.append(("attr", target, name, old, hasattr(target, name)))
+        if hasattr(target, name):
+            delattr(target, name)
+
+    def setitem(self, dic, key, value):
+        self._undo.append(("item", dic, key, dic.get(key), key in dic))
+        dic[key] = value
+
+    def delitem(self, dic, key, raising=True):
+        self._undo.append(("item", dic, key, dic.get(key), key in dic))
+        dic.pop(key, None)
+
+    def undo(self):
+        for entry in reversed(self._undo):
+            if entry[0] == "env":
+                _, name, old = entry
+                if old is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = old
+            elif entry[0] == "attr":
+                _, obj, name, old, existed = entry
+                if existed:
+                    setattr(obj, name, old)
+                elif hasattr(obj, name):
+                    delattr(obj, name)
+            elif entry[0] == "item":
+                _, dic, key, old, existed = entry
+                if existed:
+                    dic[key] = old
+                else:
+                    dic.pop(key, None)
+        self._undo = []
 
 
 def _install_pytest_shim():
@@ -124,13 +187,17 @@ def main():
             if filters and not any(f in label for f in filters):
                 continue
             params = inspect.signature(fn).parameters
-            kwargs, tmpdirs = {}, []
+            kwargs, tmpdirs, mpatches = {}, [], []
             try:
                 for p in params:
                     if p == "tmp_path":
                         d = Path(tempfile.mkdtemp(prefix="prtest_"))
                         tmpdirs.append(d)
                         kwargs[p] = d
+                    elif p == "monkeypatch":
+                        mp = _MonkeyPatch()
+                        mpatches.append(mp)
+                        kwargs[p] = mp
                     elif p in fixtures:
                         kwargs[p] = fixtures[p]()
                 fn(**kwargs)
@@ -141,6 +208,8 @@ def main():
                 failed += 1
                 failures.append((label, traceback.format_exc()))
             finally:
+                for mp in mpatches:
+                    mp.undo()
                 for d in tmpdirs:
                     shutil.rmtree(d, ignore_errors=True)
     for label, tb in failures:

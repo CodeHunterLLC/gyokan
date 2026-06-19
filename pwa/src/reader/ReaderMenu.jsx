@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { LAYOUT_MODES } from "../alignedBlocks.js";
+import { GRANULARITIES } from "../viewPrefs.js";
 import { SCRIPT_MODES, FURIGANA_DENSITY } from "../script.js";
 import { fetchEdgeVoices, fetchOfflineVoices } from "../api.js";
 import {
@@ -7,7 +8,6 @@ import {
   FALLBACK_EDGE_JP,
   FALLBACK_OFFLINE_EN,
   FALLBACK_OFFLINE_JP,
-  KEYS,
 } from "../audio/voicePrefs.js";
 
 function VoiceSelect({ label, value, options, onChange, hint }) {
@@ -24,12 +24,16 @@ function VoiceSelect({ label, value, options, onChange, hint }) {
   );
 }
 
-/** Hamburger drawer: layout, chapter, furigana, voice options. */
+/** Hamburger drawer: layout, granularity, chapter, furigana, voice options. */
 export default function ReaderMenu({
   open,
   onClose,
   layout,
   onLayout,
+  granularity,
+  onGranularity,
+  flipped,
+  onFlip,
   chapterIdx,
   chapters,
   onChapter,
@@ -62,6 +66,8 @@ export default function ReaderMenu({
 
   if (!open) return null;
 
+  const isParallelish = layout === "parallel" || layout === "stacked";
+
   function setPref(key, val) {
     onVoicePrefsChange({ ...voicePrefs, [key]: val });
   }
@@ -90,6 +96,34 @@ export default function ReaderMenu({
               </button>
             ))}
           </div>
+          {isParallelish && (
+            <label className="reader-menu__toggle">
+              <input type="checkbox" checked={flipped}
+                     onChange={(e) => onFlip(e.target.checked)} />
+              <span>Flip order (show English first)</span>
+            </label>
+          )}
+        </section>
+
+        <section className="reader-menu__section">
+          <h3>Show as</h3>
+          <div className="reader-menu__pills">
+            {GRANULARITIES.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                className={`menu-pill${granularity === g.id ? " menu-pill--active" : ""}`}
+                onClick={() => onGranularity(g.id)}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+          <p className="reader-menu__voice-note">
+            Sentence pairs are best-effort (translators reorder/merge lines) —
+            each pair shows a confidence dot; switch to Paragraph or Page when
+            it looks off.
+          </p>
         </section>
 
         <section className="reader-menu__section">
@@ -117,8 +151,8 @@ export default function ReaderMenu({
             <span>Prefer offline clips when available (default: Edge online)</span>
           </label>
           <p className="reader-menu__voice-note">
-            Offline voices apply when compiling a bundle; online Edge voices play
-            instantly over the network.
+            Audio always plays one sentence at a time, in each line&apos;s own
+            language.
           </p>
           <VoiceSelect
             label="English · online (Edge)"
@@ -172,7 +206,8 @@ export default function ReaderMenu({
         )}
 
         <p className="reader-menu__hint">
-          Tap a word to look it up · double-tap a side to hear it · hold to ask
+          Tap a word to look it up · tap it again to hear it · double-tap a side
+          to play it · hold to ask
         </p>
       </aside>
     </>

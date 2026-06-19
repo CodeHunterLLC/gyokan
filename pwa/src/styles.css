@@ -265,3 +265,80 @@ button:active { background: var(--tap); }
   font-size: 0.8rem; color: var(--muted); align-self: center;
 }
 .chapter-nav { align-items: center; gap: 10px; }
+
+/* ── selected word (tap once to select/look up, tap again to speak) ── */
+.tok-selected {
+  background: rgba(108, 159, 255, 0.28);
+  border-radius: 4px;
+  outline: 1px solid rgba(108, 159, 255, 0.5);
+}
+
+/* ── header quick-swap (single-language) / flip (parallel/stacked) ── */
+.reader-swap, .reader-flip {
+  font-size: 1.15rem; line-height: 1; background: none; border: none;
+  cursor: pointer; padding: 2px 6px; border-radius: var(--radius);
+}
+.reader-swap:active, .reader-flip:active { background: var(--tap); }
+
+/* ── sentence-pairing confidence badge ── */
+.para-chunk__conf {
+  font-size: 0.7rem; margin-bottom: 8px; display: inline-flex; gap: 4px;
+  align-items: center; cursor: help;
+}
+.para-chunk__conf--medium { color: var(--warn); }
+.para-chunk__conf--low { color: #ff7c7c; }
+
+/* flip: divider follows whichever column renders first */
+@media (min-width: 640px) {
+  .layout-parallel .para-chunk__grid:not(.para-chunk__grid--stack)
+    > .para-chunk__side:first-child {
+    padding-right: 14px; border-right: 1px solid var(--border);
+  }
+}
+
+/* ── e-reader pager ── */
+.pager { display: flex; flex-direction: column; }
+.pager-measure {
+  position: absolute; left: -99999px; top: 0; width: 100%;
+  visibility: hidden; pointer-events: none;
+}
+.pager-viewport { min-height: 200px; }
+.pager-unit { margin-bottom: 16px; }
+.pager-controls {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 10px 0; position: sticky; bottom: 0; background: var(--bg);
+}
+.pager-controls__count { font-size: 0.8rem; color: var(--muted); min-width: 72px; text-align: center; }
+.pager-controls__jump { width: 56px; }
+
+/* ── visible granularity toolbar (Show as) ── */
+.reader-toolbar {
+  display: flex; gap: 6px; padding: 8px 0 4px; flex-wrap: wrap;
+}
+.seg {
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 5px 12px; font-size: 0.82rem; cursor: pointer;
+}
+.seg--active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* ── non-modal lookup: no page dim; stays out of the way, word still tappable ── */
+.sheet--lookup {
+  max-height: 45vh;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35);
+  border-top: 1px solid var(--border);
+}
+.sheet__head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px;
+}
+.sheet__word { min-width: 0; }
+.sheet__actions { display: flex; gap: 6px; flex-shrink: 0; }
+.sheet__speak, .sheet__close {
+  background: var(--tap); color: var(--text); border: none;
+  border-radius: 8px; width: 34px; height: 34px; font-size: 1rem;
+  cursor: pointer; line-height: 1;
+}
+.sheet__speak:active, .sheet__close:active { background: var(--accent); }

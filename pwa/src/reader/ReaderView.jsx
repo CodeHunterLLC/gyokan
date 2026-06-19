@@ -1,18 +1,23 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LookupSheet from "./LookupSheet.jsx";
 import FocusSheet from "./FocusSheet.jsx";
 import AudioBar from "./AudioBar.jsx";
 import ParagraphChunk from "./ParagraphChunk.jsx";
 import ReaderMenu from "./ReaderMenu.jsx";
+import Pager from "./Pager.jsx";
 import {
   layoutClass,
-  paragraphChunksForChapter,
+  readingUnitsForChapter,
+  unitEnText,
+  unitJpText,
 } from "../alignedBlocks.js";
 import {
   resolveParagraphPlayback,
+  speakSentencesViaEdge,
   speakViaEdge,
   stopAllSpeech,
 } from "../audio/playSpeech.js";
+import { splitTextIntoSentences } from "./sentences.js";
 import { takeSpeakGate } from "../audio/speakGate.js";
 import { segmentFor } from "../audio/segments.js";
 import {
@@ -21,13 +26,23 @@ import {
   setPreferOffline,
   setVoicePref,
 } from "../audio/voicePrefs.js";
+import {
+  getViewPrefs,
+  GRANULARITIES,
+  isSingleLanguage,
+  KEYS as VIEW_KEYS,
+  setViewPref,
+  swapSingleLanguage,
+} from "../viewPrefs.js";
 
-const LAYOUT_KEY = "pr-reader-layout";
+const AUDIO_FAIL = "Could not play audio — check Settings → API address.";
 
 export default function ReaderView({ bundle, bundleId, onClose }) {
   const meta = useMemo(() => bundle.meta(), [bundle]);
   const chapters = useMemo(() => bundle.chapters(), [bundle]);
   const posKey = `pr-pos-${bundleId}`;
+  const initialPrefs = useRef(getViewPrefs());
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [chapterIdx, setChapterIdx] = useState(() => {
     try {
@@ -35,35 +50,53 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
       return saved?.chapterIdx ?? 0;
     } catch { return 0; }
   });
-  const [layout, setLayout] = useState(() =>
-    localStorage.getItem(LAYOUT_KEY) || "parallel");
-  const [mode, setMode] = useState("furigana");
-  const [density, setDensity] = useState("all");
+  const [layout, setLayout] = useState(initialPrefs.current.layout);
+  const [granularity, setGranularity] = useState(initialPrefs.current.granularity);
+  const [flipped, setFlipped] = useState(initialPrefs.current.flipped);
+  const [mode, setMode] = useState(initialPrefs.current.scriptMode);
+  const [density, setDensity] = useState(initialPrefs.current.density);
+
   const [lookup, setLookup] = useState(null);
   const [focus, setFocus] = useState(null);
+  const [selectedKey, setSelectedKey] = useState(null);
   const [playing, setPlaying] = useState(null);
   const [speaking, setSpeaking] = useState(false);
-  const [speakingChunkId, setSpeakingChunkId] = useState(null);
+  const [speakingUnitId, setSpeakingUnitId] = useState(null);
   const [voicePrefs, setVoicePrefsState] = useState(() => getVoicePrefs());
   const [speakHint, setSpeakHint] = useState(null);
 
   const chapter = chapters[chapterIdx];
-  const chunks = useMemo(
-    () => (chapter ? paragraphChunksForChapter(bundle, chapter.id) : []),
-    [bundle, chapter],
+  const units = useMemo(
+    () => (chapter ? readingUnitsForChapter(bundle, chapter.id, granularity) : []),
+    [bundle, chapter, granularity],
   );
   const segments = useMemo(
     () => (chapter ? bundle.audioSegments(chapter.id) : []),
     [bundle, chapter],
   );
 
-  useEffect(() => {
-    localStorage.setItem(LAYOUT_KEY, layout);
-  }, [layout]);
+  // Persisted view-pref setters.
+  const updateLayout = useCallback((v) => {
+    setLayout(v); setViewPref(VIEW_KEYS.layout, v);
+  }, []);
+  const updateGranularity = useCallback((v) => {
+    setGranularity(v); setViewPref(VIEW_KEYS.granularity, v);
+  }, []);
+  const updateFlipped = useCallback((v) => {
+    setFlipped(v); setViewPref(VIEW_KEYS.flipped, v);
+  }, []);
+  const updateMode = useCallback((v) => {
+    setMode(v); setViewPref(VIEW_KEYS.scriptMode, v);
+  }, []);
+  const updateDensity = useCallback((v) => {
+    setDensity(v); setViewPref(VIEW_KEYS.density, v);
+  }, []);
 
   useEffect(() => () => stopAllSpeech(), []);
 
-  const restored = React.useRef(false);
+  // Reading-position scroll persistence (continuous modes; page mode persists
+  // its own page inside Pager).
+  const restored = useRef(false);
   useEffect(() => {
     let y = 0;
     if (!restored.current) {
@@ -75,7 +108,6 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
     }
     window.scrollTo(0, y);
   }, [chapterIdx, posKey]);
-
   useEffect(() => {
     let t = null;
     function onScroll() {
@@ -86,11 +118,7 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
       }, 300);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => { clearTimeout(t); window.removeEventListener("scroll", onScroll); };
   }, [chapterIdx, posKey]);
 
   const handleVoicePrefsChange = useCallback((next) => {
@@ -102,70 +130,106 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
     setVoicePrefsState(next);
   }, []);
 
-  const handleSpeak = useCallback((chunk, lang) => {
-    if (!takeSpeakGate()) return;
-    setSpeakHint(null);
-
+  const resetSpeech = useCallback(() => {
     stopAllSpeech();
     setSpeaking(false);
-    setSpeakingChunkId(null);
+    setSpeakingUnitId(null);
     setPlaying(null);
+  }, []);
 
+  // Speak a whole side of a unit — always per sentence, in that side's language.
+  const handleSpeakSide = useCallback(async (unit, lang) => {
+    if (!takeSpeakGate()) return;
+    setSpeakHint(null);
+    resetSpeech();
+    const text = lang === "jp" ? unitJpText(unit) : unitEnText(unit);
+    const paragraphId = lang === "jp"
+      ? unit.jp?.paragraphId
+      : unit.en?.paragraphIds?.[0];
+    if (!text || paragraphId == null) return;
     const prefs = getVoicePrefs();
-
-    const playResolved = async (targetLang, paragraphId, text) => {
-      const r = resolveParagraphPlayback(segments, paragraphId, targetLang, text, prefs);
-      if (r?.kind === "segment") {
-        setPlaying(r.segment);
-        setSpeakingChunkId(chunk.id);
-        return true;
-      }
-      if (r?.kind === "edge") {
-        setSpeaking(true);
-        setSpeakingChunkId(chunk.id);
-        const ok = await speakViaEdge(r.text, {
-          lang: targetLang,
-          onEnd: () => {
-            setSpeaking(false);
-            setSpeakingChunkId(null);
-          },
-        });
-        if (!ok) {
-          const seg = segmentFor(segments, paragraphId, targetLang);
-          if (seg) {
-            setSpeaking(false);
-            setPlaying(seg);
-            setSpeakingChunkId(chunk.id);
-            return true;
-          }
-          setSpeaking(false);
-          setSpeakingChunkId(null);
-          setSpeakHint("Could not play audio — check Settings → API address.");
-        }
-        return ok;
-      }
+    const r = resolveParagraphPlayback(segments, paragraphId, lang, text, prefs);
+    if (!r) {
       setSpeakHint("No audio for this line — download a bundle with audio or enable online voices.");
-      return false;
-    };
-
-    if (lang === "jp" && layout !== "en" && chunk.jp) {
-      playResolved("jp", chunk.jp.id, chunk.jp.text);
       return;
     }
-    if (lang === "en" && layout !== "jp" && chunk.enParagraphs?.length) {
-      const en = chunk.enParagraphs.map((p) => p.text).join(" ");
-      const pid = chunk.primaryEnId ?? chunk.enParagraphs[0].id;
-      playResolved("en", pid, en);
+    if (r.kind === "segment") {
+      setPlaying(r.segment);
+      setSpeakingUnitId(unit.id);
+      return;
     }
-  }, [layout, segments]);
+    const sentences = splitTextIntoSentences(text, lang);
+    setSpeaking(true);
+    setSpeakingUnitId(unit.id);
+    const ok = await speakSentencesViaEdge(sentences, {
+      lang,
+      onEnd: () => { setSpeaking(false); setSpeakingUnitId(null); },
+    });
+    if (!ok) {
+      const seg = segmentFor(segments, paragraphId, lang);
+      if (seg) {
+        setSpeaking(false);
+        setPlaying(seg);
+        setSpeakingUnitId(unit.id);
+      } else {
+        setSpeaking(false);
+        setSpeakingUnitId(null);
+        setSpeakHint(AUDIO_FAIL);
+      }
+    }
+  }, [segments, resetSpeech]);
 
-  const playingChunkId = speakingChunkId ?? (playing?.paragraph_id
-    ? chunks.find((c) =>
-        c.jp?.id === playing.paragraph_id ||
-        c.enParagraphs.some((p) => p.id === playing.paragraph_id))?.id
+  // Speak a single word/token in its own language.
+  const speakWord = useCallback((token, lang) => {
+    if (!token || !takeSpeakGate()) return;
+    setSpeakHint(null);
+    resetSpeech();
+    setSpeaking(true);
+    speakViaEdge(token.surface || token.lemma, {
+      lang,
+      onEnd: () => setSpeaking(false),
+    }).then((ok) => {
+      if (!ok) { setSpeaking(false); setSpeakHint(AUDIO_FAIL); }
+    });
+  }, [resetSpeech]);
+
+  // Tap a word: first tap selects + looks up (non-modal, no page dim); tapping
+  // the selected word again — or the 🔊 in the sheet — speaks just that word.
+  const handleWord = useCallback((key, token, paragraphId, lang) => {
+    if (key === selectedKey) {
+      speakWord(token, lang);
+    } else {
+      setSelectedKey(key);
+      setLookup({ token, paragraphId, lang });
+    }
+  }, [selectedKey, speakWord]);
+
+  const playingUnitId = speakingUnitId ?? (playing?.paragraph_id != null
+    ? units.find((u) =>
+        u.jp?.paragraphId === playing.paragraph_id ||
+        u.en?.paragraphIds?.includes(playing.paragraph_id))?.id
     : null);
 
+  const renderUnit = useCallback((unit) => (
+    <ParagraphChunk
+      key={unit.id}
+      unit={unit}
+      layout={layout}
+      flipped={flipped}
+      mode={mode}
+      density={density}
+      highlighted={playingUnitId === unit.id}
+      selectedKey={selectedKey}
+      onWord={handleWord}
+      onSpeakSide={handleSpeakSide}
+      onAsk={(paragraphId) => setFocus(paragraphId)}
+    />
+  ), [layout, flipped, mode, density, playingUnitId, selectedKey,
+      handleWord, handleSpeakSide]);
+
   if (!chapter) return <div className="status">Empty bundle.</div>;
+
+  const single = isSingleLanguage(layout);
 
   return (
     <div className={`reader ${layoutClass(layout)}`}>
@@ -177,9 +241,44 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
             <div className="reader-title-en">{meta.title_en}</div>
           )}
         </div>
+        {single ? (
+          <button
+            type="button"
+            className="reader-swap"
+            aria-label={`Switch to ${layout === "jp" ? "English" : "Japanese"}`}
+            title={`Switch to ${layout === "jp" ? "English" : "Japanese"}`}
+            onClick={() => updateLayout(swapSingleLanguage(layout))}
+          >
+            {layout === "jp" ? "🇯🇵" : "🇬🇧"}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="reader-flip"
+            aria-label="Flip Japanese / English order"
+            title="Flip Japanese / English order"
+            onClick={() => updateFlipped(!flipped)}
+          >
+            ⇅
+          </button>
+        )}
         <button type="button" className="menu-btn" aria-label="reading options"
                 onClick={() => setMenuOpen(true)}>☰</button>
       </header>
+
+      <div className="reader-toolbar" role="group" aria-label="Show as">
+        {GRANULARITIES.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            className={`seg${granularity === g.id ? " seg--active" : ""}`}
+            data-testid={`gran-${g.id}`}
+            onClick={() => updateGranularity(g.id)}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
 
       {speakHint && (
         <div className="status error" role="alert" onClick={() => setSpeakHint(null)}>
@@ -196,23 +295,18 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
         )}
       </div>
 
-      <div className="para-stream">
-        {chunks.map((chunk) => (
-          <ParagraphChunk
-            key={chunk.id}
-            chunk={chunk}
-            layout={layout}
-            bundle={bundle}
-            mode={mode}
-            density={density}
-            highlighted={playingChunkId === chunk.id}
-            onLookup={(token, paragraphId) =>
-              setLookup({ token, paragraphId })}
-            onSpeak={handleSpeak}
-            onAsk={(paragraphId) => setFocus(paragraphId)}
-          />
-        ))}
-      </div>
+      {granularity === "page" ? (
+        <Pager
+          units={units}
+          renderUnit={renderUnit}
+          reflowKey={`${layout}|${flipped}|${mode}|${density}|${chapterIdx}`}
+          storageKey={`pr-page-${bundleId}-${chapterIdx}`}
+        />
+      ) : (
+        <div className="para-stream">
+          {units.map((unit) => renderUnit(unit))}
+        </div>
+      )}
 
       {(segments.length > 0 || speaking || playing) && (
         <AudioBar
@@ -221,11 +315,11 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
           segments={segments}
           playing={playing}
           speaking={speaking}
-          onSpeakingStop={() => { stopAllSpeech(); setSpeaking(false); }}
+          onSpeakingStop={() => { stopAllSpeech(); setSpeaking(false); setSpeakingUnitId(null); }}
           onPlayingChange={(seg) => {
             stopAllSpeech();
             setSpeaking(false);
-            setSpeakingChunkId(seg ? speakingChunkId : null);
+            setSpeakingUnitId(seg ? speakingUnitId : null);
             setPlaying(seg);
           }}
         />
@@ -245,14 +339,18 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         layout={layout}
-        onLayout={setLayout}
+        onLayout={updateLayout}
+        granularity={granularity}
+        onGranularity={updateGranularity}
+        flipped={flipped}
+        onFlip={updateFlipped}
         chapterIdx={chapterIdx}
         chapters={chapters}
         onChapter={setChapterIdx}
         mode={mode}
-        onMode={setMode}
+        onMode={updateMode}
         density={density}
-        onDensity={setDensity}
+        onDensity={updateDensity}
         showScriptOpts={layout !== "en"}
         voicePrefs={voicePrefs}
         onVoicePrefsChange={handleVoicePrefsChange}
@@ -264,6 +362,7 @@ export default function ReaderView({ bundle, bundleId, onClose }) {
           paragraphId={lookup.paragraphId}
           bundle={bundle}
           bundleId={bundleId}
+          onSpeak={() => speakWord(lookup.token, lookup.lang)}
           onClose={() => setLookup(null)}
         />
       )}

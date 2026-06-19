@@ -3,119 +3,115 @@ import Paragraph from "./Paragraph.jsx";
 import EnParagraph from "./EnParagraph.jsx";
 import { createGestureController } from "./gestures.js";
 
-/** One aligned JP↔EN paragraph pair — layout follows reader mode. */
+const LEVEL_GLYPH = { high: "●", medium: "◐", low: "○" };
+
+/** One reading unit (paragraph or sentence) rendered per layout/flip.
+ * - tokens are single-click (select → lookup; click selected → speak word)
+ * - double-tap blank area of a side speaks the whole side (per-sentence)
+ * - long-press a side opens the focus/ask sheet
+ * Flip swaps the VISUAL order of the two sides only; each side keeps its real
+ * language, so TTS always routes by language, never by position. */
 export default function ParagraphChunk({
-  chunk,
+  unit,
   layout,
-  bundle,
+  flipped,
   mode,
   density,
   highlighted,
-  onLookup,
-  onSpeak,
+  selectedKey,
+  onWord,
+  onSpeakSide,
   onAsk,
 }) {
-  const showJp = layout !== "en" && chunk.jp;
-  const showEn = layout !== "jp" && chunk.enParagraphs?.length;
+  const showJp = layout !== "en" && unit.jp;
+  const showEn = layout !== "jp" && unit.en;
   const stack = layout === "stacked";
-  const askParagraphId = chunk.jp?.id ?? chunk.enParagraphs?.[0]?.id;
-  const handlers = useRef({ onLookup, onSpeak, onAsk });
-  handlers.current = { onLookup, onSpeak, onAsk };
+  const askId = unit.jp?.paragraphId ?? unit.en?.paragraphIds?.[0];
+
+  const handlers = useRef({ onSpeakSide, onAsk });
+  handlers.current = { onSpeakSide, onAsk };
 
   const jpGesture = useMemo(
     () => createGestureController({
-      onSingle: (payload) => {
-        if (payload?.token) {
-          handlers.current.onLookup(payload.token, payload.paragraphId);
-        }
-      },
-      onDouble: () => handlers.current.onSpeak(chunk, "jp"),
-      onLongPress: () => {
-        if (chunk.jp?.id) handlers.current.onAsk(chunk.jp.id);
-      },
+      onSingle: () => {},
+      onDouble: () => handlers.current.onSpeakSide(unit, "jp"),
+      onLongPress: () => { if (askId != null) handlers.current.onAsk(askId); },
     }),
-    [chunk],
+    [unit, askId],
   );
-
   const enGesture = useMemo(
     () => createGestureController({
-      onSingle: (payload) => {
-        if (payload?.token) {
-          handlers.current.onLookup(payload.token, payload.paragraphId);
-        }
-      },
-      onDouble: () => handlers.current.onSpeak(chunk, "en"),
-      onLongPress: () => {
-        if (askParagraphId) handlers.current.onAsk(askParagraphId);
-      },
+      onSingle: () => {},
+      onDouble: () => handlers.current.onSpeakSide(unit, "en"),
+      onLongPress: () => { if (askId != null) handlers.current.onAsk(askId); },
     }),
-    [chunk, askParagraphId],
+    [unit, askId],
   );
 
-  function bindToken(gesture, tapKey, token, paragraphId) {
-    return {
-      onClick: (e) => {
-        e.stopPropagation();
-        if (!token) return;
-        gesture.tap(tapKey, { token, paragraphId });
-      },
-    };
-  }
+  const jpSide = showJp ? (
+    <div
+      key="jp"
+      className="para-chunk__side para-chunk__side--jp"
+      lang="ja"
+      {...jpGesture.pointerProps}
+      onClick={() => jpGesture.tap(`jp-${unit.id}`, { blank: true })}
+    >
+      <Paragraph
+        tokens={unit.jp.tokens}
+        mode={mode}
+        density={density}
+        highlighted={highlighted}
+        paragraphId={unit.jp.paragraphId}
+        selectedKey={selectedKey}
+        onWord={onWord}
+      />
+    </div>
+  ) : null;
 
-  const jpTapKey = `jp-${chunk.id}`;
-  const enTapKey = `en-${chunk.id}`;
+  const enSide = showEn ? (
+    <div
+      key="en"
+      className="para-chunk__side para-chunk__side--en"
+      lang="en"
+      {...enGesture.pointerProps}
+      onClick={() => enGesture.tap(`en-${unit.id}`, { blank: true })}
+    >
+      {unit.en.pieces.map((piece, i) => (
+        <EnParagraph
+          key={i}
+          text={piece}
+          paragraphId={unit.en.paragraphIds[i] ?? unit.en.paragraphIds[0] ?? i}
+          selectedKey={selectedKey}
+          onWord={onWord}
+        />
+      ))}
+    </div>
+  ) : null;
+
+  const sides = flipped ? [enSide, jpSide] : [jpSide, enSide];
+  const pair = unit.kind === "sentence" ? unit.pair : null;
+  const showPairBadge = pair && pair.level !== "high";
 
   return (
     <article
-      className={`para-chunk${chunk.liberties ? " para-chunk--liberty" : ""}${highlighted ? " para-chunk--playing" : ""}`}
+      className={`para-chunk${unit.liberties ? " para-chunk--liberty" : ""}${highlighted ? " para-chunk--playing" : ""}`}
       data-testid="para-chunk"
     >
-      {chunk.liberties && (
+      {unit.liberties && unit.kind !== "sentence" && (
         <div className="para-chunk__badge" title="Alignment note">
-          ⚠ {chunk.relation}
+          ⚠ {unit.relation}
+        </div>
+      )}
+      {showPairBadge && (
+        <div
+          className={`para-chunk__conf para-chunk__conf--${pair.level}`}
+          title={pair.suggestion || ""}
+        >
+          {LEVEL_GLYPH[pair.level]} pairing: {pair.level}
         </div>
       )}
       <div className={`para-chunk__grid${stack ? " para-chunk__grid--stack" : ""}`}>
-        {showJp && (
-          <div
-            className="para-chunk__side para-chunk__side--jp"
-            lang="ja"
-            {...jpGesture.pointerProps}
-            onClick={() => jpGesture.tap(jpTapKey, { blank: true })}
-          >
-            <Paragraph
-              tokens={bundle.tokens(chunk.jp.id)}
-              mode={mode}
-              density={density}
-              highlighted={highlighted}
-              bindToken={(token) => bindToken(
-                jpGesture, jpTapKey, token, chunk.jp.id,
-              )}
-            />
-          </div>
-        )}
-        {showEn && (
-          <div
-            className="para-chunk__side para-chunk__side--en"
-            lang="en"
-            {...enGesture.pointerProps}
-            onClick={() => enGesture.tap(enTapKey, { blank: true })}
-          >
-            {chunk.enParagraphs.map((p) => (
-              <EnParagraph
-                key={p.id}
-                text={p.text}
-                bindToken={(word) => bindToken(
-                  enGesture,
-                  enTapKey,
-                  { surface: word, lemma: word, reading_kana: "", pos: "word",
-                    conj_type: null, conj_form: null, jmdict_id: null },
-                  p.id,
-                )}
-              />
-            ))}
-          </div>
-        )}
+        {sides}
         {!showJp && !showEn && (
           <p className="para-chunk__empty">(empty alignment)</p>
         )}

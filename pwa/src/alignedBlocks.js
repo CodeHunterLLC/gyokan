@@ -1,9 +1,12 @@
 // Build ordered JP↔EN alignment blocks for one chapter (SPEC §5 parallel reading).
 import { LIBERTY_CONFIDENCE_THRESHOLD } from "./focus.js";
+import {
+  pairSentences,
+  splitJpTokensIntoSentences,
+  splitTextIntoSentences,
+} from "./reader/sentences.js";
 
-/** @typedef {{ groupId, relation, confidence, liberties, jpParagraphs, enParagraphs, primaryJpId, primaryEnId }} AlignedBlock */
-
-/** @returns {AlignedBlock[]} */
+/** @returns {Array} aligned blocks (group-level) */
 export function alignedBlocksForChapter(bundle, chapterId) {
   const rows = bundle.alignmentsForChapter(chapterId);
   if (!rows.length) {
@@ -147,4 +150,74 @@ export function paragraphChunksForChapter(bundle, chapterId) {
   }
 
   return chunks;
+}
+
+// ── Granularity-aware reading units ────────────────────────────────────────
+// A "unit" is one card the reader renders. Shape (both granularities):
+//   { id, kind, groupId, relation, liberties,
+//     pair: {confidence,level,suggestion}|null,          // sentence pairing
+//     jp:  { paragraphId, tokens }|null,                 // JP side
+//     en:  { paragraphIds:number[], pieces:string[] }|null } // EN side
+// Each side carries its own language; TTS routes by that, never by position.
+
+function paragraphUnit(bundle, c) {
+  return {
+    id: c.id,
+    kind: "paragraph",
+    groupId: c.groupId,
+    relation: c.relation,
+    liberties: c.liberties,
+    pair: null,
+    jp: c.jp ? { paragraphId: c.jp.id, tokens: bundle.tokens(c.jp.id) } : null,
+    en: c.enParagraphs?.length
+      ? { paragraphIds: c.enParagraphs.map((p) => p.id),
+          pieces: c.enParagraphs.map((p) => p.text) }
+      : null,
+  };
+}
+
+function sentenceUnitsFromChunk(bundle, c) {
+  const jpTokens = c.jp ? bundle.tokens(c.jp.id) : [];
+  const jpSentences = splitJpTokensIntoSentences(jpTokens);          // token[][]
+  const enText = (c.enParagraphs || []).map((p) => p.text).join(" ");
+  const enSentences = enText ? splitTextIntoSentences(enText, "en") : []; // string[]
+  const enIds = (c.enParagraphs || []).map((p) => p.id);
+  const rows = pairSentences(jpSentences, enSentences, {
+    groupConfidence: c.confidence,
+    relation: c.relation,
+  });
+  return rows.map((row, i) => ({
+    id: `${c.id}-s${i}`,
+    kind: "sentence",
+    groupId: c.groupId,
+    relation: c.relation,
+    liberties: c.liberties,
+    pair: { confidence: row.confidence, level: row.level, suggestion: row.suggestion },
+    jp: row.jp && c.jp
+      ? { paragraphId: c.jp.id, tokens: row.jp }
+      : null,
+    en: row.en
+      ? { paragraphIds: enIds, pieces: [row.en] }
+      : null,
+  }));
+}
+
+/** Reading units for a chapter at the chosen granularity.
+ * "page" uses paragraph units (the Pager paginates them by measured height). */
+export function readingUnitsForChapter(bundle, chapterId, granularity) {
+  const chunks = paragraphChunksForChapter(bundle, chapterId);
+  if (granularity === "sentence") {
+    return chunks.flatMap((c) => sentenceUnitsFromChunk(bundle, c));
+  }
+  return chunks.map((c) => paragraphUnit(bundle, c));
+}
+
+/** Joined JP text of a unit (for TTS sentence-splitting). */
+export function unitJpText(unit) {
+  return unit.jp ? unit.jp.tokens.map((t) => t.surface).join("") : "";
+}
+
+/** Joined EN text of a unit (for TTS sentence-splitting). */
+export function unitEnText(unit) {
+  return unit.en ? unit.en.pieces.join(" ") : "";
 }
