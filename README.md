@@ -18,7 +18,7 @@ compile time; reading is pure DB lookups.
 ## Quick start (host machine)
 
 ```bash
-git clone https://github.com/hunter13118/gyokan.git && cd gyokan
+git clone https://github.com/CodeHunterLLC/gyokan.git && cd gyokan
 python3 scripts/host_checklist.py   # tells you everything else
 ```
 
@@ -35,4 +35,4 @@ deploy/                systemd unit + server setup
 ```
 
 Built in an offline Cowork sandbox (Phases 1–3 complete, 4–5 scaffolded).
-GitHub: https://github.com/hunter13118/gyokan
+GitHub: https://github.com/CodeHunterLLC/gyokan

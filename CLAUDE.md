@@ -12,3 +12,8 @@ Heavy AI runs once at compile time; reading is pure DB lookups.
 `python scripts/run_micro_demo.py --serve`. See STATUS.md.
 
 See HANDOFF.md for environment limitations, stubs, and host-machine work items.
+
+## Commits and PRs (owner rule, 2026-12-17)
+- No `Co-Authored-By: Claude` trailer and no "Generated with Claude Code" line in commits or PRs.
+- No `claude/` branch prefix.
+- Commit as `hunter13118 <38093878+hunter13118@users.noreply.github.com>`.
